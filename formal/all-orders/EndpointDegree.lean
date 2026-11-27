@@ -21,7 +21,7 @@ namespace KrennAllOrders
 
 open scoped BigOperators
 
-variable {K ι : Type*} [Field K] [CharZero K] [Fintype ι]
+variable {K ι : Type} [Field K] [CharZero K] [Fintype ι]
 
 open scoped Classical in
 /-- If a row expansion has nonzero value `β` and each supported term equals

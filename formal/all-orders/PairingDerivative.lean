@@ -17,7 +17,7 @@ namespace KrennAllOrders.PairingDerivative
 open scoped BigOperators
 open BinaryPairing
 
-variable {ι R S σ : Type*} [Fintype ι] [CommRing R] [CommRing S]
+variable {ι R S σ : Type} [Fintype ι] [CommRing R] [CommRing S]
 
 /-- The alternating sign is preserved under scalar ring maps. -/
 theorem map_sign (f : R →+* S) (w : ι → Bool) :
@@ -55,7 +55,7 @@ theorem pderiv_pairing_self_even (heven : Even (Fintype.card ι))
 
 /-- Differentiating the actual norm-two rotation identity gives the normalized
 identity used to cancel the direct omitted-root term. -/
-theorem differentiated_norm_two_rotation {K : Type*} [Field K] [CharZero K]
+theorem differentiated_norm_two_rotation {K : Type} [Field K] [CharZero K]
     (heven : Even (Fintype.card ι)) (z : σ) (s : K) (hsq : s * s = 2)
     (E F Es V Vs : Tensor ι (MvPolynomial σ K))
     (hE : ∀ w, MvPolynomial.pderiv z (E w) = V w)

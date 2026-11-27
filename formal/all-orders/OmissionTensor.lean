@@ -18,7 +18,7 @@ namespace KrennAllOrders.OmissionTensor
 open scoped BigOperators
 open MvPolynomial MatchingModel SiteAlgebra RootResponse CofactorResponse PhysicalEndpoint RetainedBinary
 
-variable {K : Type*} [Field K] [CharZero K] {N : ℕ}
+variable {K : Type} [Field K] [CharZero K] {N : ℕ}
 
 /-- Three original root rows and the other root's selected directional row. -/
 noncomputable def omissionRows (W : WeightsN N 3 K) (p q : V N) (h : Fin 3) :

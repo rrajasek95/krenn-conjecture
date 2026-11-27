@@ -24,7 +24,7 @@ open scoped BigOperators
 open MatchingModel SiteAlgebra RootResponse PhysicalEndpoint
 open MvPolynomial
 
-variable {K : Type*} [Field K] [CharZero K] {N D : ℕ}
+variable {K : Type} [Field K] [CharZero K] {N D : ℕ}
 
 omit [CharZero K] in
 /-- Changing a deleted site's receiving colour does not change the retained

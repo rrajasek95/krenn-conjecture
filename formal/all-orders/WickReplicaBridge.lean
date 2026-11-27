@@ -18,7 +18,7 @@ namespace KrennAllOrders.WickReplicaBridge
 open scoped BigOperators Classical
 open WickCovariance WickCoefficientBridge WickShiftedBridge
 
-variable {K E ι κ : Type*} [Field K] [CharZero K]
+variable {K E ι κ : Type} [Field K] [CharZero K]
   [AddCommGroup E] [Module K E] [Fintype ι] [Fintype κ]
 
 /-- The means of the two independent replicas are kept separate. -/

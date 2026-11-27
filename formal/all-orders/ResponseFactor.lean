@@ -23,7 +23,7 @@ remain hypotheses until the physical Wick construction is instantiated.
 
 namespace KrennAllOrders.ResponseFactor
 
-variable {K σ : Type*} [CommRing K] [IsDomain K]
+variable {K σ : Type} [CommRing K] [IsDomain K]
 
 /-- Coordinatewise proportional polynomial responses share a polynomial factor;
 division by a coordinate does not introduce rational functions. -/

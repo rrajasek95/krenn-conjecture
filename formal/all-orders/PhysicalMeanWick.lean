@@ -20,7 +20,7 @@ open scoped BigOperators
 open MvPolynomial MatchingModel SiteAlgebra RootResponse
 open WickCovariance WickPhysicalBridge WickRootBridge
 
-variable {K τ : Type*} [Field K] [CharZero K] [Fintype τ] {N D : ℕ}
+variable {K τ : Type} [Field K] [CharZero K] [Fintype τ] {N D : ℕ}
 
 /-- Any finite linear family of the original endpoint-colour rows. -/
 noncomputable def meanRow (W : WeightsN N D K) (z : τ → SiteVariable N D)

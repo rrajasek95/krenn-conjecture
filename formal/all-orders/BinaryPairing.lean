@@ -20,9 +20,9 @@ namespace KrennAllOrders.BinaryPairing
 
 open scoped BigOperators Classical
 
-variable {ι R : Type*} [Fintype ι] [CommRing R]
+variable {ι R : Type} [Fintype ι] [CommRing R]
 
-abbrev Tensor (ι R : Type*) := (ι → Bool) → R
+abbrev Tensor (ι R : Type) := (ι → Bool) → R
 
 def complement (w : ι → Bool) : ι → Bool := fun i => !(w i)
 

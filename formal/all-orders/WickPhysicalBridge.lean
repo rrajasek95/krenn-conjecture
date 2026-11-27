@@ -24,10 +24,10 @@ open scoped BigOperators Classical
 open MatchingModel SiteAlgebra RootResponse OddResponseVanishing
 open WickCovariance WickCoefficientBridge WickRootBridge ReflectionTensorBridge
 
-variable {K : Type*} {N D : ℕ} [Field K]
+variable {K : Type} {N D : ℕ} [Field K]
 
 /-- Coordinate vectors for the original endpoint-colour variables. -/
-abbrev PhysicalSpace (N D : ℕ) (K : Type*) := SiteVariable N D → K
+abbrev PhysicalSpace (N D : ℕ) (K : Type) := SiteVariable N D → K
 
 noncomputable def physicalBasis (z : SiteVariable N D) : PhysicalSpace N D K := Pi.single z 1
 
@@ -70,7 +70,7 @@ theorem physicalRoot_isotropic (W : WeightsN N D K) (p : V N) (a : Fin D → K) 
 
 section Restriction
 
-variable {σ τ A : Type*} [Fintype σ] [Fintype τ] [AddCommMonoid A]
+variable {σ τ A : Type} [Fintype σ] [Fintype τ] [AddCommMonoid A]
 
 /-- An injective finite coordinate family accounts for the complete sum when
 all coordinates outside its image have zero contribution. -/
@@ -92,7 +92,7 @@ end Restriction
 
 section PolynomialRestriction
 
-variable {σ τ : Type*} [Fintype σ] [Fintype τ]
+variable {σ τ : Type} [Fintype σ] [Fintype τ]
 
 omit [Fintype σ] [Fintype τ] in
 theorem killCompl_X_image (f : σ → τ) (hf : Function.Injective f) (i : σ) :
@@ -255,7 +255,7 @@ variable [CharZero K]
 
 /-- Literal Wick moments of repeated physical root rows, for any selected
 retained site set. No source equation is used in this coefficient bridge. -/
-theorem centeredMoment_selected_roots {κ : Type*} [Fintype κ] [DecidableEq κ]
+theorem centeredMoment_selected_roots {κ : Type} [Fintype κ] [DecidableEq κ]
     (S : Finset (V N)) (ι : V N → Fin D) (W : WeightsN N D K) (p : V N)
     (a : Fin D → K) (k d : ℕ) (hS : S.card = 2 * k + d)
     (hκ : Fintype.card κ = d) (hp : p ∉ S) :

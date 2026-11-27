@@ -28,7 +28,7 @@ namespace KrennAllOrders.OddResponseVanishing
 open scoped BigOperators
 open MatchingModel SiteAlgebra RootResponse
 
-variable {K : Type*} {N D : ℕ}
+variable {K : Type} {N D : ℕ}
 
 section Ring
 
@@ -87,7 +87,7 @@ theorem retainedCoefficient_scalar_mul (p : V N) (ι : V N → Fin D)
       retainedCoefficient_project]
 
 /-- A polynomial in independent row parameters, with physical tensors as coefficients. -/
-abbrev ParameterTensor (N D : ℕ) (K : Type*) [CommRing K] :=
+abbrev ParameterTensor (N D : ℕ) (K : Type) [CommRing K] :=
   MvPolynomial (Fin D) (SiteRing N D K)
 
 /-- Apply a receiving-word coefficient functional coefficientwise to the row parameters. -/

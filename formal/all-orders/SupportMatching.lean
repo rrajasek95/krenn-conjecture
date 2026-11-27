@@ -24,7 +24,7 @@ namespace KrennAllOrders.SupportMatching
 open MatchingModel SiteAlgebra ThreeMatching ForcedMatchingSum
 open scoped BigOperators
 
-variable {K V : Type*} [CommRing K] [IsDomain K]
+variable {K V : Type} [CommRing K] [IsDomain K]
 
 /-- Extract the unique supported partner from a symmetric loop-free row system. -/
 noncomputable def matchingOfUniqueSupport (S : V → V → K)
@@ -99,7 +99,7 @@ theorem not_eqSystemN_three_of_diagonal_unique (hN : 4 < N)
 equation system after diagonalisation. The three remaining physical hypotheses
 are written explicitly in terms of the original edge weights. -/
 theorem not_eqSystemN_three_of_endpoint_identities
-    {F : Type*} [Field F] [CharZero F] (hN : 4 < N) (W : WeightsN N 3 F)
+    {F : Type} [Field F] [CharZero F] (hN : 4 < N) (W : WeightsN N 3 F)
     (cofactor : Fin 3 → Fin N → Fin N → F)
     (hdiagonal : ∀ v u i j, i ≠ j → edgeMatrix W (v, i) (u, j) = 0)
     (hexpand : ∀ i p, ∑ q, monochromaticWeight W i p q * cofactor i p q = 1)

@@ -12,15 +12,13 @@ licensed under the Apache License, Version 2.0.
 module
 
 public import UpstreamDefinitions
-public import UpstreamAdapter
 public import KrennConjecture
 
 /-!
 # Proof of the all-orders Krenn–Gu statement
 
-`KrennConjecture.not_eqSystemN_three` proves the ternary case for the project's own matching
-model. `UpstreamAdapter` identifies that model with the upstream definitions through the
-matching recursion. Restricting a `D`-colour solution to three colours gives the general case.
+`KrennConjecture.not_eqSystemN_three` proves the ternary case, for the definitions of the
+statement. Restricting a `D`-colour solution to three colours gives the general case.
 The two restriction lemmas are those of the Formal Conjectures file.
 -/
 
@@ -57,9 +55,7 @@ theorem EqSystemN.map {α β : Type} [Semiring α] [Semiring β] (f : α →+* �
 theorem eqSystem_no_solution_ge6_d3 {N : ℕ} (hN : 6 ≤ N) (heven : Even N) :
     ¬ ∃ W : WeightsN N 3 ℂ, EqSystemN N 3 W := by
   rintro ⟨W, hW⟩
-  exact KrennAllOrders.KrennConjecture.not_eqSystemN_three hN heven
-    (KrennAllOrders.UpstreamAdapter.toLocalWeights W)
-    ((KrennAllOrders.UpstreamAdapter.eqSystemN_iff W).mpr hW)
+  exact KrennAllOrders.KrennConjecture.not_eqSystemN_three hN heven W hW
 
 /-- **Krenn–Gu conjecture, all even orders.** For every even $N \geq 6$ and every $D \geq 3$
 there is no solution to the monochromatic quantum graph equation system over $\mathbb{C}$. -/

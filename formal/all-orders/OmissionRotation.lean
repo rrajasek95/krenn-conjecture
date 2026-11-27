@@ -20,10 +20,10 @@ open MvPolynomial MatchingModel SiteAlgebra RootResponse CofactorResponse
 open PhysicalEndpoint RetainedBinary WickCovariance WickPhysicalBridge PhysicalMeanWick
 open RetainedMeanWick OmissionTensor BinaryPairing FiniteResponseRigidity
 
-variable {K : Type*} [Field K] [CharZero K] {N D : ℕ}
+variable {K : Type} [Field K] [CharZero K] {N D : ℕ}
 
 /-- The scalar-zero response, as a constant parameter tensor. -/
-noncomputable def constantTensor {ι : Type*}
+noncomputable def constantTensor {ι : Type}
     (E : BinaryPairing.Tensor ι (ReplicaKernel.MeanPolynomial K)) :
     BinaryPairing.Tensor ι (ReplicaKernel.MeanPolynomial K) :=
   fun w => C (eval (fun _ => 0) (E w))

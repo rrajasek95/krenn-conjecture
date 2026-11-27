@@ -24,7 +24,7 @@ namespace KrennAllOrders.ForcedMatchingSum
 
 open MatchingModel ThreeMatching
 
-variable {K : Type*} [CommRing K] [IsDomain K] {N D : ℕ}
+variable {K : Type} [CommRing K] [IsDomain K] {N D : ℕ}
 
 private theorem closed_after_pair (M : Matching (Fin N)) (v : Fin N)
     (L : List (Fin N)) (hv : v ∉ L) (hn : L.Nodup)

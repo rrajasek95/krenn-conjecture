@@ -11,7 +11,7 @@ namespace KrennAllOrders.WickFiniteOrthogonal
 open scoped Classical
 open WickFinitePairing
 
-variable {K E ι : Type*} [Field K] [CharZero K]
+variable {K E ι : Type} [Field K] [CharZero K]
   [AddCommGroup E] [Module K E] [Fintype ι]
 
 /-- Every covariance-preserving two-replica matrix contributes its determinant

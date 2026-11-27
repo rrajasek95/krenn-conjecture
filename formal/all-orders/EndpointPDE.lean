@@ -27,7 +27,7 @@ open KrennAllOrders.GramInvariants
 
 noncomputable section ChainRule
 
-variable {K : Type*} [Field K]
+variable {K : Type} [Field K]
 
 /-- Restrict the Gram substitution to the axis `Q₀=0`. -/
 theorem axisRestriction_gramMap (p : MvPolynomial (Fin 3) K) :
@@ -103,7 +103,7 @@ end ChainRule
 
 noncomputable section Univariate
 
-variable {K : Type*} [Field K]
+variable {K : Type} [Field K]
 
 /-- Treat `c` as the univariate variable, with the two other Gram variables
 in the coefficient ring.  This is an actual algebra equivalence. -/
@@ -161,7 +161,7 @@ end Univariate
 
 noncomputable section Boundary
 
-variable {K : Type*} [Field K] [IsAlgClosed K]
+variable {K : Type} [Field K] [IsAlgClosed K]
 
 /-- The explicit coordinate boundary equation for the off-diagonal coefficient.
 It is an equation of finite polynomials on the `Q₀=0` axis. -/
@@ -238,7 +238,7 @@ noncomputable section MatrixEndpoint
 open KrennAllOrders.ReplicaCovariance
 open scoped Matrix
 
-variable {K : Type*} [Field K] [IsAlgClosed K] [CharZero K]
+variable {K : Type} [Field K] [IsAlgClosed K] [CharZero K]
 
 /-- The first source boundary identity, expressed directly for a matrix entry
 before choosing its unique normal-form coefficients. -/

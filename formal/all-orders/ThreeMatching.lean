@@ -28,11 +28,11 @@ namespace KrennAllOrders.ThreeMatching
 
 open scoped Classical
 
-variable {V C : Type*}
+variable {V C : Type}
 
 /-- A perfect matching, represented by its unique partner at each vertex. -/
 @[ext]
-structure Matching (V : Type*) where
+structure Matching (V : Type) where
   partner : V → V
   partner_partner : ∀ v, partner (partner v) = v
   partner_ne_self : ∀ v, partner v ≠ v

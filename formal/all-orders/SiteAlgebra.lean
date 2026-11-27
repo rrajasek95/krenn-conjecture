@@ -28,23 +28,23 @@ namespace KrennAllOrders.SiteAlgebra
 open scoped BigOperators
 open MatchingModel
 
-variable {R : Type*} {N D : ℕ}
+variable {R : Type} {N D : ℕ}
 
 section Ring
 
 variable [CommRing R]
 
 /-- All forbidden two-variable products at a common physical site. -/
-def siteRelations (N D : ℕ) (R : Type*) [CommRing R] :
+def siteRelations (N D : ℕ) (R : Type) [CommRing R] :
     Set (MatchingPolynomial N D R) :=
   {P | ∃ (v : V N) (i j : Fin D),
     P = MvPolynomial.X (v, i) * MvPolynomial.X (v, j)}
 
 /-- The ideal imposing the physical-site product rule. -/
-noncomputable def siteIdeal (N D : ℕ) (R : Type*) [CommRing R] :
+noncomputable def siteIdeal (N D : ℕ) (R : Type) [CommRing R] :
     Ideal (MatchingPolynomial N D R) := Ideal.span (siteRelations N D R)
 
-abbrev SiteRing (N D : ℕ) (R : Type*) [CommRing R] :=
+abbrev SiteRing (N D : ℕ) (R : Type) [CommRing R] :=
   MatchingPolynomial N D R ⧸ siteIdeal N D R
 
 noncomputable def project : MatchingPolynomial N D R →+* SiteRing N D R :=

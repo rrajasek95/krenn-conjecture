@@ -13,7 +13,7 @@ public import ThreeMatching
 
 namespace KrennAllOrders.ThreeMatching
 
-variable {V W C : Type*}
+variable {V W C : Type}
 
 /-- Relabel vertices of a matching through a bijection. -/
 def Matching.map (M : Matching V) (e : V ≃ W) : Matching W where

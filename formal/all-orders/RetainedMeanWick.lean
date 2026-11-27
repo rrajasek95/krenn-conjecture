@@ -18,7 +18,7 @@ open scoped BigOperators
 open MvPolynomial MatchingModel SiteAlgebra RootResponse CofactorResponse
 open PhysicalEndpoint RetainedBinary WickCovariance WickPhysicalBridge PhysicalMeanWick
 
-variable {K τ : Type*} [Field K] [CharZero K] [Fintype τ] {N D : ℕ}
+variable {K τ : Type} [Field K] [CharZero K] [Fintype τ] {N D : ℕ}
 
 /-- Every original row restricted to the two-root-deleted core. -/
 noncomputable def coreRow (W : WeightsN N D K) (p q : V N) (z : SiteVariable N D) :

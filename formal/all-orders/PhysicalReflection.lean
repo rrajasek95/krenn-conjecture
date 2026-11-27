@@ -25,7 +25,7 @@ open WickCovariance WickCoefficientBridge WickPhysicalBridge ReflectionTensorBri
 
 section Reindex
 
-variable {K E ι κ : Type*} [Field K] [CharZero K]
+variable {K E ι κ : Type} [Field K] [CharZero K]
   [AddCommGroup E] [Module K E] [Fintype ι] [Fintype κ]
 
 noncomputable def reindexWord (e : ι ≃ κ) : (ι → Bool) ≃ (κ → Bool) :=
@@ -47,13 +47,13 @@ theorem pairing_reindex (e : ι ≃ κ) (P Q : BinaryPairing.Tensor κ K) :
   rw [sign_reindexWord]
   rfl
 
-noncomputable def indexedMomentTensor {η : Type*} [Fintype η]
+noncomputable def indexedMomentTensor {η : Type} [Fintype η]
     (B : E →ₗ[K] E →ₗ[K] K) (u v : ι → E) (z : η → E) :
     BinaryPairing.Tensor ι K :=
   fun w => centeredMoment B (Sum.elim (fun i => if w i then v i else u i) z)
 
 omit [CharZero K] in
-theorem indexedMomentTensor_reindex {η : Type*} [Fintype η]
+theorem indexedMomentTensor_reindex {η : Type} [Fintype η]
     (B : E →ₗ[K] E →ₗ[K] K) (e : ι ≃ κ) (u v : κ → E)
     (z : η → E) (w : ι → Bool) :
     indexedMomentTensor B (u ∘ e) (v ∘ e) z w =
@@ -100,7 +100,7 @@ end Reindex
 
 section PhysicalTensors
 
-variable {K : Type*} {N D : ℕ} [Field K] [CharZero K]
+variable {K : Type} {N D : ℕ} [Field K] [CharZero K]
 
 /-- A binary receiving choice on the actual selected physical sites. Values
 outside the selected set are irrelevant to every extracted coefficient. -/

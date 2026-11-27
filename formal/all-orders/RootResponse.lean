@@ -24,7 +24,7 @@ namespace KrennAllOrders.RootResponse
 open scoped BigOperators
 open MatchingModel SiteAlgebra
 
-variable {R : Type*} {N D : ℕ}
+variable {R : Type} {N D : ℕ}
 
 section Ring
 

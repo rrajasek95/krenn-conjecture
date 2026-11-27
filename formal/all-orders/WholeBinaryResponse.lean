@@ -24,7 +24,7 @@ open MatchingModel SiteAlgebra RootResponse OddResponseVanishing
 open WickCovariance WickCoefficientBridge WickRootBridge WickPhysicalBridge WickShiftedBridge
 open MvPolynomial
 
-variable {K : Type*} [Field K] [CharZero K] {N D : ℕ}
+variable {K : Type} [Field K] [CharZero K] {N D : ℕ}
 
 /-- The root row family is a genuine linear map in its independent parameters. -/
 noncomputable def rootVector (p : V N) : (Fin D → K) →ₗ[K] PhysicalSpace N D K where
@@ -67,7 +67,7 @@ theorem oddResponsePolynomial_congr (W : WeightsN N D K) (p : V N)
 
 /-- A fixed mean-degree slice is the normalized literal moment with the
 corresponding number of isotropic auxiliary root slots. -/
-theorem meanSlice_eq_isotropic_root_moment {E ι : Type*}
+theorem meanSlice_eq_isotropic_root_moment {E ι : Type}
     [AddCommGroup E] [Module K E] [Fintype ι]
     (B : E →ₗ[K] E →ₗ[K] K) (v : ι → E) (g : E) (k d : ℕ)
     (hcard : Fintype.card ι = 2 * k + d)

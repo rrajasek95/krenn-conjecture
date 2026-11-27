@@ -33,7 +33,7 @@ namespace KrennAllOrders.WickCovariance
 
 open scoped BigOperators Classical
 
-variable {R E F : Type*} [Field R]
+variable {R E F : Type} [Field R]
   [AddCommGroup E] [Module R E] [AddCommGroup F] [Module R F]
 
 /-- Two labelled slots for each of `m` reference pairs. -/
@@ -146,7 +146,7 @@ theorem wickMoment_update_smul (B : E →ₗ[R] E →ₗ[R] R) (m : ℕ)
 
 /-- Linear coordinate substitution expands into the full finite sum of pairing
 moments, with one coefficient from every input slot. -/
-theorem wickMoment_linear_expansion {ι : Type*} [Fintype ι]
+theorem wickMoment_linear_expansion {ι : Type} [Fintype ι]
     (B : E →ₗ[R] E →ₗ[R] R) (m : ℕ)
     (a : Slots m → ι → R) (v : ι → E) :
     wickMoment B m (fun i => ∑ j, a i j • v j) =
@@ -173,7 +173,7 @@ theorem wickMoment_invariant (B : E →ₗ[R] E →ₗ[R] R) (T : E →ₗ[R] E)
 
 section ArbitrarySlots
 
-variable {ι : Type*} [Fintype ι]
+variable {ι : Type} [Fintype ι]
 
 /-- For an even finite family, identify its labels with the reference paired slots.
 The complete pairing sum is permutation invariant, so this choice carries no
@@ -261,7 +261,7 @@ theorem shiftedMoment_apply (B : E →ₗ[R] E →ₗ[R] R) (μ : E →ₗ[R] R)
 
 /-- The complete shifted moment, including all mean terms, obeys the full linear
 coordinate-substitution expansion. -/
-theorem shiftedMoment_linear_expansion {κ : Type*} [Fintype κ]
+theorem shiftedMoment_linear_expansion {κ : Type} [Fintype κ]
     (B : E →ₗ[R] E →ₗ[R] R) (μ : E →ₗ[R] R)
     (a : ι → κ → R) (v : κ → E) :
     shiftedMoment B μ (fun i => ∑ j, a i j • v j) =
@@ -366,7 +366,7 @@ theorem wickMoment_replicaRotation (B : E →ₗ[R] E →ₗ[R] R) (a b : R)
   wickMoment_invariant _ _ (replicaRotation_covariance B a b h) m v
 
 /-- The same replica invariance for the complete finite expansion with means. -/
-theorem shiftedMoment_replicaRotation {ι : Type*} [Fintype ι]
+theorem shiftedMoment_replicaRotation {ι : Type} [Fintype ι]
     (B : E →ₗ[R] E →ₗ[R] R) (μ : (E × E) →ₗ[R] R) (a b : R)
     (h : a ^ 2 + b ^ 2 = 1) (v : ι → E × E) :
     shiftedMoment (replicaCovariance B) μ (fun i => replicaRotation a b (v i)) =
@@ -374,7 +374,7 @@ theorem shiftedMoment_replicaRotation {ι : Type*} [Fintype ι]
   shiftedMoment_invariant _ μ _ (replicaRotation_covariance B a b h) v
 
 /-- Orthogonal reflections obey the same finite substitution law for all moments. -/
-theorem shiftedMoment_replicaLinear {ι : Type*} [Fintype ι]
+theorem shiftedMoment_replicaLinear {ι : Type} [Fintype ι]
     (B : E →ₗ[R] E →ₗ[R] R) (μ : (E × E) →ₗ[R] R) (a b c d : R)
     (hfirst : a ^ 2 + c ^ 2 = 1) (hsecond : b ^ 2 + d ^ 2 = 1)
     (hcross : a * b + c * d = 0) (v : ι → E × E) :

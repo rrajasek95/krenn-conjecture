@@ -11,7 +11,10 @@ licensed under the Apache License, Version 2.0.
 
 module
 
-public import Mathlib
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Algebra.Group.Even
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Data.List.Chain
 
 /-!
 # The upstream monochromatic quantum graph definitions

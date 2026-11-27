@@ -24,21 +24,21 @@ open MvPolynomial MatchingModel SiteAlgebra RootResponse CofactorResponse
 open PhysicalEndpoint RetainedBinary OmissionTensor OmissionRotation
 open BinaryPairing FiniteResponseRigidity
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type} [Field K] [CharZero K]
 
 omit [CharZero K] in
-@[simp] theorem scaleVariables_X {σ : Type*} (s : K) (i : σ) :
+@[simp] theorem scaleVariables_X {σ : Type} (s : K) (i : σ) :
     scaleVariables s (X i : MvPolynomial σ K) = C s * X i := by
   simp [scaleVariables]
 
 omit [CharZero K] in
-@[simp] theorem scaleVariables_C {σ : Type*} (s a : K) :
+@[simp] theorem scaleVariables_C {σ : Type} (s a : K) :
     scaleVariables s (C a : MvPolynomial σ K) = C a := by
   simp [scaleVariables]
 
 omit [CharZero K] in
 /-- Literal polynomial chain rule for simultaneous scalar substitution. -/
-theorem pderiv_scaleVariables {σ : Type*} (j : σ) (s : K)
+theorem pderiv_scaleVariables {σ : Type} (j : σ) (s : K)
     (P : MvPolynomial σ K) :
     pderiv j (scaleVariables s P) = C s * scaleVariables s (pderiv j P) := by
   classical
@@ -76,7 +76,7 @@ theorem scale_directPolynomial {N : ℕ} (s : K) (W : WeightsN N 3 K)
   ring
 
 omit [CharZero K] in
-theorem map_pure {R S ι : Type*} [CommRing R] [CommRing S] [Fintype ι]
+theorem map_pure {R S ι : Type} [CommRing R] [CommRing S] [Fintype ι]
     (f : R →+* S) (b : Bool) (w : ι → Bool) :
     f (BinaryPairing.pure b w) = BinaryPairing.pure b w := by
   classical

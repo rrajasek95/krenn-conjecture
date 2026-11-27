@@ -15,7 +15,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
 
 namespace KrennAllOrders.ThreeMatching
 
-variable {V C : Type*} [Fintype V]
+variable {V C : Type} [Fintype V]
 
 /-- A spanning cycle gives bijective cyclic coordinates, preserving each cycle edge. -/
 theorem exists_cycle_equiv_of_spanning {G : SimpleGraph V}

@@ -18,7 +18,7 @@ namespace KrennAllOrders.WickRootBridge
 open scoped BigOperators Classical
 open WickCovariance WickCoefficientBridge
 
-variable {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
+variable {R ι : Type} [CommRing R] [Fintype ι] [DecidableEq ι]
 
 /-- The literal row linear form on the finite retained label set. -/
 noncomputable def linearPolynomial (μ : ι → R) : MvPolynomial ι R :=
@@ -46,7 +46,7 @@ theorem coeff_top_sum_X_pow (k : ℕ) :
   split_ifs <;> simp
 
 /-- Covariance with any number of copies of one isotropic auxiliary root. -/
-def auxiliaryCovariance {κ : Type*} (S : ι → ι → R) (μ : ι → R) :
+def auxiliaryCovariance {κ : Type} (S : ι → ι → R) (μ : ι → R) :
     (ι ⊕ κ) → (ι ⊕ κ) → R
   | .inl i, .inl j => S i j
   | .inl i, .inr _ => μ i
@@ -54,7 +54,7 @@ def auxiliaryCovariance {κ : Type*} (S : ι → ι → R) (μ : ι → R) :
   | .inr _, .inr _ => 0
 
 omit [DecidableEq ι] in
-theorem rawQuadratic_auxiliaryCovariance {κ : Type*} [Fintype κ]
+theorem rawQuadratic_auxiliaryCovariance {κ : Type} [Fintype κ]
     (S : ι → ι → R) (μ : ι → R) :
     rawQuadratic (auxiliaryCovariance (κ := κ) S μ) =
       MvPolynomial.rename Sum.inl (rawQuadratic S) +
@@ -88,11 +88,11 @@ theorem rawQuadratic_auxiliaryCovariance {κ : Type*} [Fintype κ]
 
 section Field
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type} [Field K] [CharZero K]
 
 omit [DecidableEq ι] in
 /-- The two cross orientations cancel the symmetric quadratic's factor one half. -/
-theorem symmetricQuadratic_auxiliaryCovariance {κ : Type*} [Fintype κ]
+theorem symmetricQuadratic_auxiliaryCovariance {κ : Type} [Fintype κ]
     (S : ι → ι → K) (μ : ι → K) :
     symmetricQuadratic (auxiliaryCovariance (κ := κ) S μ) =
       MvPolynomial.rename Sum.inl (symmetricQuadratic S) +
@@ -109,7 +109,7 @@ theorem symmetricQuadratic_auxiliaryCovariance {κ : Type*} [Fintype κ]
 
 /-- Adding distinct isotropic root labels extracts a raw row power. The binomial
 coefficient and auxiliary-slot factorial cancel against the total divided power. -/
-theorem coeff_top_auxiliary_root {κ : Type*} [Fintype κ] [DecidableEq κ]
+theorem coeff_top_auxiliary_root {κ : Type} [Fintype κ] [DecidableEq κ]
     (Q L : MvPolynomial ι K) (k d : ℕ) (hd : Fintype.card κ = d) :
     AddMonoidAlgebra.coeff (MvPolynomial.C (((k + d).factorial : K)⁻¹) *
         (MvPolynomial.rename Sum.inl Q +
@@ -164,7 +164,7 @@ theorem coeff_top_auxiliary_root {κ : Type*} [Fintype κ] [DecidableEq κ]
 retained family has `2*k+d` slots and the auxiliary family has `d` slots. Its
 moment is precisely the raw root-row power times the divided retained quadratic.
 The statement also covers the terminal case `k=0`. -/
-theorem centeredMoment_isotropic_roots {κ E : Type*}
+theorem centeredMoment_isotropic_roots {κ E : Type}
     [Fintype κ] [DecidableEq κ] [AddCommGroup E] [Module K E]
     (B : E →ₗ[K] E →ₗ[K] K) (v : ι → E) (g : E)
     (k d : ℕ) (hi : Fintype.card ι = 2 * k + d) (hd : Fintype.card κ = d)

@@ -22,7 +22,7 @@ are explicit premises; their physical-source derivation is a separate step.
 
 namespace KrennAllOrders.OmissionCancellation
 
-variable {R M : Type*} [CommRing R] [IsDomain R]
+variable {R M : Type} [CommRing R] [IsDomain R]
   [AddCommGroup M] [Module R M]
 
 /-- The direct root coefficient cancels using the undifferentiated rotation
@@ -43,7 +43,7 @@ theorem pairing_eq_of_response_and_rotation
 /-- The binary contraction with the pure true word extracts the pure false
 coefficient, so the generic cancellation has the exact omission conclusion. -/
 theorem pure_coefficient_eq_of_response_and_rotation
-    {ι : Type*} [Fintype ι] (E F Es V Vs : BinaryPairing.Tensor ι R) (s f d : R)
+    {ι : Type} [Fintype ι] (E F Es V Vs : BinaryPairing.Tensor ι R) (s f d : R)
     (hs : s ≠ 0) (hf : f ≠ 0)
     (hV : V = f • BinaryPairing.pure true - d • E)
     (hVs : Vs = (s * f) • BinaryPairing.pure true - (s * d) • Es)
@@ -59,7 +59,7 @@ theorem pure_coefficient_eq_of_response_and_rotation
 /-- The quadratic omission coefficient polarizes to two independently chosen
 rows. Characteristic zero is used only to cancel the factor two. -/
 theorem polarized_quadratic_coefficient_eq_zero
-    {K A E : Type*} [Field K] [CharZero K] [CommRing A] [Algebra K A]
+    {K A E : Type} [Field K] [CharZero K] [CommRing A] [Algebra K A]
     [AddCommGroup E] [Module K E]
     (C : A →ₗ[K] K) (L : E →ₗ[K] A) (Q : A)
     (hzero : ∀ v, C ((L v) ^ 2 * Q) = 0) (v w : E) :

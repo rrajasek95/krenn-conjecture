@@ -28,12 +28,12 @@ open scoped BigOperators
 open MatchingModel SiteAlgebra RootResponse
 open MvPolynomial
 
-variable {K : Type*} [Field K] {N D : ℕ}
+variable {K : Type} [Field K] {N D : ℕ}
 
-abbrev PhysicalPolynomial (N D : ℕ) (K : Type*) [CommRing K] :=
+abbrev PhysicalPolynomial (N D : ℕ) (K : Type) [CommRing K] :=
   MatchingPolynomial N D K
 
-abbrev MeanTensor (N D : ℕ) (K : Type*) [CommRing K] :=
+abbrev MeanTensor (N D : ℕ) (K : Type) [CommRing K] :=
   MvPolynomial (Fin 4) (PhysicalPolynomial N D K)
 
 /-- A literal physical receiving-word coefficient, applied to every parameter

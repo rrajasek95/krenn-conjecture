@@ -22,7 +22,7 @@ excludes them, and then the alternating-cycle and chord constructions apply.
 
 namespace KrennAllOrders.ThreeMatching
 
-variable {V C : Type*} [Fintype V]
+variable {V C : Type} [Fintype V]
 
 /-- Three distinct colour labels always admit a mixed perfect matching once the
 vertex set has more than four vertices. Evenness follows from any one matching. -/

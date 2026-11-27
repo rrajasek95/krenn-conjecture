@@ -21,7 +21,7 @@ open scoped BigOperators Classical
 open WickCovariance WickCoefficientBridge WickShiftedBridge WickReplicaBridge
 open ReflectionResponses ReflectionTensorBridge
 
-variable {K E : Type*} [Field K] [CharZero K] [AddCommGroup E] [Module K E]
+variable {K E : Type} [Field K] [CharZero K] [AddCommGroup E] [Module K E]
 
 /-- A receiving tensor obtained from the actual finite shifted moments. -/
 noncomputable def responseTensor {n : ℕ} (B : E →ₗ[K] E →ₗ[K] K)

@@ -21,7 +21,7 @@ of this functional equation from the physical source is a separate obligation.
 
 namespace KrennAllOrders.FiniteResponseRigidity
 
-variable {K σ : Type*} [CommRing K] [IsDomain K]
+variable {K σ : Type} [CommRing K] [IsDomain K]
 
 theorem polynomial_eq_one_of_rescaling_square (p : Polynomial K) (s : K)
     (hs : s ≠ 0) (hzero : p.eval 0 = 1)

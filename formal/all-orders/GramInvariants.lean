@@ -24,7 +24,7 @@ open scoped Matrix
 
 section MatrixAlgebra
 
-variable {R : Type*} [CommRing R] [IsDomain R]
+variable {R : Type} [CommRing R] [IsDomain R]
 
 /-- Scalar-plus-outer-product coefficients are unique for any two nonzero
 columns.  This removes a coordinate-specific nonzero-entry condition. -/
@@ -81,7 +81,7 @@ end MatrixAlgebra
 
 noncomputable section ScalarCovariance
 
-variable {K : Type*} [Field K]
+variable {K : Type} [Field K]
 
 /-- Pull a scalar polynomial back along the simultaneous change of frame. -/
 def framePullback (O : Matrix (Fin 2) (Fin 2) K) :
@@ -221,7 +221,7 @@ end ScalarCovariance
 
 noncomputable section GramMaps
 
-variable {K : Type*} [CommRing K]
+variable {K : Type} [CommRing K]
 
 /-- The polynomial substitution `(σ,τ,c) ↦ (P·P,Q·Q,P·Q)`. -/
 def gramMap : MvPolynomial (Fin 3) K →+* MvPolynomial (Fin 4) K :=
@@ -268,7 +268,7 @@ end GramMaps
 
 noncomputable section GramInjectivity
 
-variable {K : Type*} [Field K] [IsAlgClosed K]
+variable {K : Type} [Field K] [IsAlgClosed K]
 
 /-- Every Gram-coordinate point with nonzero `τ` has a preimage on the axis.
 This elementary square-root construction replaces an informal Jacobian or
@@ -329,7 +329,7 @@ end GramInjectivity
 
 section PowerSums
 
-variable {A B : Type*} [CommRing A] [CommRing B]
+variable {A B : Type} [CommRing A] [CommRing B]
 
 /-- A denominator-free form of the two-variable symmetric-power recurrence. -/
 theorem power_sum_mem_range (φ : A →+* B) {s t : B}
@@ -354,7 +354,7 @@ end PowerSums
 
 noncomputable section LightConeMonomials
 
-variable {K : Type*} [CommRing K]
+variable {K : Type} [CommRing K]
 
 /-- The Gram generators in light-cone coordinates, with the third coordinate
 scaled by two: `(p₊p₋,q₊q₋,p₊q₋+p₋q₊)`. -/
@@ -524,7 +524,7 @@ end LightConeMonomials
 
 noncomputable section LightConeRepresentation
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type} [Field K] [CharZero K]
 
 /-- In characteristic zero, invariance under just the light-cone scaling by
 `2` already forces every nonzero monomial to have weight zero. -/
@@ -583,7 +583,7 @@ end LightConeRepresentation
 
 noncomputable section LightConeCoordinates
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type} [Field K] [CharZero K]
 
 /-- Cartesian coordinates reconstructed from the light-cone columns. -/
 def cartesianOfLight (i : K) (z : Fin 4 → K) : Fin 4 → K :=

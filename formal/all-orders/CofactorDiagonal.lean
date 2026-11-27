@@ -17,7 +17,7 @@ namespace KrennAllOrders.CofactorDiagonal
 open MatchingModel SiteAlgebra
 open scoped BigOperators
 
-variable {R V C : Type*} [CommRing R] [Fintype V] [DecidableEq V]
+variable {R V C : Type} [CommRing R] [Fintype V] [DecidableEq V]
 
 /-- A common right factor with a left inverse cannot annihilate a nonzero
 square block. The one-sided inverse is upgraded by finite matrix algebra. -/

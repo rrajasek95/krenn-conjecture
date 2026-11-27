@@ -18,7 +18,7 @@ open MatchingModel SiteAlgebra
 
 open scoped BigOperators
 
-variable {K A σ : Type*} [Field K] [CharZero K] [CommRing A] [Algebra K A]
+variable {K A σ : Type} [Field K] [CharZero K] [CommRing A] [Algebra K A]
 
 /-- Divided powers use inverses in the scalar field, so the coefficient algebra
 may itself be a parameter polynomial ring or a physical-site quotient. -/
@@ -127,7 +127,7 @@ theorem pderiv_evenResponse_of_pderiv_quadratic_zero
 
 section Maps
 
-variable {B τ : Type*} [CommRing B] [Algebra K B]
+variable {B τ : Type} [CommRing B] [Algebra K B]
     (f : MvPolynomial σ A →+* MvPolynomial τ B)
     (hf : ∀ a : K, f (MvPolynomial.C (algebraMap K A a)) =
       MvPolynomial.C (algebraMap K B a))
@@ -173,7 +173,7 @@ theorem rootExtract_oddResponse {N D : ℕ} (m : ℕ)
 
 section RootAlgebra
 
-variable {R : Type*} [Field R] {N D : ℕ}
+variable {R : Type} [Field R] {N D : ℕ}
 
 /-- Deletion and differentiation commute at distinct physical sites. -/
 theorem pderiv_eraseSite_of_ne (P : MatchingPolynomial N D R)

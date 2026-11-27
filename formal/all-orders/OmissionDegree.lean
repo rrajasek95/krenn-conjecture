@@ -21,7 +21,7 @@ namespace KrennAllOrders.OmissionDegree
 open scoped BigOperators
 open MatchingModel SiteAlgebra EvenResponse
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type} [Field K] [CharZero K]
 
 /-- A finite even series which is constant at every scalar has zero quadratic
 coefficient. There is no limit or convergence argument. -/
@@ -48,7 +48,7 @@ theorem quadratic_coefficient_zero_of_constant_even_series
 
 omit [CharZero K] in
 /-- Scaling a physical row scales its divided powers with the exact degree. -/
-theorem dividedPower_C_mul {σ : Type*} (P : MvPolynomial σ K) (a : K) (n : ℕ) :
+theorem dividedPower_C_mul {σ : Type} (P : MvPolynomial σ K) (a : K) (n : ℕ) :
     dividedPower (K := K) (MvPolynomial.C a * P) n =
       MvPolynomial.C (a ^ n) * dividedPower (K := K) P n := by
   simp only [dividedPower, Algebra.algebraMap_self, RingHom.id_apply,
@@ -57,7 +57,7 @@ theorem dividedPower_C_mul {σ : Type*} (P : MvPolynomial σ K) (a : K) (n : ℕ
 
 /-- Constancy of the actual finite even response along every scaled row forces
 the literal squared-row omission coefficient to vanish. -/
-theorem squared_row_coefficient_zero {σ : Type*}
+theorem squared_row_coefficient_zero {σ : Type}
     (k : ℕ) (Q L : MvPolynomial σ K) (m : σ →₀ ℕ)
     (hconstant : ∀ t : K,
       AddMonoidAlgebra.coeff (evenResponse (K := K) (k + 1) Q (MvPolynomial.C t * L)) m =
@@ -82,7 +82,7 @@ theorem squared_row_coefficient_zero {σ : Type*}
 
 /-- Constancy on a whole linear row family gives the two independent rows
 required by the cofactor matrix product. -/
-theorem two_row_coefficient_zero {σ E : Type*} [AddCommGroup E] [Module K E]
+theorem two_row_coefficient_zero {σ E : Type} [AddCommGroup E] [Module K E]
     (k : ℕ) (Q : MvPolynomial σ K) (L : E →ₗ[K] MvPolynomial σ K)
     (m : σ →₀ ℕ)
     (hconstant : ∀ v, AddMonoidAlgebra.coeff (evenResponse (K := K) (k + 1) Q (L v)) m =

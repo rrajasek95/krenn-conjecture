@@ -23,7 +23,7 @@ namespace KrennAllOrders.PhysicalClosure
 
 open MatchingModel SiteAlgebra RootResponse SupportMatching
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type} [Field K] [CharZero K]
 
 theorem not_eqSystemN_of_diagonal_and_endpoint {N : ℕ} (hN : 6 ≤ N) (heven : Even N)
     (W : WeightsN N 3 K)

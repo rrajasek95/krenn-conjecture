@@ -17,7 +17,7 @@ namespace KrennAllOrders.CofactorResponse
 open MatchingModel SiteAlgebra RootResponse
 open scoped BigOperators
 
-variable {R : Type*} [Field R] [CharZero R] {N D : ℕ}
+variable {R : Type} [Field R] [CharZero R] {N D : ℕ}
 
 omit [CharZero R] in
 /-- Deleting variables absent from a selected exponent cannot change that

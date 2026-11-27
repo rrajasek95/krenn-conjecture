@@ -31,7 +31,7 @@ open Polynomial
 
 section Domain
 
-variable {R : Type*} [CommRing R] [IsDomain R]
+variable {R : Type} [CommRing R] [IsDomain R]
 
 /-- A finite polynomial solving `p' + d * p = 0`, with `d ≠ 0`, vanishes. -/
 theorem eq_zero_of_derivative_add_C_mul_eq_zero {p : R[X]} {d : R}
@@ -87,7 +87,7 @@ end Domain
 
 section Field
 
-variable {K : Type*} [Field K]
+variable {K : Type} [Field K]
 
 /-- Over a field, the unique polynomial solution of `p' + d * p = k` is `k / d`. -/
 theorem eq_C_div_of_derivative_add_C_mul_eq_C {p : K[X]} {d k : K}

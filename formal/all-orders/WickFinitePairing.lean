@@ -16,7 +16,7 @@ namespace KrennAllOrders.WickFinitePairing
 open scoped BigOperators Classical
 open WickCovariance WickReplicaBridge
 
-variable {ι κ K E : Type*} [Fintype ι] [Fintype κ]
+variable {ι κ K E : Type} [Fintype ι] [Fintype κ]
 
 /-- Relabel the Boolean receiving words along a site equivalence. -/
 def wordEquiv (e : ι ≃ κ) : (ι → Bool) ≃ (κ → Bool) where

@@ -18,7 +18,7 @@ namespace KrennAllOrders.OddRotation
 open scoped BigOperators Classical
 open MvPolynomial
 
-variable {K σ : Type*} [Field K] [CharZero K]
+variable {K σ : Type} [Field K] [CharZero K]
 
 /-- The literal alternating linear-response factor in two independent vectors. -/
 noncomputable def alternatingFactor (i j : σ) : MvPolynomial (σ ⊕ σ) K :=
@@ -116,7 +116,7 @@ theorem rescaling_square_of_alternating_rotation (g : MvPolynomial σ K) {i j : 
 
 section ActualResponse
 
-variable {ι E : Type*} [Fintype ι] [Nonempty ι] [AddCommGroup E] [Module K E]
+variable {ι E : Type} [Fintype ι] [Nonempty ι] [AddCommGroup E] [Module K E]
 
 omit [CharZero K] in
 /-- Evaluate a pure odd tensor pairing using its actual common scalar factor. -/

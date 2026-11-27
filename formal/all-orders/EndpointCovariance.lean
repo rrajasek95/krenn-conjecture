@@ -20,7 +20,7 @@ open scoped BigOperators Matrix
 open MvPolynomial MatchingModel SiteAlgebra RootResponse CofactorResponse PhysicalEndpoint
 open EndpointSource RetainedBinary WickCovariance WickPhysicalBridge PhysicalMeanWick
 
-variable {K : Type*} [Field K] [CharZero K] {N D : ℕ}
+variable {K : Type} [Field K] [CharZero K] {N D : ℕ}
 
 /-- The four original endpoint-colour rows, with exactly the same order as
 the constructed parameter response. -/

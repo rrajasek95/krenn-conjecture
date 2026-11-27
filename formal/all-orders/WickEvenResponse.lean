@@ -18,11 +18,11 @@ namespace KrennAllOrders.WickEvenResponse
 open scoped BigOperators Classical
 open WickCovariance WickCoefficientBridge WickRootBridge WickShiftedBridge
 
-variable {K E ι : Type*} [Field K] [CharZero K]
+variable {K E ι : Type} [Field K] [CharZero K]
   [AddCommGroup E] [Module K E] [Fintype ι]
 
 /-- Exact finite pairing of consecutive indices in a sum. -/
-theorem sum_range_pairs {A : Type*} [AddCommMonoid A] (f : ℕ → A) (m : ℕ) :
+theorem sum_range_pairs {A : Type} [AddCommMonoid A] (f : ℕ → A) (m : ℕ) :
     (∑ d ∈ Finset.range (2 * m), f d) =
       ∑ r ∈ Finset.range m, (f (2 * r) + f (2 * r + 1)) := by
   induction m with

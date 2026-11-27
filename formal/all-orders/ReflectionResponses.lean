@@ -26,7 +26,7 @@ namespace KrennAllOrders.ReflectionResponses
 open scoped BigOperators Classical
 open WickCovariance
 
-variable {R E F U κ : Type*} [Field R]
+variable {R E F U κ : Type} [Field R]
   [AddCommGroup E] [Module R E] [AddCommGroup F] [Module R F]
   [AddCommGroup U] [Module R U]
 
@@ -80,7 +80,7 @@ theorem pairAlternation_determinant (f : MultilinearMap R (fun _ : Fin 2 => F) U
   module
 
 /-- Ordered pairs of site slots, followed by any auxiliary root slots. -/
-@[reducible] def PairSlots (n : ℕ) (κ : Type*) : Type _ :=
+@[reducible] def PairSlots (n : ℕ) (κ : Type) : Type _ :=
   match n with
   | 0 => κ
   | n + 1 => Fin 2 ⊕ PairSlots n κ
@@ -91,7 +91,7 @@ instance pairSlotsFintype [Fintype κ] (n : ℕ) : Fintype (PairSlots n κ) := b
   | succ n ih => exact inferInstanceAs (Fintype (Fin 2 ⊕ PairSlots n κ))
 
 /-- Full symmetry in the labelled slots; actual centered moments satisfy it. -/
-def SlotSymmetric {ι : Type*} (f : MultilinearMap R (fun _ : ι => F) U) : Prop :=
+def SlotSymmetric {ι : Type} (f : MultilinearMap R (fun _ : ι => F) U) : Prop :=
   ∀ (τ : Equiv.Perm ι) (z : ι → F), f (fun i => z (τ i)) = f z
 
 @[simp]

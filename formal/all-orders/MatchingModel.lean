@@ -5,6 +5,7 @@ Released under Apache 2.0 license.
 
 module
 
+public import UpstreamDefinitions
 public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.Data.Fin.Basic
@@ -14,17 +15,13 @@ public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 /-!
 # The weighted endpoint-colour matching polynomial
 
-The graph definitions and matching recursion below mirror
-`FormalConjectures.Paper.MonochromaticQuantumGraph` at upstream commit
-`e2c4441f9545b85790aebcfaa445e194fcab9d5b`. They are kept in a separate
-namespace so this Mathlib-only package does not depend on the conjectures package.
-A literal adapter to that upstream namespace is a separate obligation.
+The graph definitions and the matching recursion are those of the statement, in
+`UpstreamDefinitions`; this module re-exports them and builds the matching polynomial.
 
 Variables are pairs `(vertex, colour)`. On a list without repeated vertices,
 the matching polynomial is multilinear at each site, so it represents the
 same-site-zero algebra used in Section 2 of the manuscript. No symmetry of
-endpoint colours or edge weights is imposed. The ordered matching recursion
-uses precisely the edge orientation used upstream.
+endpoint colours or edge weights is imposed.
 -/
 
 @[expose] public section
@@ -33,67 +30,14 @@ namespace KrennAllOrders.MatchingModel
 
 open scoped BigOperators
 
-abbrev V (N : ℕ) := Fin N
-
-/-- Mirrored upstream edge labels; `u < v` is enforced by the ordered enumeration. -/
-structure EdgeN (N D : ℕ) where
-  u : V N
-  v : V N
-  i : Fin D
-  j : Fin D
-deriving DecidableEq
-
-abbrev WeightsN (N D : ℕ) (α : Type*) := EdgeN N D → α
-
-def mkEdge {N D : ℕ} (u v : V N) (i j : Fin D) : EdgeN N D :=
-  ⟨u, v, i, j⟩
-
-def vertices : (N : ℕ) → List (V N)
-  | 0 => []
-  | N + 1 => (0 : Fin (N + 1)) :: (vertices N).map Fin.succ
-
-def pmSumListAux {α : Type*} [Semiring α] {N D : ℕ}
-    (W : WeightsN N D α) (ι : V N → Fin D) : ℕ → List (V N) → α
-  | 0, _ => 1
-  | 1, _ => 0
-  | _ + 2, [] => 1
-  | _ + 2, [_] => 0
-  | n + 2, v :: vs =>
-      (vs.map fun u => W (mkEdge v u (ι v) (ι u)) *
-        pmSumListAux W ι n (vs.erase u)).sum
-
-def pmSumList {α : Type*} [Semiring α] {N D : ℕ}
-    (W : WeightsN N D α) (ι : V N → Fin D) (L : List (V N)) : α :=
-  pmSumListAux W ι L.length L
-
-def pmSumN {α : Type*} [Semiring α] (N D : ℕ)
-    (W : WeightsN N D α) (ι : V N → Fin D) : α :=
-  pmSumList W ι (vertices N)
-
-def allEqualList {N D : ℕ} (ι : V N → Fin D) (L : List (V N)) : Prop :=
-  List.IsChain (fun v w => ι v = ι w) L
-
-def allEqual {N D : ℕ} (ι : V N → Fin D) : Prop :=
-  allEqualList ι (vertices N)
-
-instance {N D : ℕ} (ι : V N → Fin D) (L : List (V N)) :
-    Decidable (allEqualList ι L) := by
-  letI : DecidableRel (fun v w : V N => ι v = ι w) := fun v w => inferInstance
-  unfold allEqualList
-  infer_instance
-
-instance {N D : ℕ} (ι : V N → Fin D) : Decidable (allEqual ι) := by
-  unfold allEqual
-  infer_instance
-
-def EqSystemN {α : Type*} [Semiring α] (N D : ℕ) (W : WeightsN N D α) : Prop :=
-  ∀ ι : V N → Fin D, pmSumN N D W ι = if allEqual ι then 1 else 0
+export MonochromaticQuantumGraph (V EdgeN WeightsN mkEdge vertices allEqualList allEqual
+  pmSumListAux pmSumList pmSumN EqSystemN)
 
 abbrev SiteVariable (N D : ℕ) := V N × Fin D
-abbrev MatchingPolynomial (N D : ℕ) (α : Type*) [CommSemiring α] :=
+abbrev MatchingPolynomial (N D : ℕ) (α : Type) [CommSemiring α] :=
   MvPolynomial (SiteVariable N D) α
 
-variable {α : Type*} [CommSemiring α] {N D : ℕ}
+variable {α : Type} [CommSemiring α] {N D : ℕ}
 
 /-- Sum the arbitrary endpoint-colour weights of one oriented edge. -/
 noncomputable def edgePolynomial (W : WeightsN N D α) (v u : V N) :

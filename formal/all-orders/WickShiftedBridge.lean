@@ -18,7 +18,7 @@ namespace KrennAllOrders.WickShiftedBridge
 open scoped BigOperators Classical
 open WickCovariance WickCoefficientBridge WickRootBridge
 
-variable {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
+variable {R ι : Type} [CommRing R] [Fintype ι] [DecidableEq ι]
 
 /-- The squarefree exponent of one subset of the finite label set. -/
 noncomputable def subsetExponent (s : Finset ι) : ι →₀ ℕ :=
@@ -152,7 +152,7 @@ theorem restrict_X_of_not_mem (s : Finset ι) (i : ι) (hi : i ∉ s) :
   · simp
   · simpa using hi
 
-theorem sum_restrict_support {A : Type*} [AddCommMonoid A]
+theorem sum_restrict_support {A : Type} [AddCommMonoid A]
     (s : Finset ι) (f : ι → A) (hz : ∀ i, i ∉ s → f i = 0) :
     (∑ i : ι, f i) = ∑ i : {i // i ∈ s}, f i := by
   rw [← Fintype.sum_subtype_add_sum_subtype (fun i => i ∈ s) f]
@@ -179,7 +179,7 @@ theorem restrict_rawQuadratic (s : Finset ι) (S : ι → ι → R) :
 
 section Field
 
-variable {K E : Type*} [Field K] [CharZero K] [AddCommGroup E] [Module K E]
+variable {K E : Type} [Field K] [CharZero K] [AddCommGroup E] [Module K E]
 
 omit [CharZero K] in
 theorem restrict_dividedQuadratic (s : Finset ι) (S : ι → ι → K) (k : ℕ) :

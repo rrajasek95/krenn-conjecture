@@ -28,7 +28,7 @@ open KrennAllOrders.EndpointPDE
 
 noncomputable section Substitution
 
-variable {K σ τ : Type*} [CommRing K] [Fintype σ]
+variable {K σ τ : Type} [CommRing K] [Fintype σ]
 
 /-- A finite polynomial chain rule for an arbitrary polynomial substitution. -/
 theorem pderiv_substitution (f : σ → MvPolynomial τ K)
@@ -56,11 +56,11 @@ end Substitution
 
 noncomputable section Construction
 
-variable {K ι : Type*} [Field K] [Fintype ι]
+variable {K ι : Type} [Field K] [Fintype ι]
 
-abbrev MeanPolynomial (K : Type*) [CommRing K] := MvPolynomial (Fin 4) K
-abbrev ReplicaPolynomial (K : Type*) [CommRing K] := MvPolynomial (Fin 4 × Fin 2) K
-abbrev CartesianPolynomial (K : Type*) [CommRing K] := MvPolynomial (Fin 4) K
+abbrev MeanPolynomial (K : Type) [CommRing K] := MvPolynomial (Fin 4) K
+abbrev ReplicaPolynomial (K : Type) [CommRing K] := MvPolynomial (Fin 4 × Fin 2) K
+abbrev CartesianPolynomial (K : Type) [CommRing K] := MvPolynomial (Fin 4) K
 
 /-- Copy a four-mean polynomial into one of the two replica rows. -/
 def meanCopy (i : Fin 2) : MeanPolynomial K →+* ReplicaPolynomial K :=
@@ -86,7 +86,7 @@ theorem zeroAuxiliary_meanCopy (i : Fin 2) (p : MeanPolynomial K) :
   exact DFunLike.congr_fun hh p
 
 /-- A scalar bilinear contraction with literal finite coefficient weights. -/
-def contraction {σ : Type*} (κ : ι → ι → K)
+def contraction {σ : Type} (κ : ι → ι → K)
     (A B : ι → MvPolynomial σ K) : MvPolynomial σ K :=
   ∑ s : ι, ∑ t : ι, C (κ s t) * A s * B t
 
@@ -119,7 +119,7 @@ theorem pderiv_meanCopy (r : Fin 4) (k i : Fin 2) (p : MeanPolynomial K) :
     simp [and_true, eq_comm]
   · simp [hi, Ne.symm hi]
 
-theorem pderiv_contraction {σ : Type*} (κ : ι → ι → K)
+theorem pderiv_contraction {σ : Type} (κ : ι → ι → K)
     (A B : ι → MvPolynomial σ K) (j : σ) :
     pderiv j (contraction κ A B) =
       contraction κ (fun s => pderiv j (A s)) B +
@@ -127,17 +127,17 @@ theorem pderiv_contraction {σ : Type*} (κ : ι → ι → K)
   simp only [contraction, map_sum, pderiv_mul, pderiv_C, zero_mul, zero_add,
     Finset.sum_add_distrib]
 
-theorem map_contraction {σ τ : Type*} (f : MvPolynomial σ K →+* MvPolynomial τ K)
+theorem map_contraction {σ τ : Type} (f : MvPolynomial σ K →+* MvPolynomial τ K)
     (hf : ∀ a, f (C a) = C a) (κ : ι → ι → K)
     (A B : ι → MvPolynomial σ K) :
     f (contraction κ A B) = contraction κ (fun s => f (A s)) (fun s => f (B s)) := by
   simp only [contraction, map_sum, map_mul, hf]
 
-@[simp] theorem contraction_zero_left {σ : Type*} (κ : ι → ι → K)
+@[simp] theorem contraction_zero_left {σ : Type} (κ : ι → ι → K)
     (B : ι → MvPolynomial σ K) : contraction κ (fun _ => 0) B = 0 := by
   simp [contraction]
 
-@[simp] theorem contraction_zero_right {σ : Type*} (κ : ι → ι → K)
+@[simp] theorem contraction_zero_right {σ : Type} (κ : ι → ι → K)
     (A : ι → MvPolynomial σ K) : contraction κ A (fun _ => 0) = 0 := by
   simp [contraction]
 
@@ -176,19 +176,19 @@ theorem scalarKernel_eq (κ : ι → ι → K) (E : ι → MeanPolynomial K) :
     zeroAuxiliary_meanCopy]
   simp [zeroAuxiliary]
 
-theorem contraction_add_left {σ : Type*} (κ : ι → ι → K)
+theorem contraction_add_left {σ : Type} (κ : ι → ι → K)
     (A B D : ι → MvPolynomial σ K) :
     contraction κ (fun s => A s + B s) D =
       contraction κ A D + contraction κ B D := by
   simp [contraction, add_mul, mul_add, Finset.sum_add_distrib]
 
-theorem contraction_add_right {σ : Type*} (κ : ι → ι → K)
+theorem contraction_add_right {σ : Type} (κ : ι → ι → K)
     (A B D : ι → MvPolynomial σ K) :
     contraction κ A (fun s => B s + D s) =
       contraction κ A B + contraction κ A D := by
   simp [contraction, mul_add, Finset.sum_add_distrib]
 
-theorem contraction_mul_left {σ : Type*} (κ : ι → ι → K)
+theorem contraction_mul_left {σ : Type} (κ : ι → ι → K)
     (A B : ι → MvPolynomial σ K) (c : MvPolynomial σ K) :
     contraction κ (fun s => c * A s) B = c * contraction κ A B := by
   simp only [contraction, Finset.mul_sum]
@@ -198,7 +198,7 @@ theorem contraction_mul_left {σ : Type*} (κ : ι → ι → K)
   intro t _
   ring
 
-theorem contraction_mul_right {σ : Type*} (κ : ι → ι → K)
+theorem contraction_mul_right {σ : Type} (κ : ι → ι → K)
     (A B : ι → MvPolynomial σ K) (c : MvPolynomial σ K) :
     contraction κ A (fun s => c * B s) = c * contraction κ A B := by
   simp only [contraction, Finset.mul_sum]
@@ -228,7 +228,7 @@ end Construction
 
 noncomputable section Covariance
 
-variable {K : Type*} [Field K]
+variable {K : Type} [Field K]
 
 /-- Simultaneously rotate every one of the four mean columns. -/
 def replicaFrameAssignment (O : Matrix (Fin 2) (Fin 2) K)
@@ -389,7 +389,7 @@ theorem covariant_add_scalar
   simp only [Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, Matrix.smul_mul,
     Matrix.mul_one, hoo]
 
-variable {ι : Type*} [Fintype ι]
+variable {ι : Type} [Fintype ι]
 
 /-- Covariance of the actual corrected kernel matrix follows from invariance
 of the actual contracted scalar kernel. -/
@@ -407,7 +407,7 @@ end Covariance
 
 noncomputable section SourceBoundaries
 
-variable {K ι : Type*} [Field K] [Fintype ι]
+variable {K ι : Type} [Field K] [Fintype ι]
 
 def meanXAxis : MeanPolynomial K →+* MeanPolynomial K :=
   eval₂Hom C ![X 0, 0, 0, 0]
@@ -489,7 +489,7 @@ theorem parameterQ_dvd_binaryMean (i : Fin 2) {p : MeanPolynomial K}
   rw [binaryMean_binaryProjection] at hd
   simpa [binaryMean] using hd
 
-theorem mul_dvd_contraction {σ : Type*} (κ : ι → ι → K)
+theorem mul_dvd_contraction {σ : Type} (κ : ι → ι → K)
     (A B : ι → MvPolynomial σ K) {p q : MvPolynomial σ K}
     (hA : ∀ s, p ∣ A s) (hB : ∀ s, q ∣ B s) : p * q ∣ contraction κ A B := by
   unfold contraction
@@ -567,7 +567,7 @@ theorem axisRestriction_binaryMean_zero_Xaxis (p : MeanPolynomial K) :
 def scalarContraction (κ : ι → ι → K) (A B : ι → K) : K :=
   ∑ s : ι, ∑ t : ι, κ s t * A s * B t
 
-theorem eval_contraction {σ : Type*} (κ : ι → ι → K)
+theorem eval_contraction {σ : Type} (κ : ι → ι → K)
     (A B : ι → MvPolynomial σ K) (z : σ → K) :
     MvPolynomial.eval z (contraction κ A B) =
       scalarContraction κ (fun s => MvPolynomial.eval z (A s))

@@ -23,10 +23,10 @@ namespace KrennAllOrders.WickCoefficientBridge
 open scoped BigOperators Classical
 open WickCovariance
 
-variable {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
+variable {R ι : Type} [CommRing R] [Fintype ι] [DecidableEq ι]
 
 /-- One occurrence of every labelled variable. -/
-noncomputable def topExponent (ι : Type*) [Fintype ι] : ι →₀ ℕ :=
+noncomputable def topExponent (ι : Type) [Fintype ι] : ι →₀ ℕ :=
   ∑ i, Finsupp.single i 1
 
 @[simp]
@@ -160,7 +160,7 @@ theorem coeff_top_rawQuadratic_pow (m : ℕ) (S : Slots m → Slots m → R) :
 
 section SplitCoefficients
 
-variable {κ : Type*}
+variable {κ : Type}
 
 omit [Fintype ι] [DecidableEq ι] in
 /-- Currying disjoint polynomial alphabets preserves the literal two coefficient
@@ -257,7 +257,7 @@ theorem coeff_top_pow_eq_zero_of_odd (P : MvPolynomial ι R)
 
 section Relabelling
 
-variable {κ : Type*} [Fintype κ] [DecidableEq κ]
+variable {κ : Type} [Fintype κ] [DecidableEq κ]
 
 theorem topExponent_mapDomain (e : ι ≃ κ) :
     (topExponent ι).mapDomain e = topExponent κ := by
@@ -298,7 +298,7 @@ end Relabelling
 
 section Field
 
-variable {K E : Type*} [Field K] [AddCommGroup E] [Module K E]
+variable {K E : Type} [Field K] [AddCommGroup E] [Module K E]
 
 /-- The literal symmetric quadratic on the finite label set. -/
 noncomputable def symmetricQuadratic (S : ι → ι → K) : MvPolynomial ι K :=
@@ -314,7 +314,7 @@ theorem symmetricQuadratic_isHomogeneous (S : ι → ι → K) :
   (rawQuadratic_isHomogeneous S).C_mul _
 
 omit [DecidableEq ι] in
-theorem dividedQuadratic_rename_equiv {κ : Type*} [Fintype κ] [DecidableEq κ]
+theorem dividedQuadratic_rename_equiv {κ : Type} [Fintype κ] [DecidableEq κ]
     (e : ι ≃ κ) (S : κ → κ → K) (m : ℕ) :
     MvPolynomial.rename e (dividedQuadratic (fun i j => S (e i) (e j)) m) =
       dividedQuadratic S m := by
@@ -356,7 +356,7 @@ variable [CharZero K]
 /-- Independent replicas factor at the actual divided quadratic top coefficient.
 The proof keeps the entire binomial expansion and discards other powers only by
 the homogeneous degree at each separate replica. -/
-theorem coeff_top_divided_sum_factorization {κ : Type*} [Fintype κ] [DecidableEq κ]
+theorem coeff_top_divided_sum_factorization {κ : Type} [Fintype κ] [DecidableEq κ]
     (P : MvPolynomial ι K) (Q : MvPolynomial κ K)
     (hP : P.IsHomogeneous 2) (_hQ : Q.IsHomogeneous 2) (m n : ℕ)
     (hm : Fintype.card ι = 2 * m) (_hn : Fintype.card κ = 2 * n) :
@@ -391,7 +391,7 @@ theorem coeff_top_divided_sum_factorization {κ : Type*} [Fintype κ] [Decidable
     AddMonoidAlgebra.coeff (Q ^ n) (topExponent κ)) * hfac
 
 omit [CharZero K] [DecidableEq ι] in
-theorem symmetricQuadratic_blockCovariance {κ : Type*} [Fintype κ] [DecidableEq κ]
+theorem symmetricQuadratic_blockCovariance {κ : Type} [Fintype κ] [DecidableEq κ]
     (S : ι → ι → K) (T : κ → κ → K) :
     symmetricQuadratic (blockCovariance S T) =
       MvPolynomial.rename Sum.inl (symmetricQuadratic S) +
@@ -401,7 +401,7 @@ theorem symmetricQuadratic_blockCovariance {κ : Type*} [Fintype κ] [DecidableE
 
 /-- Exact factorization for the divided covariance quadratic of two independent
 even replicas, with the ordinary binomial multiplicity fully canceled. -/
-theorem coeff_top_divided_blockCovariance {κ : Type*} [Fintype κ] [DecidableEq κ]
+theorem coeff_top_divided_blockCovariance {κ : Type} [Fintype κ] [DecidableEq κ]
     (S : ι → ι → K) (T : κ → κ → K) (m n : ℕ)
     (hm : Fintype.card ι = 2 * m) (hn : Fintype.card κ = 2 * n) :
     AddMonoidAlgebra.coeff (dividedQuadratic (blockCovariance S T) (m + n)) (topExponent (ι ⊕ κ)) =
@@ -414,7 +414,7 @@ theorem coeff_top_divided_blockCovariance {κ : Type*} [Fintype κ] [DecidableEq
 omit [CharZero K] in
 /-- In the odd case the independent covariance has zero squarefree coefficient,
 including when the total number of slots across both replicas is even. -/
-theorem coeff_top_divided_blockCovariance_of_odd {κ : Type*}
+theorem coeff_top_divided_blockCovariance_of_odd {κ : Type}
     [Fintype κ] [DecidableEq κ] (S : ι → ι → K) (T : κ → κ → K)
     (hodd : ¬Even (Fintype.card ι)) (m : ℕ) :
     AddMonoidAlgebra.coeff (dividedQuadratic (blockCovariance S T) m)
@@ -427,7 +427,7 @@ theorem coeff_top_divided_blockCovariance_of_odd {κ : Type*}
 omit [CharZero K] in
 /-- Relabelling the actual centered moment by an arbitrary equivalence does not
 change it; this follows from the literal coefficient bridge. -/
-theorem centeredMoment_relabel {κ : Type*} [Fintype κ] [DecidableEq κ]
+theorem centeredMoment_relabel {κ : Type} [Fintype κ] [DecidableEq κ]
     (B : E →ₗ[K] E →ₗ[K] K) (e : ι ≃ κ) (v : κ → E) :
     centeredMoment B (fun i => v (e i)) = centeredMoment B v := by
   have hc := Fintype.card_congr e
@@ -443,7 +443,7 @@ theorem centeredMoment_relabel {κ : Type*} [Fintype κ] [DecidableEq κ]
 /-- Independent replicas factor as actual finite Wick moments, for arbitrary
 finite arities. In particular the odd/odd case is zero for a proved coefficient
 reason, not an assumed independence axiom. -/
-theorem centeredMoment_independent_replicas {κ : Type*} [Fintype κ] [DecidableEq κ]
+theorem centeredMoment_independent_replicas {κ : Type} [Fintype κ] [DecidableEq κ]
     (B : E →ₗ[K] E →ₗ[K] K) (v : ι → E) (w : κ → E) :
     centeredMoment (replicaCovariance B)
       (Sum.elim (fun i => (v i, (0 : E))) (fun j => ((0 : E), w j))) =

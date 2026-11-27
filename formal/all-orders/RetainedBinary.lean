@@ -17,7 +17,7 @@ namespace KrennAllOrders.RetainedBinary
 open scoped BigOperators
 open MvPolynomial MatchingModel SiteAlgebra RootResponse CofactorResponse PhysicalEndpoint
 
-variable {K : Type*} [Field K] [CharZero K] {N D : ℕ}
+variable {K : Type} [Field K] [CharZero K] {N D : ℕ}
 
 /-- The physical sites retaining neither distinguished root. -/
 abbrev RetainedSites (p q : V N) := {v : V N // v ≠ p ∧ v ≠ q}

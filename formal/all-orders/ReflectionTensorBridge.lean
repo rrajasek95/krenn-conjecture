@@ -18,7 +18,7 @@ namespace KrennAllOrders.ReflectionTensorBridge
 open scoped BigOperators Classical
 open ReflectionResponses WickCovariance WickCoefficientBridge
 
-variable {R E F U κ : Type*} [Field R]
+variable {R E F U κ : Type} [Field R]
   [AddCommGroup E] [Module R E] [AddCommGroup F] [Module R F]
   [AddCommGroup U] [Module R U]
 
@@ -95,7 +95,7 @@ def prependSlot (n : ℕ) : Fin n ⊕ κ → Fin (n + 1) ⊕ κ := Sum.map Fin.s
 
 /-- Split ordered site-pairs into the two independent replica label sets,
 retaining every auxiliary root label in its selected replica. -/
-def splitSlotsEquiv {η : Type*} : (n : ℕ) →
+def splitSlotsEquiv {η : Type} : (n : ℕ) →
     PairSlots n (κ ⊕ η) ≃ (Fin n ⊕ κ) ⊕ (Fin n ⊕ η)
   | 0 => {
       toFun := Sum.elim (fun i => Sum.inl (Sum.inr i)) (fun j => Sum.inr (Sum.inr j))
@@ -156,12 +156,12 @@ def leftWord (n : ℕ) (u v : Fin n → E) (w : Words n) : Fin n → E :=
 def rightWord (n : ℕ) (u v : Fin n → E) (w : Words n) : Fin n → E :=
   fun i => if wordsEquiv n w i then u i else v i
 
-def splitReplicaInputs {η : Type*} (n : ℕ) (u v : Fin n → E) (w : Words n)
+def splitReplicaInputs {η : Type} (n : ℕ) (u v : Fin n → E) (w : Words n)
     (z : κ → E) (t : η → E) : (Fin n ⊕ κ) ⊕ (Fin n ⊕ η) → E × E :=
   Sum.elim (fun i => (Sum.elim (leftWord n u v w) z i, 0))
     (fun i => (0, Sum.elim (rightWord n u v w) t i))
 
-theorem wordInputs_eq_split {η : Type*} (n : ℕ) (u v : Fin n → E) (w : Words n)
+theorem wordInputs_eq_split {η : Type} (n : ℕ) (u v : Fin n → E) (w : Words n)
     (z : κ → E) (t : η → E) :
     wordInputs n (replicaLeft (R := R)) replicaRight u v w
       (Sum.elim (fun i => (z i, 0)) (fun i => (0, t i))) =
@@ -195,7 +195,7 @@ theorem wordInputs_eq_split {η : Type*} (n : ℕ) (u v : Fin n → E) (w : Word
 /-- Each selected determinant term factors into the two actual centered
 moments by a proved relabelling and the literal block-covariance bridge. -/
 theorem centeredMoment_wordInputs_factor [CharZero R] [Fintype κ]
-    {η : Type*} [Fintype η] (B : E →ₗ[R] E →ₗ[R] R)
+    {η : Type} [Fintype η] (B : E →ₗ[R] E →ₗ[R] R)
     (n : ℕ) (u v : Fin n → E) (w : Words n) (z : κ → E) (t : η → E) :
     centeredMoment (replicaCovariance B)
       (wordInputs n (replicaLeft (R := R)) replicaRight u v w
@@ -209,7 +209,7 @@ theorem centeredMoment_wordInputs_factor [CharZero R] [Fintype κ]
 /-- The complete alternating Wick contraction is exactly the signed
 receiving-word sum of products of independently constructed moments. -/
 theorem reflectedMoment_factor_sum [CharZero R] [Fintype κ]
-    {η : Type*} [Fintype η] (B : E →ₗ[R] E →ₗ[R] R)
+    {η : Type} [Fintype η] (B : E →ₗ[R] E →ₗ[R] R)
     (n : ℕ) (u v : Fin n → E) (z : κ → E) (t : η → E) :
     reflectedMoment B n u v
       (Sum.elim (fun i => (z i, 0)) (fun i => (0, t i))) =
@@ -229,7 +229,7 @@ noncomputable def momentTensor [Fintype κ] (B : E →ₗ[R] E →ₗ[R] R)
 /-- The determinant construction is the exact finite alternating pairing of
 receiving tensors, with all independent replica factors retained. -/
 theorem reflectedMoment_eq_pairing [CharZero R] [Fintype κ]
-    {η : Type*} [Fintype η] (B : E →ₗ[R] E →ₗ[R] R)
+    {η : Type} [Fintype η] (B : E →ₗ[R] E →ₗ[R] R)
     (n : ℕ) (u v : Fin n → E) (z : κ → E) (t : η → E) :
     reflectedMoment B n u v
       (Sum.elim (fun i => (z i, 0)) (fun i => (0, t i))) =

@@ -29,7 +29,7 @@ open scoped Matrix
 
 section Domain
 
-variable {R : Type*} [CommRing R] [IsDomain R]
+variable {R : Type} [CommRing R] [IsDomain R]
 
 /-- The alternating pairing on two-dimensional column vectors. -/
 def cross₂ (v w : Fin 2 → R) : R := v 0 * w 1 - v 1 * w 0
@@ -152,7 +152,7 @@ end Domain
 
 section AdaptedFrames
 
-variable {K : Type*} [Field K]
+variable {K : Type} [Field K]
 
 /-- An orthogonal frame whose first coordinate annihilates `P`, when
 `s² = P·P`. -/
@@ -197,7 +197,7 @@ end AdaptedFrames
 
 noncomputable section IndependentParameters
 
-variable {K : Type*} [CommRing K] [IsDomain K]
+variable {K : Type} [CommRing K] [IsDomain K]
 
 /-- The first independent polynomial parameter column. -/
 def parameterP : Fin 2 → MvPolynomial (Fin 4) K :=
@@ -274,7 +274,7 @@ end IndependentParameters
 
 noncomputable section PolynomialCovariance
 
-variable {K : Type*} [Field K]
+variable {K : Type} [Field K]
 
 /-- Evaluation assignment corresponding to a pair of two-dimensional columns. -/
 def columnAssignment (P Q : Fin 2 → K) : Fin 4 → K :=

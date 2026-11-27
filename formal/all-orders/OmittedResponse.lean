@@ -18,7 +18,7 @@ namespace KrennAllOrders.OmittedResponse
 open scoped BigOperators
 open MatchingModel SiteAlgebra RootResponse CofactorResponse
 
-variable {K : Type*} [Field K] [CharZero K] {N D : ℕ}
+variable {K : Type} [Field K] [CharZero K] {N D : ℕ}
 
 omit [CharZero K] in
 /-- The finite shifted odd response uses the same raw normalization as the
