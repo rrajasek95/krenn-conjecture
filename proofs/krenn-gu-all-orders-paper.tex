@@ -17,7 +17,7 @@
 \setlength{\parskip}{0.25em}
 \title{A two-replica proof of the Krenn--Gu conjecture}
 \author{}
-\date{September 26, 2026}
+\date{September 26, 2026\\[2pt]{\small Formalization references updated November 27, 2026}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -1174,7 +1174,7 @@ excludes \(r>0\); substituting a constant polynomial gives \(dp(0)=k\).
 
 The coefficient domain may itself be a polynomial ring. This elementary
 step, including its endpoint cancellation consequence, is formalized in
-\emph{PolynomialODE.lean}~\cite{lean}.
+\emph{KrennGu/EndpointPDE.lean}~\cite{lean}.
 
 \begin{proof}[Proof of Theorem~\ref{thm:endpoint}]
 We first eliminate the rank-one coefficient \(\psi\), then determine the
@@ -1385,7 +1385,7 @@ matchings in this model.
 
 The normalized equation-system statement is formalized in Lean for every
 even \(N\ge6\) and every \(D\ge3\), with arbitrary complex aggregate
-endpoint-colour weights~\cite{lean}. The real-weight transfer is also checked.
+endpoint-colour weights~\cite{lean}. Real weights are a special case.
 Lemma~\ref{lem:normalization} and the aggregation in
 Section~\ref{sec:overview} explain the mathematical bridge to the graph
 statement used here. Appendix~\ref{app:formal} gives the exact theorem,
@@ -1462,19 +1462,29 @@ endpoint-colour weights and the normalized equations
   0,&\kappa\text{ is mixed}.
  \end{cases}
 \]
-The final declaration is
-\texttt{UpstreamFullProof.eqSystem\_no\_solution\_ge6\_ge3}
-in \texttt{FullProof.lean}, within the namespace \texttt{KrennAllOrders}.
-An adapter identifies the local matching sums with the exact
-\texttt{MonochromaticQuantumGraph.WeightsN} and \texttt{EqSystemN}
-definitions in the pinned Formal Conjectures source. The final theorem
-has no remaining source-reduction or structural hypothesis.
+The final declaration, in \texttt{Solution.lean}, is
+\begin{center}
+\texttt{MonochromaticQuantumGraph.eqSystem\_no\_solution\_ge6\_ge3}.
+\end{center}
+Its statement is given separately in
+\texttt{Challenge.lean}, which copies the definitions
+\texttt{WeightsN} and \texttt{EqSystemN} of the Formal Conjectures project
+verbatim and imports nothing else beyond mathlib. The proof is carried out
+directly for those definitions. The final theorem has no remaining
+source-reduction or structural hypothesis.
+
+The proof is registered in the Palomar registry as entry
+\texttt{PALOMAR-2026-11-27-000065}. The registry's verification compares
+the proved statement with the stated one, restricts the proof to the three
+axioms named below, and replays it through the Lean kernel and two
+independent kernels.
 
 The checked proof covers the complete chain: the matching model, copy
 symmetries, response and omission identities, diagonal reduction, the
 polynomial matrix argument, the supported-edge identity, and the graph
-obstruction. The real-to-complex transfer and the corresponding real-weight
-corollaries are also formalized.
+obstruction. The statement for real weights follows at once, since a real
+solution is a complex solution; that deduction is not part of the
+registered proof.
 
 The dependency audit reports only three standard axioms:
 \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
@@ -1485,27 +1495,20 @@ Sections~\ref{sec:overview} and~\ref{sec:normalization} give the explicit
 mathematical translations from the multigraph formulation and arbitrary
 nonzero pure amplitudes used here. These explanatory translations should
 be distinguished from the exact interface of the linked Lean theorem.
-The artifact includes the pinned toolchain, source hashes, axiom reports,
-and commands for reproducing both the local proof and the upstream adapter.
+The repository pins the toolchain and the mathlib revision.
 
-For the local proof, install Lean through \texttt{elan} and run from the
+To rebuild the proof, install Lean through \texttt{elan} and run from the
 repository root:
 \begin{verbatim}
 cd formal/all-orders
 lake exe cache get
-python3 verify.py
+lake build
 \end{verbatim}
-The toolchain is Lean 4.33.1; the package manifest fixes its mathlib dependency.
-To check the exact upstream interface, prepare the Formal Conjectures checkout
-at the revision recorded in \texttt{formal/upstream-adapter/README.md}, then run
-from the repository root:
-\begin{verbatim}
-cd formal/upstream-adapter
-python3 verify.py --upstream /path/to/formal-conjectures
-\end{verbatim}
-This second command checks the pinned upstream revision and compiles the
-adapter, final complex theorem, and real corollaries. The linked reproduction
-instructions in~\cite{lean} specify the checkout and cache commands in full.
+The toolchain is Lean 4.35.0; the package manifest fixes its mathlib
+dependency. The build reports one expected warning, for the statement left
+unproved in \texttt{Challenge.lean}. The linked instructions
+in~\cite{lean} show how to print the axioms on which the final theorem
+depends.
 
 The written argument is based on the frozen mathematical source
 in~\cite{review}. The associated agent audits are internal research records;
@@ -1620,11 +1623,12 @@ Section 10.2(a), page 114: the first fundamental theorem for the orthogonal grou
 \bibitem{lean}
 Krenn--Gu research repository.
 Complete Lean formalization of the normalized Krenn--Gu equation system.
-Lean 4.33.1 source and verification records, September 26, 2026.
-\href{https://github.com/rrajasek95/krenn-conjecture/blob/5e7d0fe0b6058f4658ccc5dae5f148ea8e7bc248/formal/upstream-adapter/FullProof.lean}{Exact complex theorem},
-\href{https://github.com/rrajasek95/krenn-conjecture/blob/5e7d0fe0b6058f4658ccc5dae5f148ea8e7bc248/formal/upstream-adapter/RealCorollaries.lean}{real transfer and corollaries},
-\href{https://github.com/rrajasek95/krenn-conjecture/blob/5e7d0fe0b6058f4658ccc5dae5f148ea8e7bc248/formal/all-orders/README.md}{proof chain and reproduction instructions}, and
-\href{https://github.com/rrajasek95/krenn-conjecture/blob/5e7d0fe0b6058f4658ccc5dae5f148ea8e7bc248/formal/upstream-adapter/verification.json}{upstream verification metadata}.
+Lean 4.35.0 source at revision \texttt{56f495ae}, November 27, 2026,
+ported from the Lean 4.33.1 development of September 26, 2026.
+\href{https://github.com/rrajasek95/krenn-conjecture/blob/56f495ae11cf4729e6173477cb25afff7342c8cf/formal/all-orders/Challenge.lean}{Statement},
+\href{https://github.com/rrajasek95/krenn-conjecture/blob/56f495ae11cf4729e6173477cb25afff7342c8cf/formal/all-orders/Solution.lean}{final theorem},
+\href{https://github.com/rrajasek95/krenn-conjecture/blob/56f495ae11cf4729e6173477cb25afff7342c8cf/formal/all-orders/README.md}{proof chain and reproduction instructions}, and
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000065}{registry entry PALOMAR-2026-11-27-000065}.
 
 \bibitem{review}
 Krenn--Gu research repository.
