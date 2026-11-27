@@ -28,8 +28,6 @@ provide a shared replay command.
 | Sharper rates, smaller constants, and a paired-hafnian application | [Rate follow-ups](RATE-FOLLOWUPS.md) | — |
 | An explicit rate bound for arbitrary complex endpoint colors | [Full-model rate bound](GENERAL-RATE-BOUND.md) | — |
 | An explicit rate bound for all diagonal complex sources | [Quantitative follow-up](QUANTITATIVE-PROOF.md) | — |
-| The conjecture, prior work, and workspace findings | [Main explainer](EXPLAINER.md) | [Illustrated HTML](EXPLAINER.html) |
-| The six-site impossibility proof | [Proof walkthrough](SIX-SITE-PROOF.md) | [Illustrated HTML](SIX-SITE-PROOF.html) |
 | Architecture exclusions and fidelity–success tradeoffs | [Useful consequences](USEFUL-CONSEQUENCES.md) | [Illustrations and calculator](USEFUL-CONSEQUENCES.html) |
 | Which zero-output limits could threaten the rate bound? | [Boundary exclusions](RATE-BOUNDARIES.md) | — |
 | Perfect matchings and cancellation | — | [Interactive examples](EXPLAINER-LAB.html) |

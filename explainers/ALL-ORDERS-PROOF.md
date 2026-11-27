@@ -415,8 +415,6 @@ source, and a negative control missing the required third-color premise.
 Those checks support the algebra and scope; the argument for all sizes is
 the written analytic proof.
 
-The older [main explainer](EXPLAINER.md) and [six-site guide](SIX-SITE-PROOF.md)
-preserve the preceding research snapshot. This guide describes the subsequent
-all-orders closure. The [full proof](../proofs/krenn-gu-all-orders-two-replica-proof.md)
+This guide describes the all-orders proof. The [full proof](../proofs/krenn-gu-all-orders-two-replica-proof.md)
 contains every algebraic step, and its Section 6 gives the provenance of the
 graph lemma.

@@ -1,26 +1,29 @@
 # Krenn–Gu conjecture
 
-Lean formalization and written proof of the complex weighted equation-system
-conjecture: for every even `N ≥ 6` and every `D ≥ 3`, no assignment of complex
-edge weights has matching amplitude `1` on every monochromatic vertex colouring
-and `0` on every other colouring.
+A Lean 4 proof, with a written proof, of the Krenn–Gu conjecture on
+monochromatic quantum graphs in its complex weighted form: for every even
+`N ≥ 6` and every `D ≥ 3`, no assignment of complex weights to the
+endpoint-coloured edges of the complete graph on `N` vertices gives matching
+amplitude `1` to each of the `D` monochromatic vertex colourings and `0` to
+every other colouring. In quantum optics, this says that photon-pair sources
+and linear optics alone cannot produce a GHZ state of local dimension three
+or more on six or more photons.
 
-**Status:** the full complex theorem is Lean-verified, with no proof holes or
-additional axioms. The proof uses only `propext`, `Classical.choice`, and
-`Quot.sound`. The Lean project is laid out for the
-[Palomar registry](https://palomar-registry.org/), and
-[Formal Conjectures PR #6627](https://github.com/google-deepmind/formal-conjectures/pull/6627)
-records the result upstream.
+## Status
 
-[Paper PDF](proofs/krenn-gu-all-orders-paper.pdf) ·
-[Statement](formal/all-orders/Challenge.lean) ·
-[Proof of the statement](formal/all-orders/Solution.lean) ·
-[Proof-module guide](formal/all-orders/README.md)
+- **Machine-checked.** The proof is registered in the Palomar registry as
+  [PALOMAR-2026-11-27-000065](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000065).
+  It uses only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+- **Upstream.** [Formal Conjectures PR #6627](https://github.com/google-deepmind/formal-conjectures/pull/6627)
+  marks the statement as solved there and derives the special cases and the
+  real-weight statements from it.
+- **Written proof.** [A two-replica proof of the Krenn–Gu conjecture](proofs/krenn-gu-all-orders-paper.pdf)
+  is the account the Lean proof follows. It has not been peer reviewed.
 
-## Run the Lean formalization
+## Check the proof
 
 Install Git and [elan](https://github.com/leanprover/elan#installation), which
-provides `lean` and `lake`. The project pins Lean **4.35.0** and the matching
+provides `lean` and `lake`. The project pins Lean 4.35.0 and the matching
 Mathlib revision.
 
 ```sh
@@ -30,9 +33,10 @@ lake exe cache get
 lake build
 ```
 
-The build ends with one expected warning: the statement in `Challenge.lean` is
-left as `sorry`, and `Solution.lean` proves the same statement. To see the
-axioms the proof depends on, run
+The build ends with one expected warning: the statement in
+[`Challenge.lean`](formal/all-orders/Challenge.lean) is left as `sorry`, and
+[`Solution.lean`](formal/all-orders/Solution.lean) proves the same statement.
+To see the axioms the proof depends on:
 
 ```sh
 echo 'import Solution
@@ -40,64 +44,39 @@ echo 'import Solution
 lake env lean /tmp/Axioms.lean
 ```
 
-which prints `[propext, Classical.choice, Quot.sound]`.
-
 ## Read the proof
 
-- [Cited paper](proofs/krenn-gu-all-orders-paper.pdf) and
+- [The paper](proofs/krenn-gu-all-orders-paper.pdf) and its
   [LaTeX source](proofs/krenn-gu-all-orders-paper.tex).
-- [Written all-orders argument](proofs/krenn-gu-all-orders-two-replica-proof.md).
-- [Lean proof chain](formal/all-orders/README.md), from matching coefficients
-  through diagonalisation and endpoint identities to the graph contradiction.
-- [Statement](formal/all-orders/Challenge.lean), which copies the upstream Formal Conjectures definitions.
-- [Illustrated undergraduate guides](explainers/README.md), including the complete proof walkthrough.
+- [Guide to the Lean proof](formal/all-orders/README.md): which module proves
+  which step.
+- [Illustrated guide to the argument](explainers/ALL-ORDERS-PROOF.md), at
+  undergraduate level.
 
-## Timeline
+## Follow-up research
 
-Milestones are listed newest first. Written-proof audits and Lean verification
-are identified separately; dates follow the repository's Pacific-time records.
+The [research pages](research/README.md) collect three lines of work that
+grew out of the proof: how fast the production rate must fall as the output
+approaches a GHZ state, which sources produce a W state at the best rate, and
+which of the proof's methods are useful for design and for recovering a
+source from its output. These are written arguments with exact supporting
+checks. They are not machine-checked and have not been independently
+audited.
 
-- [2026-09-26] Verified real-to-complex transfer and five exact real corollaries; added their proof links to PR #6627.
-- [2026-09-26] Completed the full complex Lean theorem for every even `N ≥ 6` and `D ≥ 3`; submitted the fixed proof link for upstream review.
-- [2026-09-26] Published the cited all-orders paper and its LaTeX source.
-- [2026-09-26] Recorded the complete written two-replica proof and its internal analytic audits.
-- [2026-09-26] Froze the audited package for global diagonal reduction and the general eight- and ten-site results.
-- [2026-08-26] Archived the research program and computational results through August.
-- [2026-08-19] Recorded the audited written obstruction for diagonal eight-site sources.
-- [2026-08-14] Recorded the audited conditional clean-pair descent theorem.
-
-[Historical records and source commits](docs/history/README.md) preserve the
-earlier proof frontier and the scope of each milestone.
-
-## Repository guide
+## Repository layout
 
 | Location | Contents |
 | --- | --- |
-| [formal/](formal/README.md) | Completed Lean proof, with the statement, the proof, and the registry metadata. |
-| [proofs/](proofs/README.md) | The September paper and its source, supporting material, and earlier notes on partial results. |
-| [explainers/](explainers/README.md) | Illustrated undergraduate guides to the proof and its consequences. |
-| [research/](research/README.md) | Follow-up subprojects, current frontiers, and a shared replay command. |
-| [certification/](certification/) | Frozen historical proof packages, audits, and exact replay records. |
-| [docs/history/](docs/history/README.md) | Archived overview, proof sketch, and milestone references. |
-| [notes/](notes/) | Research notes and intermediate arguments, with their original evidence status. |
-| [computations/](computations/) | Research scripts and experiments; older root-level outputs are in [archive/](computations/archive/README.md). |
-| [references/](references/) | Background literature. |
+| [formal/all-orders/](formal/all-orders/README.md) | The Lean proof. |
+| [proofs/](proofs/README.md) | The paper, its source, and supporting material. |
+| [research/](research/README.md) | The follow-up projects and how to replay their checks. |
+| [notes/](notes/), [computations/](computations/) | The notes and computation packages the research pages depend on. |
+| [explainers/](explainers/README.md) | Illustrated guides to the proof and the research. |
 
-For a reproducible citation, link the statement in
-[`Challenge.lean`](formal/all-orders/Challenge.lean) at a fixed commit.
+The notes, computations and partial results from the search that led to the
+proof are no longer on `main`. They remain available at the tag
+[`archive-2026-11-27`](https://github.com/rrajasek95/krenn-conjecture/tree/archive-2026-11-27).
 
-## Research subprojects
+## Licence
 
-Each subproject collects its results, open questions, illustrated guides,
-and reproducible checks.
-The rate and design results are written research with exact supporting checks;
-independent audit is pending. The unrestricted targets below remain open.
-
-| Subproject | Results so far and next question |
-| --- | --- |
-| [GHZ fidelity and rate](research/ghz-rates/README.md) | An unrestricted exponent of $1/14$, cofactor tests for local square-root laws, and star-based fidelity gaps; pursuing the unrestricted square-root law. |
-| [Optimal W-state design](research/w-state-design/README.md) | A universal factor-two guarantee, all-even local optimality, and exact optima for broad classes; pursuing the exact global optimum. |
-| [Response identities and reconstruction](research/response-methods/README.md) | Reusable optimization certificates, source balancing, stability estimates, and source-reconstruction methods. |
-
-[Research overview and replay instructions](research/README.md) ·
-[Illustrated guides](explainers/README.md)
+Apache-2.0; see [LICENSE](LICENSE).

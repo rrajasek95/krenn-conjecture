@@ -7,4 +7,3 @@
 | [krenn-gu-all-orders-two-replica-proof.md](krenn-gu-all-orders-two-replica-proof.md) | The frozen written proof that the September paper was developed from. Its path and contents are fixed: the research checks record its hash. |
 | [six-site-arbitrary-complex-obstruction.md](six-site-arbitrary-complex-obstruction.md) | An earlier six-site argument, kept at this path for the same reason. |
 | [two-replica/](two-replica/PRESENTATION.md) | Supporting material for the September paper: the earlier short presentation, its build script, and the review records. |
-| [partial-results/](partial-results/) | Notes from July and August 2026 on particular cases and restricted classes of graphs. They predate the full proof and are superseded by it. |
