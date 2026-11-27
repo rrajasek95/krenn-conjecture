@@ -3,16 +3,20 @@ Copyright (c) 2026 Rishi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import WickCovariance
-import SiteAlgebra
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.Tactic.LinearCombination
+module
+
+public import WickCovariance
+public import SiteAlgebra
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Algebra.MvPolynomial.Equiv
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.Tactic.LinearCombination
 
 /-! # Actual squarefree coefficients of finite Wick pairing sums -/
+
+@[expose] public section
 
 namespace KrennAllOrders.WickCoefficientBridge
 
@@ -61,7 +65,7 @@ theorem prod_X_choice (f : ι → ι) :
 
 /-- Squarefree top extraction keeps exactly the bijective assignments. -/
 theorem coeff_top_prod_X_choice (f : ι → ι) :
-    MvPolynomial.coeff (topExponent ι) (∏ i, (MvPolynomial.X (f i) : MvPolynomial ι R)) =
+    AddMonoidAlgebra.coeff (∏ i, (MvPolynomial.X (f i) : MvPolynomial ι R)) (topExponent ι) =
       if Function.Bijective f then 1 else 0 := by
   rw [prod_X_choice]
   simp only [MvPolynomial.coeff_monomial, choiceExponent_eq_top_iff]
@@ -87,8 +91,8 @@ theorem sum_bijective_eq_sum_perm (w : (ι → ι) → R) :
 /-- Exact extraction for an arbitrary weighted assignment sum. This is the finite
 coefficient identity underlying the Wick pairing normalization. -/
 theorem coeff_top_weighted_choices (w : (ι → ι) → R) :
-    MvPolynomial.coeff (topExponent ι)
-      (∑ f : ι → ι, MvPolynomial.C (w f) * ∏ i, MvPolynomial.X (f i)) =
+    AddMonoidAlgebra.coeff (∑ f : ι → ι, MvPolynomial.C (w f) * ∏ i, MvPolynomial.X (f i))
+      (topExponent ι) =
       ∑ σ : Equiv.Perm ι, w σ := by
   simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, coeff_top_prod_X_choice]
   simp only [mul_ite, mul_one, mul_zero]
@@ -148,7 +152,7 @@ theorem rawQuadratic_pow_assignments (S : ι → ι → R) (m : ℕ) :
 /-- The all-distinct coefficient of the actual quadratic power is the full
 permutation pairing sum, before its `2^m m!` normalization. -/
 theorem coeff_top_rawQuadratic_pow (m : ℕ) (S : Slots m → Slots m → R) :
-    MvPolynomial.coeff (topExponent (Slots m)) (rawQuadratic S ^ m) =
+    AddMonoidAlgebra.coeff (rawQuadratic S ^ m) (topExponent (Slots m)) =
       ∑ σ : Equiv.Perm (Slots m), ∏ i : Fin m, S (σ ⟨i, 0⟩) (σ ⟨i, 1⟩) := by
   rw [rawQuadratic_pow_assignments]
   exact coeff_top_weighted_choices (R := R) (ι := Slots m)
@@ -163,9 +167,9 @@ omit [Fintype ι] [DecidableEq ι] in
 extractions. -/
 theorem coeff_sumRingEquiv (P : MvPolynomial (ι ⊕ κ) R)
     (d : ι →₀ ℕ) (e : κ →₀ ℕ) :
-    MvPolynomial.coeff e (MvPolynomial.coeff d (MvPolynomial.sumRingEquiv R ι κ P)) =
-      MvPolynomial.coeff (Finsupp.sumElim d e) P := by
-  simp [MvPolynomial.sumRingEquiv, MvPolynomial.coeff,
+    AddMonoidAlgebra.coeff (AddMonoidAlgebra.coeff (MvPolynomial.sumRingEquiv R ι κ P) d) e =
+      AddMonoidAlgebra.coeff P (Finsupp.sumElim d e) := by
+  simp [MvPolynomial.sumRingEquiv,
     AddMonoidAlgebra.curryRingEquiv, AddMonoidAlgebra.curryAddEquiv]
 
 omit [Fintype ι] [DecidableEq ι] in
@@ -191,9 +195,9 @@ omit [Fintype ι] [DecidableEq ι] in
 polynomials on their disjoint label sets. -/
 theorem coeff_rename_mul_rename (P : MvPolynomial ι R) (Q : MvPolynomial κ R)
     (d : ι →₀ ℕ) (e : κ →₀ ℕ) :
-    MvPolynomial.coeff (Finsupp.sumElim d e)
-      (MvPolynomial.rename Sum.inl P * MvPolynomial.rename Sum.inr Q) =
-        MvPolynomial.coeff d P * MvPolynomial.coeff e Q := by
+    AddMonoidAlgebra.coeff (MvPolynomial.rename Sum.inl P * MvPolynomial.rename Sum.inr Q)
+      (Finsupp.sumElim d e) =
+        AddMonoidAlgebra.coeff P d * AddMonoidAlgebra.coeff Q e := by
   rw [← coeff_sumRingEquiv, map_mul, sumRingEquiv_rename_left, sumRingEquiv_rename_right]
   rw [mul_comm (MvPolynomial.map MvPolynomial.C P), MvPolynomial.coeff_C_mul,
     MvPolynomial.coeff_map, mul_comm Q, MvPolynomial.coeff_C_mul]
@@ -208,19 +212,19 @@ theorem topExponent_sumElim :
 
 /-- In particular the full squarefree top coefficient factors across replicas. -/
 theorem coeff_top_rename_mul_rename (P : MvPolynomial ι R) (Q : MvPolynomial κ R) :
-    MvPolynomial.coeff (topExponent (ι ⊕ κ))
-      (MvPolynomial.rename Sum.inl P * MvPolynomial.rename Sum.inr Q) =
-        MvPolynomial.coeff (topExponent ι) P * MvPolynomial.coeff (topExponent κ) Q := by
+    AddMonoidAlgebra.coeff (MvPolynomial.rename Sum.inl P * MvPolynomial.rename Sum.inr Q)
+      (topExponent (ι ⊕ κ)) =
+        AddMonoidAlgebra.coeff P (topExponent ι) * AddMonoidAlgebra.coeff Q (topExponent κ) := by
   rw [← topExponent_sumElim, coeff_rename_mul_rename]
 
 /-- Binomial splitting retains the exact power and factorial bookkeeping of the
 two independent polynomial alphabets. -/
 theorem coeff_top_sum_rename_pow (P : MvPolynomial ι R) (Q : MvPolynomial κ R) (n : ℕ) :
-    MvPolynomial.coeff (topExponent (ι ⊕ κ))
-      ((MvPolynomial.rename Sum.inl P + MvPolynomial.rename Sum.inr Q) ^ n) =
+    AddMonoidAlgebra.coeff ((MvPolynomial.rename Sum.inl P + MvPolynomial.rename Sum.inr Q) ^ n)
+      (topExponent (ι ⊕ κ)) =
       ∑ k ∈ Finset.range (n + 1), (n.choose k : R) *
-        MvPolynomial.coeff (topExponent ι) (P ^ k) *
-        MvPolynomial.coeff (topExponent κ) (Q ^ (n - k)) := by
+        AddMonoidAlgebra.coeff (P ^ k) (topExponent ι) *
+        AddMonoidAlgebra.coeff (Q ^ (n - k)) (topExponent κ) := by
   rw [add_pow, MvPolynomial.coeff_sum]
   apply Finset.sum_congr rfl
   intro k _
@@ -236,7 +240,7 @@ end SplitCoefficients
 number of labelled slots. -/
 theorem coeff_top_pow_eq_zero (P : MvPolynomial ι R) (hP : P.IsHomogeneous 2)
     {m k : ℕ} (hcard : Fintype.card ι = 2 * m) (hne : k ≠ m) :
-    MvPolynomial.coeff (topExponent ι) (P ^ k) = 0 := by
+    AddMonoidAlgebra.coeff (P ^ k) (topExponent ι) = 0 := by
   apply (hP.pow k).coeff_eq_zero
   rw [topExponent_degree, hcard]
   omega
@@ -244,7 +248,7 @@ theorem coeff_top_pow_eq_zero (P : MvPolynomial ι R) (hP : P.IsHomogeneous 2)
 /-- An odd number of labelled slots cannot be filled by quadratic factors. -/
 theorem coeff_top_pow_eq_zero_of_odd (P : MvPolynomial ι R)
     (hP : P.IsHomogeneous 2) (hodd : ¬Even (Fintype.card ι)) (k : ℕ) :
-    MvPolynomial.coeff (topExponent ι) (P ^ k) = 0 := by
+    AddMonoidAlgebra.coeff (P ^ k) (topExponent ι) = 0 := by
   apply (hP.pow k).coeff_eq_zero
   rw [topExponent_degree]
   intro h
@@ -262,8 +266,8 @@ theorem topExponent_mapDomain (e : ι ≃ κ) :
   simp
 
 theorem coeff_top_rename_equiv (e : ι ≃ κ) (P : MvPolynomial ι R) :
-    MvPolynomial.coeff (topExponent κ) (MvPolynomial.rename e P) =
-      MvPolynomial.coeff (topExponent ι) P := by
+    AddMonoidAlgebra.coeff (MvPolynomial.rename e P) (topExponent κ) =
+      AddMonoidAlgebra.coeff P (topExponent ι) := by
   rw [← topExponent_mapDomain e, MvPolynomial.coeff_rename_mapDomain e e.injective]
 
 omit [DecidableEq ι] [DecidableEq κ] in
@@ -319,7 +323,7 @@ theorem dividedQuadratic_rename_equiv {κ : Type*} [Fintype κ] [DecidableEq κ]
 
 /-- The coefficient bridge has the same normalization as the finite Wick sum. -/
 theorem coeff_top_dividedQuadratic (m : ℕ) (S : Slots m → Slots m → K) :
-    MvPolynomial.coeff (topExponent (Slots m)) (dividedQuadratic S m) =
+    AddMonoidAlgebra.coeff (dividedQuadratic S m) (topExponent (Slots m)) =
       ((2 : K) ^ m * (m.factorial : K))⁻¹ *
         ∑ σ : Equiv.Perm (Slots m), ∏ i : Fin m, S (σ ⟨i, 0⟩) (σ ⟨i, 1⟩) := by
   rw [dividedQuadratic, symmetricQuadratic, mul_pow, ← map_pow,
@@ -331,19 +335,19 @@ divided covariance quadratic. This is an equality of coefficient constructions,
 not an added covariance axiom. -/
 theorem wickMoment_eq_coeff_dividedQuadratic (B : E →ₗ[K] E →ₗ[K] K)
     (m : ℕ) (v : Slots m → E) :
-    wickMoment B m v = MvPolynomial.coeff (topExponent (Slots m))
-      (dividedQuadratic (fun i j => B (v i) (v j)) m) := by
+    wickMoment B m v = AddMonoidAlgebra.coeff (dividedQuadratic (fun i j => B (v i) (v j)) m)
+      (topExponent (Slots m)) := by
   rw [wickMoment_apply, coeff_top_dividedQuadratic]
 
 /-- The same bridge on an arbitrary even finite label set. No preferred
 enumeration or coordinate order remains in the coefficient expression. -/
 theorem centeredMoment_eq_coeff_dividedQuadratic (B : E →ₗ[K] E →ₗ[K] K)
     (h : Even (Fintype.card ι)) (v : ι → E) :
-    centeredMoment B v = MvPolynomial.coeff (topExponent ι)
-      (dividedQuadratic (fun i j => B (v i) (v j)) (Fintype.card ι / 2)) := by
+    centeredMoment B v = AddMonoidAlgebra.coeff (dividedQuadratic (fun i j => B (v i) (v j)) (Fintype.card ι / 2))
+      (topExponent ι) := by
   rw [centeredMoment_of_even B h, wickMoment_eq_coeff_dividedQuadratic]
   rw [← coeff_top_rename_equiv (evenSlotsEquiv h)]
-  exact congrArg (MvPolynomial.coeff (topExponent ι))
+  exact congrArg (fun P => AddMonoidAlgebra.coeff P (topExponent ι))
     (dividedQuadratic_rename_equiv (evenSlotsEquiv h)
       (fun i j => B (v i) (v j)) (Fintype.card ι / 2))
 
@@ -356,17 +360,17 @@ theorem coeff_top_divided_sum_factorization {κ : Type*} [Fintype κ] [Decidable
     (P : MvPolynomial ι K) (Q : MvPolynomial κ K)
     (hP : P.IsHomogeneous 2) (_hQ : Q.IsHomogeneous 2) (m n : ℕ)
     (hm : Fintype.card ι = 2 * m) (_hn : Fintype.card κ = 2 * n) :
-    MvPolynomial.coeff (topExponent (ι ⊕ κ))
-      (MvPolynomial.C (((m + n).factorial : K)⁻¹) *
-        (MvPolynomial.rename Sum.inl P + MvPolynomial.rename Sum.inr Q) ^ (m + n)) =
-      MvPolynomial.coeff (topExponent ι) (MvPolynomial.C ((m.factorial : K)⁻¹) * P ^ m) *
-        MvPolynomial.coeff (topExponent κ) (MvPolynomial.C ((n.factorial : K)⁻¹) * Q ^ n) := by
+    AddMonoidAlgebra.coeff (MvPolynomial.C (((m + n).factorial : K)⁻¹) *
+        (MvPolynomial.rename Sum.inl P + MvPolynomial.rename Sum.inr Q) ^ (m + n))
+      (topExponent (ι ⊕ κ)) =
+      AddMonoidAlgebra.coeff (MvPolynomial.C ((m.factorial : K)⁻¹) * P ^ m) (topExponent ι) *
+        AddMonoidAlgebra.coeff (MvPolynomial.C ((n.factorial : K)⁻¹) * Q ^ n) (topExponent κ) := by
   rw [MvPolynomial.coeff_C_mul, coeff_top_sum_rename_pow]
   have hsum : (∑ k ∈ Finset.range (m + n + 1), ((m + n).choose k : K) *
-      MvPolynomial.coeff (topExponent ι) (P ^ k) *
-      MvPolynomial.coeff (topExponent κ) (Q ^ (m + n - k))) =
-      ((m + n).choose m : K) * MvPolynomial.coeff (topExponent ι) (P ^ m) *
-        MvPolynomial.coeff (topExponent κ) (Q ^ n) := by
+      AddMonoidAlgebra.coeff (P ^ k) (topExponent ι) *
+      AddMonoidAlgebra.coeff (Q ^ (m + n - k)) (topExponent κ)) =
+      ((m + n).choose m : K) * AddMonoidAlgebra.coeff (P ^ m) (topExponent ι) *
+        AddMonoidAlgebra.coeff (Q ^ n) (topExponent κ) := by
     rw [Finset.sum_eq_single m]
     · simp only [Nat.add_sub_cancel_left]
     · intro k _ hkm
@@ -383,8 +387,8 @@ theorem coeff_top_divided_sum_factorization {κ : Type*} [Fintype κ] [Decidable
   have hmn0 : ((m + n).factorial : K) ≠ 0 :=
     Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero (m + n))
   field_simp
-  linear_combination (MvPolynomial.coeff (topExponent ι) (P ^ m) *
-    MvPolynomial.coeff (topExponent κ) (Q ^ n)) * hfac
+  linear_combination (AddMonoidAlgebra.coeff (P ^ m) (topExponent ι) *
+    AddMonoidAlgebra.coeff (Q ^ n) (topExponent κ)) * hfac
 
 omit [CharZero K] [DecidableEq ι] in
 theorem symmetricQuadratic_blockCovariance {κ : Type*} [Fintype κ] [DecidableEq κ]
@@ -400,9 +404,9 @@ even replicas, with the ordinary binomial multiplicity fully canceled. -/
 theorem coeff_top_divided_blockCovariance {κ : Type*} [Fintype κ] [DecidableEq κ]
     (S : ι → ι → K) (T : κ → κ → K) (m n : ℕ)
     (hm : Fintype.card ι = 2 * m) (hn : Fintype.card κ = 2 * n) :
-    MvPolynomial.coeff (topExponent (ι ⊕ κ)) (dividedQuadratic (blockCovariance S T) (m + n)) =
-      MvPolynomial.coeff (topExponent ι) (dividedQuadratic S m) *
-        MvPolynomial.coeff (topExponent κ) (dividedQuadratic T n) := by
+    AddMonoidAlgebra.coeff (dividedQuadratic (blockCovariance S T) (m + n)) (topExponent (ι ⊕ κ)) =
+      AddMonoidAlgebra.coeff (dividedQuadratic S m) (topExponent ι) *
+        AddMonoidAlgebra.coeff (dividedQuadratic T n) (topExponent κ) := by
   simp only [dividedQuadratic, symmetricQuadratic_blockCovariance]
   exact coeff_top_divided_sum_factorization _ _ (symmetricQuadratic_isHomogeneous S)
     (symmetricQuadratic_isHomogeneous T) m n hm hn
@@ -413,8 +417,8 @@ including when the total number of slots across both replicas is even. -/
 theorem coeff_top_divided_blockCovariance_of_odd {κ : Type*}
     [Fintype κ] [DecidableEq κ] (S : ι → ι → K) (T : κ → κ → K)
     (hodd : ¬Even (Fintype.card ι)) (m : ℕ) :
-    MvPolynomial.coeff (topExponent (ι ⊕ κ))
-      (dividedQuadratic (blockCovariance S T) m) = 0 := by
+    AddMonoidAlgebra.coeff (dividedQuadratic (blockCovariance S T) m)
+      (topExponent (ι ⊕ κ)) = 0 := by
   rw [dividedQuadratic, symmetricQuadratic_blockCovariance,
     MvPolynomial.coeff_C_mul, coeff_top_sum_rename_pow]
   simp only [coeff_top_pow_eq_zero_of_odd _ (symmetricQuadratic_isHomogeneous S) hodd,

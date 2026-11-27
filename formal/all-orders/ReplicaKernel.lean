@@ -1,5 +1,7 @@
-import EndpointPDE
-import Mathlib.Algebra.MvPolynomial.PDeriv
+module
+
+public import EndpointPDE
+public import Mathlib.Algebra.MvPolynomial.PDeriv
 
 /-!
 # The literal finite two-replica kernel
@@ -10,6 +12,8 @@ copies; its matrix entries are literal partial derivatives, followed by setting
 the auxiliary `u,v` columns to zero.  Source boundary identities and scalar
 kernel covariance remain explicit inputs until the physical-source bridge.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

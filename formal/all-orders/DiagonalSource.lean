@@ -3,8 +3,10 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import OmissionConstancy
-import BinarySourceInterface
+module
+
+public import OmissionConstancy
+public import BinarySourceInterface
 
 /-! # Global diagonal reduction of the original complex weighted source
 
@@ -13,6 +15,8 @@ response theorem supplies the finite source identity, actual replica rotation
 forces pure even-response constancy, and degree extraction/polarization gives
 the cofactor matrix identities for the original weights.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.DiagonalSource
 

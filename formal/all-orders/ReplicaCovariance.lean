@@ -1,10 +1,12 @@
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # The algebraic two-replica matrix step
@@ -15,6 +17,8 @@ assumed implicitly: callers must supply the two explicit wedge identities and
 the two off-diagonal divisibilities.  Over independent polynomial parameters,
 these hypotheses force a polynomial scalar-plus-outer-product normal form.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,7 +1,9 @@
-import WickReplicaBridge
-import ReflectionResponses
-import ReflectionTensorBridge
-import BinaryPairing
+module
+
+public import WickReplicaBridge
+public import ReflectionResponses
+public import ReflectionTensorBridge
+public import BinaryPairing
 
 /-!
 # Actual finite Wick response pairing and replica rotation
@@ -10,6 +12,8 @@ The kernel is the actual shifted moment of the full product of local alternating
 determinants. Its rotation law follows from the constructed moment and literal
 covariance invariance, not from a supplied response-kernel axiom.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.WickPairing
 

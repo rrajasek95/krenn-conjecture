@@ -1,6 +1,8 @@
-import WickCoefficientBridge
-import WickRootBridge
-import Mathlib.Algebra.MvPolynomial.Coeff
+module
+
+public import WickCoefficientBridge
+public import WickRootBridge
+public import Mathlib.Algebra.MvPolynomial.Coeff
 
 /-!
 # Shifted finite Wick moments and literal source coefficients
@@ -8,6 +10,8 @@ import Mathlib.Algebra.MvPolynomial.Coeff
 The mean expansion is related to the actual squarefree coefficients, including
 the inverse factorials. No Gaussian evaluation or reflection identity is assumed.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.WickShiftedBridge
 
@@ -77,9 +81,9 @@ theorem antidiagonal_top_eq :
 
 /-- Complete coefficient convolution over all mean subsets. -/
 theorem coeff_top_mul (P Q : MvPolynomial ι R) :
-    MvPolynomial.coeff (topExponent ι) (P * Q) =
-      ∑ s : Finset ι, MvPolynomial.coeff (subsetExponent s) P *
-        MvPolynomial.coeff (subsetExponent sᶜ) Q := by
+    AddMonoidAlgebra.coeff (P * Q) (topExponent ι) =
+      ∑ s : Finset ι, AddMonoidAlgebra.coeff P (subsetExponent s) *
+        AddMonoidAlgebra.coeff Q (subsetExponent sᶜ) := by
   rw [MvPolynomial.coeff_mul, antidiagonal_top_eq, Finset.sum_image]
   intro s _ t _ h
   exact subsetExponent_injective (congrArg Prod.fst h)
@@ -91,7 +95,7 @@ theorem subsetExponent_mapDomain (s : Finset ι) :
   ext i
   by_cases hi : i ∈ s
   · rw [show i = (⟨i, hi⟩ : {i // i ∈ s}).val from rfl,
-      Finsupp.mapDomain_apply Subtype.val_injective]
+      Finsupp.mapDomain_apply_of_injective Subtype.val_injective]
     simp [hi]
   · rw [Finsupp.mapDomain_of_notMem_range]
     · simp [hi]
@@ -101,9 +105,9 @@ omit [Fintype ι] in
 /-- Restricting variables to a subset preserves precisely its squarefree
 coefficient; the discarded variables are set to zero. -/
 theorem coeff_subset_eq_restrict (s : Finset ι) (P : MvPolynomial ι R) :
-    MvPolynomial.coeff (subsetExponent s) P =
-      MvPolynomial.coeff (topExponent {i // i ∈ s})
-        (MvPolynomial.killCompl (Subtype.val_injective (p := fun i => i ∈ s)) P) := by
+    AddMonoidAlgebra.coeff P (subsetExponent s) =
+      AddMonoidAlgebra.coeff (MvPolynomial.killCompl (Subtype.val_injective (p := fun i => i ∈ s)) P)
+        (topExponent {i // i ∈ s}) := by
   rw [MvPolynomial.coeff_killCompl, subsetExponent_mapDomain]
 
 omit [Fintype ι] in
@@ -120,7 +124,7 @@ theorem subsetExponent_multinomial (s : Finset ι) :
 
 /-- The multinomial coefficient of the row power on a squarefree subset. -/
 theorem coeff_subset_linearPolynomial_pow (μ : ι → R) (s : Finset ι) (d : ℕ) :
-    MvPolynomial.coeff (subsetExponent s) (linearPolynomial μ ^ d) =
+    AddMonoidAlgebra.coeff (linearPolynomial μ ^ d) (subsetExponent s) =
       if s.card = d then (s.card.factorial : R) * ∏ i ∈ s, μ i else 0 := by
   have hlin : linearPolynomial μ = ∑ i : ι, μ i • (MvPolynomial.X i : MvPolynomial ι R) := by
     simp only [linearPolynomial, MvPolynomial.smul_eq_C_mul]
@@ -189,7 +193,7 @@ omit [CharZero K] in
 moment when the subset has the required number of slots. -/
 theorem coeff_subset_dividedQuadratic (B : E →ₗ[K] E →ₗ[K] K) (v : ι → E)
     (s : Finset ι) (k : ℕ) (hk : s.card = 2 * k) :
-    MvPolynomial.coeff (subsetExponent s) (dividedQuadratic (fun i j => B (v i) (v j)) k) =
+    AddMonoidAlgebra.coeff (dividedQuadratic (fun i j => B (v i) (v j)) k) (subsetExponent s) =
       centeredMoment B (fun i : {i // i ∈ s} => v i) := by
   have hc : Fintype.card {i // i ∈ s} = 2 * k := by simpa using hk
   have heven : Even (Fintype.card {i // i ∈ s}) := ⟨k, by omega⟩
@@ -201,7 +205,7 @@ omit [CharZero K] in
 /-- A wrong-size subset coefficient of the divided quadratic is zero. -/
 theorem coeff_subset_dividedQuadratic_of_ne (S : ι → ι → K)
     (s : Finset ι) (k : ℕ) (hk : s.card ≠ 2 * k) :
-    MvPolynomial.coeff (subsetExponent s) (dividedQuadratic S k) = 0 := by
+    AddMonoidAlgebra.coeff (dividedQuadratic S k) (subsetExponent s) = 0 := by
   apply ((symmetricQuadratic_isHomogeneous S).pow k).C_mul _ |>.coeff_eq_zero
   rw [subsetExponent_degree]
   omega
@@ -217,10 +221,10 @@ corresponding literal divided row/quadratic coefficient. -/
 theorem meanSlice_eq_coeff (B : E →ₗ[K] E →ₗ[K] K) (μ : E →ₗ[K] K)
     (v : ι → E) (d k : ℕ) (hcard : Fintype.card ι = d + 2 * k) :
     meanSlice B μ d v =
-      MvPolynomial.coeff (topExponent ι)
-        (MvPolynomial.C ((d.factorial : K)⁻¹) *
+      AddMonoidAlgebra.coeff (MvPolynomial.C ((d.factorial : K)⁻¹) *
           linearPolynomial (fun i => μ (v i)) ^ d *
-            dividedQuadratic (fun i j => B (v i) (v j)) k) := by
+            dividedQuadratic (fun i j => B (v i) (v j)) k)
+        (topExponent ι) := by
   classical
   rw [meanSlice, mul_assoc, MvPolynomial.coeff_C_mul, coeff_top_mul, Finset.mul_sum]
   apply Finset.sum_congr rfl
@@ -285,10 +289,10 @@ theorem shiftedMoment_eq_coeff_sum (B : E →ₗ[K] E →ₗ[K] K)
     shiftedMoment B μ v =
       ∑ d ∈ Finset.range (Fintype.card ι + 1),
         if Even (Fintype.card ι - d) then
-          MvPolynomial.coeff (topExponent ι)
-            (MvPolynomial.C ((d.factorial : K)⁻¹) *
+          AddMonoidAlgebra.coeff (MvPolynomial.C ((d.factorial : K)⁻¹) *
               linearPolynomial (fun i => μ (v i)) ^ d *
                 dividedQuadratic (fun i j => B (v i) (v j)) ((Fintype.card ι - d) / 2))
+            (topExponent ι)
         else 0 := by
   rw [shiftedMoment_eq_sum_meanSlice]
   apply Finset.sum_congr rfl

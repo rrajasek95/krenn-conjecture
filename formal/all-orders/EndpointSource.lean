@@ -3,9 +3,11 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import PhysicalEndpoint
-import BinaryPairing
-import RetainedBinary
+module
+
+public import PhysicalEndpoint
+public import BinaryPairing
+public import RetainedBinary
 
 /-! # Physical endpoint source inputs
 
@@ -13,6 +15,8 @@ This module specializes the constructed retained response to actual receiving
 words. Its remaining higher-response premises are the original source's
 finite odd response polynomials, not endpoint or retained-source equations.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.EndpointSource
 
@@ -79,8 +83,8 @@ theorem scalar_boundary (m : ℕ) (W : WeightsN (2 * (m + 1)) D K)
         (wordExponent ι (CofactorResponse.retainedVertices p q))) +
       C (edgeMatrix W (p, b) (q, b)) * X 0 * endpointResponse m W p q b h
         (wordExponent ι (CofactorResponse.retainedVertices p q))) =
-      X 0 * C (coeff (wordExponent ι (CofactorResponse.retainedVertices p q))
-        (pureRetainedWord p q b)) := by
+      X 0 * C (AddMonoidAlgebra.coeff (pureRetainedWord p q b)
+        (wordExponent ι (CofactorResponse.retainedVertices p q))) := by
   classical
   have he := mean_scalar_boundary m W hW p q hpq b h hbh
     (Function.update ι q b) (by simp) (hdiag p q h b hbh.symm)
@@ -163,7 +167,7 @@ theorem u_boundary (m : ℕ) (W : WeightsN (2 * (m + 1)) D K)
     (hz (Function.update ι p h) (onPalette_update ι b h h p hι (Or.inr rfl))) (a 1) 0
   rw [retainedExponent_update q p ι h, retainedVertices_symm q p] at he
   rw [retainedQuadratic_symm W q p] at he
-  simpa only [mul_zero, zero_mul, C_0, zero_add, add_zero, coeff_zero, map_zero] using he
+  simpa only [mul_zero, zero_mul, C_0, zero_add, add_zero, MvPolynomial.coeff_zero, map_zero] using he
 
 omit [CharZero K] in
 theorem eraseSite_idempotent (q : V N) (P : PhysicalPolynomial N D K) :
@@ -180,12 +184,12 @@ omit [CharZero K] in
 coefficient contribution unchanged, with no assumption on its other factor. -/
 theorem coeff_erased_row_mul (q : V N) (L : List (V N)) (hq : q ∉ L)
     (ι : V N → Fin D) (row P : PhysicalPolynomial N D K) :
-    coeff (wordExponent ι L) (eraseSite q row * P) =
-      coeff (wordExponent ι L) (row * P) := by
+    AddMonoidAlgebra.coeff (eraseSite q row * P) (wordExponent ι L) =
+      AddMonoidAlgebra.coeff (row * P) (wordExponent ι L) := by
   calc
-    _ = coeff (wordExponent ι L) (eraseSite q (eraseSite q row * P)) :=
+    _ = AddMonoidAlgebra.coeff (eraseSite q (eraseSite q row * P)) (wordExponent ι L) :=
       (CofactorResponse.coeff_word_eraseSite q _ ι L hq).symm
-    _ = coeff (wordExponent ι L) (eraseSite q (row * P)) := by
+    _ = AddMonoidAlgebra.coeff (eraseSite q (row * P)) (wordExponent ι L) := by
       simp only [map_mul, eraseSite_idempotent]
     _ = _ := CofactorResponse.coeff_word_eraseSite q _ ι L hq
 
@@ -195,8 +199,8 @@ word, even when multiplied by an arbitrary physical polynomial. -/
 theorem coeff_retainedRow_pure_other (W : WeightsN N D K)
     (hdiag : DiagonalSource W) (p q : V N) (b h : Fin D) (hbh : b ≠ h)
     (P : PhysicalPolynomial N D K) :
-    coeff (wordExponent (fun _ => h) (CofactorResponse.retainedVertices p q))
-      (retainedRow W p q b * P) = 0 := by
+    AddMonoidAlgebra.coeff (retainedRow W p q b * P)
+      (wordExponent (fun _ => h) (CofactorResponse.retainedVertices p q)) = 0 := by
   classical
   rw [retainedRow, coeff_erased_row_mul q _
     (by simp [CofactorResponse.mem_retainedVertices]), coeff_rowPolynomial_mul _ _ _ _
@@ -227,16 +231,16 @@ theorem pure_second_response_pderiv_zero (m : ℕ) (W : WeightsN N D K)
 whose corresponding variable has positive exponent. -/
 theorem coeff_zero_of_pderiv_zero (P : ReplicaKernel.MeanPolynomial K)
     (i : Fin 4) (n : Fin 4 →₀ ℕ) (hn : n i ≠ 0) (hP : pderiv i P = 0) :
-    coeff n P = 0 := by
+    AddMonoidAlgebra.coeff P n = 0 := by
   classical
   have hle : Finsupp.single i 1 ≤ n := Finsupp.single_le_iff.mpr (by omega)
   have hi : (n - Finsupp.single i 1 : Fin 4 →₀ ℕ) i + 1 = n i := by
     simp only [Finsupp.tsub_apply, Finsupp.single_eq_same]
     omega
-  have hc := congrArg (coeff (n - Finsupp.single i 1)) hP
+  have hc := congrArg (fun P => AddMonoidAlgebra.coeff P (n - Finsupp.single i 1)) hP
   have hiK : ((n - Finsupp.single i 1 : Fin 4 →₀ ℕ) i : K) + 1 = (n i : K) := by
     exact_mod_cast hi
-  rw [coeff_pderiv, tsub_add_cancel_of_le hle, hiK, coeff_zero] at hc
+  rw [coeff_pderiv, tsub_add_cancel_of_le hle, hiK, MvPolynomial.coeff_zero] at hc
   exact (mul_eq_zero.mp hc).resolve_right (Nat.cast_ne_zero.mpr hn)
 
 /-- Restricting the auxiliary means to zero leaves a constant polynomial
@@ -246,8 +250,8 @@ theorem binaryMean_constant_of_pderiv_zero (P : ReplicaKernel.MeanPolynomial K)
     ReplicaKernel.binaryMean i P = C (eval (0 : Fin 4 → K) P) := by
   classical
   have hmon (n : Fin 4 →₀ ℕ) (hn : n ∈ P.support) :
-      ReplicaKernel.binaryMean i (monomial n (coeff n P)) =
-        C (eval (0 : Fin 4 → K) (monomial n (coeff n P))) := by
+      ReplicaKernel.binaryMean i (monomial n (AddMonoidAlgebra.coeff P n)) =
+        C (eval (0 : Fin 4 → K) (monomial n (AddMonoidAlgebra.coeff P n))) := by
     have hn₀ : n 0 = 0 := by
       by_contra h
       exact (mem_support_iff.mp hn) (coeff_zero_of_pderiv_zero P 0 n h h₀)
@@ -257,9 +261,9 @@ theorem binaryMean_constant_of_pderiv_zero (P : ReplicaKernel.MeanPolynomial K)
     simp only [ReplicaKernel.binaryMean, eval₂Hom_monomial, eval_monomial, map_mul]
     simp [Fin.prod_univ_succ, hn₀, hn₁]
   calc
-    _ = ∑ n ∈ P.support, ReplicaKernel.binaryMean i (monomial n (coeff n P)) := by
+    _ = ∑ n ∈ P.support, ReplicaKernel.binaryMean i (monomial n (AddMonoidAlgebra.coeff P n)) := by
       rw [← map_sum, ← as_sum P]
-    _ = ∑ n ∈ P.support, C (eval (0 : Fin 4 → K) (monomial n (coeff n P))) := by
+    _ = ∑ n ∈ P.support, C (eval (0 : Fin 4 → K) (monomial n (AddMonoidAlgebra.coeff P n))) := by
       apply Finset.sum_congr rfl
       intro n hn
       exact hmon n hn
@@ -305,8 +309,8 @@ theorem cap_origin (m : ℕ) (W : WeightsN (2 * (m + 1)) D K)
         (wordExponent ι (CofactorResponse.retainedVertices p q)))) +
       C (edgeMatrix W (p, h) (q, h)) * endpointResponse m W p q b h
         (wordExponent ι (CofactorResponse.retainedVertices p q))) =
-      coeff (wordExponent ι (CofactorResponse.retainedVertices p q))
-        (pureRetainedWord p q h) := by
+      AddMonoidAlgebra.coeff (pureRetainedWord p q h)
+        (wordExponent ι (CofactorResponse.retainedVertices p q)) := by
   classical
   have hs := mean_second_source_boundary m W hW p q hpq b h hbh
     (Function.update ι q h) (by simp) (hdiag p q b h hbh)

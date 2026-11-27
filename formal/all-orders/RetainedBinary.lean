@@ -3,10 +3,14 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import PhysicalEndpoint
-import BinaryPairing
+module
+
+public import PhysicalEndpoint
+public import BinaryPairing
 
 /-! # Binary receiving tensors on an actual twice-deleted physical core -/
+
+@[expose] public section
 
 namespace KrennAllOrders.RetainedBinary
 
@@ -42,8 +46,8 @@ omit [CharZero K] in
 /-- The literal pure retained word is exactly the pure binary tensor. -/
 theorem coeff_pureRetainedWord (p q : V N) (b h : Fin D) (hbh : b ≠ h)
     (w : RetainedSites p q → Bool) :
-    coeff (wordExponent (receivingWord p q b h w) (retainedVertices p q))
-      (pureRetainedWord (K := K) p q h) =
+    AddMonoidAlgebra.coeff (pureRetainedWord (K := K) p q h)
+      (wordExponent (receivingWord p q b h w) (retainedVertices p q)) =
       BinaryPairing.pure true w := by
   classical
   unfold pureRetainedWord BinaryPairing.pure
@@ -96,8 +100,8 @@ omit [CharZero K] in
 /-- The other pure retained word is the pure false receiving tensor. -/
 theorem coeff_pureRetainedWord_false (p q : V N) (b h : Fin D) (hbh : b ≠ h)
     (w : RetainedSites p q → Bool) :
-    coeff (wordExponent (receivingWord p q b h w) (retainedVertices p q))
-      (pureRetainedWord (K := K) p q b) = BinaryPairing.pure false w := by
+    AddMonoidAlgebra.coeff (pureRetainedWord (K := K) p q b)
+      (wordExponent (receivingWord p q b h w) (retainedVertices p q)) = BinaryPairing.pure false w := by
   classical
   unfold pureRetainedWord BinaryPairing.pure
   rw [coeff_monomial]

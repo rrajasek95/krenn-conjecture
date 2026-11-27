@@ -1,5 +1,7 @@
-import GramInvariants
-import PolynomialODE
+module
+
+public import GramInvariants
+public import PolynomialODE
 
 /-!
 # Coordinate boundary equations imply the finite endpoint identity
@@ -12,6 +14,8 @@ belongs to the source/replica modules.
 The Cartesian variables are `(P₀,P₁,Q₀,Q₁)`, and the Gram variables are
 `(σ,τ,c)`.  In particular, this file never assumes a Gram-coordinate ODE.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

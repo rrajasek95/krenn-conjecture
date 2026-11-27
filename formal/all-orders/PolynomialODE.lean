@@ -3,7 +3,9 @@ Copyright (c) 2026 Rishi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import Mathlib.Algebra.Polynomial.Derivative
+module
+
+public import Mathlib.Algebra.Polynomial.Derivative
 
 /-!
 # Finite polynomial ODEs for the two-replica endpoint argument
@@ -17,6 +19,8 @@ This formalizes only the polynomial ODE step of
 `proofs/krenn-gu-all-orders-two-replica-proof.md`, Section 4. It does not formalize
 the source identities or their reduction to these equations.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,0 +1,126 @@
+version: v0.4
+
+project:
+  name: "Krenn–Gu conjecture on monochromatic quantum graphs: no complex solution for even N ≥ 6 and D ≥ 3"
+  description: >-
+    A Lean 4 proof of the complex weighted form of the Krenn–Gu conjecture on
+    monochromatic quantum graphs, for every even number of vertices N ≥ 6 and
+    every number of colours D ≥ 3. A weighting assigns a complex number to every
+    edge of the complete graph K_N together with a colour at each endpoint. The
+    equation system asks that the weighted sum over perfect matchings inducing a
+    given vertex colouring equal 1 for each of the D constant colourings and 0
+    for every other colouring. The theorem
+    `MonochromaticQuantumGraph.eqSystem_no_solution_ge6_ge3` states that no such
+    weighting exists. The weights are arbitrary complex numbers: no positivity,
+    reality, symmetry in the endpoint colours, sparsity, or genericity is
+    assumed. In quantum optics the statement says that probabilistic photon-pair
+    sources and linear optics, without further resources, cannot produce a GHZ
+    state of local dimension three or more on six or more photons. The
+    definitions and the statement are those of the Formal Conjectures file
+    `FormalConjectures/Paper/MonochromaticQuantumGraph.lean`, copied into the
+    Challenge so that it imports only Mathlib. The proof reduces to three
+    colours, represents matching sums by formal Wick pairings on two copies of
+    the pairing table, uses the resulting orthogonal symmetry to show that every
+    contributing edge has equal endpoint colours and that each colour class is a
+    single perfect matching, and concludes with an alternating-cycle obstruction
+    for three perfect matchings. The proof uses only the axioms `propext`,
+    `Classical.choice` and `Quot.sound`.
+  authors:
+    - Rishi Rajasekaran
+  responsible_maintainers:
+    - Rishi Rajasekaran
+  license: Apache-2.0
+  url: https://github.com/rrajasek95/krenn-conjecture
+
+classification:
+  arxiv: [math.CO, quant-ph]
+  msc2020: [05C70, 05C15, 81P40]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI coding agents (Anthropic Claude models in Claude Code and OpenAI
+        Codex), directed by the author, several running in parallel on separate
+        parts of the proof.
+      notes: >-
+        The mathematical argument, the Lean proof, the written paper and this
+        metadata were developed with substantial AI assistance. AI agents wrote
+        most of the Lean code and carried out the internal statement and
+        proof audits. The author directed the work, chose the target statement,
+        and is responsible for the submission. Commit trailers in the
+        repository record the Claude models that co-authored individual
+        commits.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Before submission the proof was checked by the Lean kernel with an axiom
+    check on the final theorem, and the statement was compared with the
+    upstream Formal Conjectures statement by AI agents. An earlier revision of
+    the proof (Lean 4.33.1, before the port to the module system) was replayed
+    on a separate machine by an unaffiliated third party, who reported the
+    result on Formal Conjectures pull request 6627. No human expert has
+    reviewed the mathematics or the paper.
+
+sources:
+  - title: "A proof that the Krenn–Gu equation system has no complex solution for even N ≥ 6 and D ≥ 3"
+    type: original-proof
+    relationship: other
+    authors:
+      - Rishi Rajasekaran
+    url: https://github.com/rrajasek95/krenn-conjecture/blob/main/proofs/krenn-gu-all-orders-paper.pdf
+    note: >-
+      The written account of the proof formalised here is the manuscript "A
+      two-replica proof of the Krenn–Gu conjecture" in this repository. It has
+      not been published or peer reviewed elsewhere. To the author's knowledge
+      the general statement was open: Formal Conjectures listed it as
+      `research open` at commit f606af160664c5a10952e9a957b100a1cd45bbeb, and
+      previously only particular cases and restricted classes of graphs were
+      known. The author has not carried out an exhaustive literature search.
+  - title: "Quantum Experiments and Graphs: Multiparty States as Coherent Superpositions of Perfect Matchings"
+    type: paper
+    relationship: background
+    authors: [Mario Krenn, Xuemei Gu, Anton Zeilinger]
+    doi: 10.1103/PhysRevLett.119.240403
+    note: Introduces the correspondence between photon-pair experiments and weighted edge-coloured graphs.
+  - title: "Questions on the Structure of Perfect Matchings inspired by Quantum Physics"
+    type: paper
+    relationship: background
+    authors: [Mario Krenn, Xuemei Gu, Dániel Soltész]
+    arxiv: "1902.06023"
+    doi: 10.5592/CO/CCD.2018.05
+    note: States the conjecture in graph-theoretic form.
+  - title: "Answer to 'Graphs with only disjoint perfect matchings'"
+    type: web discussion
+    relationship: other
+    authors: [Ilya Bogdanov]
+    url: https://mathoverflow.net/a/267013
+    note: >-
+      Bogdanov's obstruction for graphs whose perfect matchings are pairwise
+      disjoint. The last step of the proof, once each colour class is known to
+      be a single perfect matching, is an adapted version of this
+      alternating-cycle argument and is proved from scratch in Lean.
+  - title: "Krenn–Gu conjecture for sparse graphs"
+    type: paper
+    relationship: background
+    authors: [L. Sunil Chandran, Rishikesh Gajjala, Abraham M. Illickan]
+    doi: 10.4230/LIPIcs.MFCS.2024.41
+    arxiv: "2407.00303"
+    note: Earlier partial results; Theorem 7 records Bogdanov's obstruction.
+
+related_formalizations:
+  - id: google-deepmind/formal-conjectures
+    relationship: builds-on
+    note: >-
+      The definitions `EdgeN`, `WeightsN`, `pmSumN`, `EqSystemN` and the theorem
+      statement are copied from `FormalConjectures/Paper/MonochromaticQuantumGraph.lean`
+      at commit f606af160664c5a10952e9a957b100a1cd45bbeb, with the repository's
+      `category`, `AMS` and `formal_proof` attributes removed. The two colour
+      restriction lemmas used in the Solution are also taken from that file.
+  - id: algal/krenn-gu-6x3-certificate
+    relationship: independent
+    note: >-
+      A Lean proof of the single case N = 6, D = 3, by a computational
+      certificate. The present proof covers that case by a different method and
+      does not use it.

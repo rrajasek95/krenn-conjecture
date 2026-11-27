@@ -3,10 +3,14 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import RootResponse
-import Mathlib.Tactic.FieldSimp
+module
+
+public import RootResponse
+public import Mathlib.Tactic.FieldSimp
 
 /-! # Finite Gaussian response polynomials and their omission formulas -/
+
+@[expose] public section
 
 namespace KrennAllOrders.EvenResponse
 

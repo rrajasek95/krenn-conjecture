@@ -3,7 +3,9 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import WickPhysicalBridge
+module
+
+public import WickPhysicalBridge
 
 /-!
 # Original-source reflection identities
@@ -12,6 +14,8 @@ All retained tensors below are coefficients of the actual original source.
 The determinant reflection is applied to its literal physical covariance;
 no higher-response or covariance equation is introduced as a premise.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.PhysicalReflection
 

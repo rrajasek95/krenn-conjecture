@@ -3,14 +3,18 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import EvenResponse
-import OmissionCancellation
-import CofactorResponse
-import OddResponseVanishing
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.CharZero.Infinite
+module
+
+public import EvenResponse
+public import OmissionCancellation
+public import CofactorResponse
+public import OddResponseVanishing
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.CharZero.Infinite
 
 /-! # Extracting and polarizing the quadratic omitted coefficient -/
+
+@[expose] public section
 
 namespace KrennAllOrders.OmissionDegree
 
@@ -56,12 +60,12 @@ the literal squared-row omission coefficient to vanish. -/
 theorem squared_row_coefficient_zero {σ : Type*}
     (k : ℕ) (Q L : MvPolynomial σ K) (m : σ →₀ ℕ)
     (hconstant : ∀ t : K,
-      MvPolynomial.coeff m (evenResponse (K := K) (k + 1) Q (MvPolynomial.C t * L)) =
-        MvPolynomial.coeff m (dividedPower (K := K) Q (k + 1))) :
-    MvPolynomial.coeff m (L ^ 2 * dividedPower (K := K) Q k) = 0 := by
+      AddMonoidAlgebra.coeff (evenResponse (K := K) (k + 1) Q (MvPolynomial.C t * L)) m =
+        AddMonoidAlgebra.coeff (dividedPower (K := K) Q (k + 1)) m) :
+    AddMonoidAlgebra.coeff (L ^ 2 * dividedPower (K := K) Q k) m = 0 := by
   classical
-  let c : ℕ → K := fun r => MvPolynomial.coeff m
-    (dividedPower (K := K) L (2 * r) * dividedPower (K := K) Q (k + 1 - r))
+  let c : ℕ → K := fun r => AddMonoidAlgebra.coeff (dividedPower (K := K) L (2 * r) * dividedPower (K := K) Q (k + 1 - r))
+    m
   have hc : c 1 = 0 := by
     apply quadratic_coefficient_zero_of_constant_even_series k c
     intro t
@@ -72,7 +76,7 @@ theorem squared_row_coefficient_zero {σ : Type*}
     simpa only [Nat.add_assoc, show (1 + 1 : ℕ) = 2 from rfl, mul_comm] using ht
   have hfac : ((2 : ℕ).factorial : K)⁻¹ ≠ 0 := inv_ne_zero (by norm_num)
   apply (mul_eq_zero.mp (show ((2 : ℕ).factorial : K)⁻¹ *
-    MvPolynomial.coeff m (L ^ 2 * dividedPower (K := K) Q k) = 0 from ?_)).resolve_left hfac
+    AddMonoidAlgebra.coeff (L ^ 2 * dividedPower (K := K) Q k) m = 0 from ?_)).resolve_left hfac
   simpa only [c, Nat.mul_one, Nat.add_sub_cancel, dividedPower, Algebra.algebraMap_self,
     RingHom.id_apply, mul_assoc, MvPolynomial.coeff_C_mul] using hc
 
@@ -81,9 +85,9 @@ required by the cofactor matrix product. -/
 theorem two_row_coefficient_zero {σ E : Type*} [AddCommGroup E] [Module K E]
     (k : ℕ) (Q : MvPolynomial σ K) (L : E →ₗ[K] MvPolynomial σ K)
     (m : σ →₀ ℕ)
-    (hconstant : ∀ v, MvPolynomial.coeff m (evenResponse (K := K) (k + 1) Q (L v)) =
-      MvPolynomial.coeff m (dividedPower (K := K) Q (k + 1))) (v w : E) :
-    MvPolynomial.coeff m (L v * L w * dividedPower (K := K) Q k) = 0 := by
+    (hconstant : ∀ v, AddMonoidAlgebra.coeff (evenResponse (K := K) (k + 1) Q (L v)) m =
+      AddMonoidAlgebra.coeff (dividedPower (K := K) Q (k + 1)) m) (v w : E) :
+    AddMonoidAlgebra.coeff (L v * L w * dividedPower (K := K) Q k) m = 0 := by
   apply OmissionCancellation.polarized_quadratic_coefficient_eq_zero
     (MvPolynomial.lcoeff K m) L (dividedPower (K := K) Q k) _ v w
   intro u
@@ -121,15 +125,15 @@ omitted two-row coefficients in the global diagonal-reduction theorem. -/
 theorem omitted_two_row_zero_of_pure_even_constancy {N D : ℕ}
     (k : ℕ) (W : WeightsN N D K) (p q : V N) (i h : Fin D)
     (hconstant : ∀ a : Fin D → K,
-      MvPolynomial.coeff (wordExponent (fun _ => h) (CofactorResponse.retainedVertices p q))
-        (evenResponse (K := K) (k + 1)
+      AddMonoidAlgebra.coeff (evenResponse (K := K) (k + 1)
           (RootResponse.eraseSite q (RootResponse.deletedQuadratic W p))
-          (omittedRowLinear W p q a)) =
-      MvPolynomial.coeff (wordExponent (fun _ => h) (CofactorResponse.retainedVertices p q))
-        (dividedPower (K := K)
-          (RootResponse.eraseSite q (RootResponse.deletedQuadratic W p)) (k + 1))) :
-    MvPolynomial.coeff (wordExponent (fun _ => h) (CofactorResponse.retainedVertices p q))
-      (CofactorResponse.omittedTwoRowPolynomial W p q i h k) = 0 := by
+          (omittedRowLinear W p q a))
+        (wordExponent (fun _ => h) (CofactorResponse.retainedVertices p q)) =
+      AddMonoidAlgebra.coeff (dividedPower (K := K)
+          (RootResponse.eraseSite q (RootResponse.deletedQuadratic W p)) (k + 1))
+        (wordExponent (fun _ => h) (CofactorResponse.retainedVertices p q))) :
+    AddMonoidAlgebra.coeff (CofactorResponse.omittedTwoRowPolynomial W p q i h k)
+      (wordExponent (fun _ => h) (CofactorResponse.retainedVertices p q)) = 0 := by
   have hz := two_row_coefficient_zero k _ (omittedRowLinear W p q) _ hconstant
     (Pi.single i 1) (Pi.single h 1)
   simpa only [omittedRowLinear_single, CofactorResponse.omittedTwoRowPolynomial,

@@ -3,14 +3,18 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Algebra.Module.Pi
-import Mathlib.Algebra.Ring.Parity
-import Mathlib.LinearAlgebra.BilinearMap
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Algebra.Module.Pi
+public import Mathlib.Algebra.Ring.Parity
+public import Mathlib.LinearAlgebra.BilinearMap
+public import Mathlib.Tactic.Ring
 
 /-! # The finite binary alternating pairing on receiving tensors -/
+
+@[expose] public section
 
 namespace KrennAllOrders.BinaryPairing
 

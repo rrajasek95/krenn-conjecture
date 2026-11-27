@@ -1,5 +1,7 @@
-import WickShiftedBridge
-import Mathlib.Data.Finset.Sum
+module
+
+public import WickShiftedBridge
+public import Mathlib.Data.Finset.Sum
 
 /-!
 # Independence of actual shifted finite Wick moments
@@ -8,6 +10,8 @@ The proof separates every mean subset into its two replica parts, then uses the
 already proved independence of the centered complements. No statistical or
 Gaussian independence hypothesis is introduced.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.WickReplicaBridge
 
@@ -116,7 +120,7 @@ theorem shiftedMoment_relabel (B : E →ₗ[K] E →ₗ[K] K) (μ : E →ₗ[K] 
   intro d _
   split_ifs
   · rw [← coeff_top_rename_equiv e]
-    apply congrArg (MvPolynomial.coeff (topExponent κ))
+    apply congrArg (fun P => AddMonoidAlgebra.coeff P (topExponent κ))
     simp only [map_mul, map_pow, MvPolynomial.rename_C,
       linearPolynomial_rename_equiv e (fun i => μ (v i)),
       dividedQuadratic_rename_equiv e (fun i j => B (v i) (v j))]

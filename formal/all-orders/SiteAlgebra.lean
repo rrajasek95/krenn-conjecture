@@ -3,12 +3,14 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import MatchingModel
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.RingTheory.Ideal.Quotient.Defs
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import MatchingModel
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.RingTheory.Ideal.Quotient.Defs
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
 
 /-!
 # Physical sites and the divided matching power
@@ -18,6 +20,8 @@ algebra of Section 2: every product of two local colours at one vertex is zero.
 The graph weights remain arbitrary and the canonical endpoint orientation is
 inherited from `MatchingModel`. No Wick or divided-power identity is assumed.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.SiteAlgebra
 
@@ -172,25 +176,25 @@ theorem coeff_rowPolynomial_mul
     (S : SiteVariable N D → SiteVariable N D → R) (z : SiteVariable N D)
     (ι : V N → Fin D) (L : List (V N)) (hL : L.Nodup)
     (P : MatchingPolynomial N D R) :
-    MvPolynomial.coeff (wordExponent ι L) (rowPolynomial S z * P) =
+    AddMonoidAlgebra.coeff (rowPolynomial S z * P) (wordExponent ι L) =
       (L.map fun u => S z (u, ι u) *
-        MvPolynomial.coeff (wordExponent ι (L.erase u)) P).sum := by
+        AddMonoidAlgebra.coeff P (wordExponent ι (L.erase u))).sum := by
   classical
   simp only [rowPolynomial, Finset.sum_mul, MvPolynomial.coeff_sum,
     Fintype.sum_prod_type, mul_assoc, MvPolynomial.coeff_C_mul]
   have hcolor (u : V N) :
-      (∑ i : Fin D, S z (u, i) * MvPolynomial.coeff (wordExponent ι L)
-        (MvPolynomial.X (u, i) * P)) =
-      S z (u, ι u) * MvPolynomial.coeff (wordExponent ι L)
-        (MvPolynomial.X (u, ι u) * P) := by
+      (∑ i : Fin D, S z (u, i) * AddMonoidAlgebra.coeff (MvPolynomial.X (u, i) * P)
+        (wordExponent ι L)) =
+      S z (u, ι u) * AddMonoidAlgebra.coeff (MvPolynomial.X (u, ι u) * P)
+        (wordExponent ι L) := by
     apply Finset.sum_eq_single (ι u)
     · intro i _ hi
       simp [MvPolynomial.coeff_X_mul', Finsupp.mem_support_iff,
         wordExponent_wrong_color ι L u i hi]
     · simp
   simp_rw [hcolor]
-  let f := fun u : V N => S z (u, ι u) * MvPolynomial.coeff (wordExponent ι L)
-    (MvPolynomial.X (u, ι u) * P)
+  let f := fun u : V N => S z (u, ι u) * AddMonoidAlgebra.coeff (MvPolynomial.X (u, ι u) * P)
+    (wordExponent ι L)
   change (∑ u, f u) = _
   calc
     (∑ u, f u) = ∑ u ∈ L.toFinset, f u := by
@@ -201,7 +205,7 @@ theorem coeff_rowPolynomial_mul
       simp [f, MvPolynomial.coeff_X_mul', Finsupp.mem_support_iff,
         wordExponent_not_mem ι L u huL (ι u)]
     _ = ∑ u ∈ L.toFinset, S z (u, ι u) *
-        MvPolynomial.coeff (wordExponent ι (L.erase u)) P := by
+        AddMonoidAlgebra.coeff P (wordExponent ι (L.erase u)) := by
       apply Finset.sum_congr rfl
       intro u hu
       have huL : u ∈ L := List.mem_toFinset.mp hu
@@ -212,17 +216,17 @@ theorem coeff_rowPolynomial_mul
 /-- Since a root occurs exactly once, its coefficient is extracted without a factorial. -/
 theorem coeff_root_pderiv (P : MatchingPolynomial N D R) (ι : V N → Fin D)
     (v : V N) (L : List (V N)) (hv : v ∉ L) :
-    MvPolynomial.coeff (wordExponent ι (v :: L)) P =
-      MvPolynomial.coeff (wordExponent ι L) (MvPolynomial.pderiv (v, ι v) P) := by
+    AddMonoidAlgebra.coeff P (wordExponent ι (v :: L)) =
+      AddMonoidAlgebra.coeff (MvPolynomial.pderiv (v, ι v) P) (wordExponent ι L) := by
   rw [MvPolynomial.coeff_pderiv, wordExponent_not_mem ι L v hv (ι v)]
   simp [wordExponent, add_comm]
 
 /-- Exact root extraction from a quadratic power; the remaining quadratic is unchanged. -/
 theorem coeff_sourceQuadratic_pow_succ (W : WeightsN N D R) (ι : V N → Fin D)
     (k : ℕ) (v : V N) (L : List (V N)) (hv : v ∉ L) (hL : L.Nodup) :
-    MvPolynomial.coeff (wordExponent ι (v :: L)) (sourceQuadratic W ^ (k + 1)) =
+    AddMonoidAlgebra.coeff (sourceQuadratic W ^ (k + 1)) (wordExponent ι (v :: L)) =
       (k + 1 : R) * (L.map fun u => edgeMatrix W (v, ι v) (u, ι u) *
-        MvPolynomial.coeff (wordExponent ι (L.erase u)) (sourceQuadratic W ^ k)).sum := by
+        AddMonoidAlgebra.coeff (sourceQuadratic W ^ k) (wordExponent ι (L.erase u))).sum := by
   rw [coeff_root_pderiv _ ι v L hv, MvPolynomial.pderiv_pow,
     pderiv_sourceQuadratic]
   simp only [Nat.add_sub_cancel]
@@ -239,7 +243,7 @@ The empty matching is included, and the quadratic is unchanged throughout the re
 theorem coeff_sourceQuadratic_pow (W : WeightsN N D R) (ι : V N → Fin D) :
     ∀ (k : ℕ) (L : List (V N)), L.length = 2 * k →
       L.Pairwise (fun v u => v < u) →
-      MvPolynomial.coeff (wordExponent ι L) (sourceQuadratic W ^ k) =
+      AddMonoidAlgebra.coeff (sourceQuadratic W ^ k) (wordExponent ι L) =
         (k.factorial : R) * pmSumListAux W ι (2 * k) L := by
   intro k
   induction k with
@@ -259,8 +263,8 @@ theorem coeff_sourceQuadratic_pow (W : WeightsN N D R) (ι : V N → Fin D) :
       rw [coeff_sourceQuadratic_pow_succ W ι k v vs hv hvs]
       have hterm :
           (vs.map fun u => edgeMatrix W (v, ι v) (u, ι u) *
-            MvPolynomial.coeff (wordExponent ι (vs.erase u))
-              (sourceQuadratic W ^ k)).sum =
+            AddMonoidAlgebra.coeff (sourceQuadratic W ^ k)
+              (wordExponent ι (vs.erase u))).sum =
           (k.factorial : R) *
             (vs.map fun u => W (mkEdge v u (ι v) (ι u)) *
               pmSumListAux W ι (2 * k) (vs.erase u)).sum := by
@@ -287,8 +291,8 @@ theorem coeff_sourceQuadratic_pow (W : WeightsN N D R) (ι : V N → Fin D) :
 /-- Full-site coefficients of the ordinary quadratic power are exactly factorial matching sums. -/
 theorem coeff_sourceQuadratic_pow_full (k : ℕ)
     (W : WeightsN (2 * k) D R) (ι : V (2 * k) → Fin D) :
-    MvPolynomial.coeff (wordExponent ι (vertices (2 * k)))
-      (sourceQuadratic W ^ k) = (k.factorial : R) * pmSumN (2 * k) D W ι := by
+    AddMonoidAlgebra.coeff (sourceQuadratic W ^ k)
+      (wordExponent ι (vertices (2 * k))) = (k.factorial : R) * pmSumN (2 * k) D W ι := by
   simpa [pmSumN, pmSumList] using
     coeff_sourceQuadratic_pow W ι k (vertices (2 * k))
       (by simp) (vertices_pairwise_lt _)
@@ -301,8 +305,8 @@ noncomputable def dividedSourcePower (W : WeightsN N D R) (k : ℕ) :
 /-- The quadratic divided top power has the literal recursive matching coefficients. -/
 theorem coeff_dividedSourcePower_full (k : ℕ)
     (W : WeightsN (2 * k) D R) (ι : V (2 * k) → Fin D) :
-    MvPolynomial.coeff (wordExponent ι (vertices (2 * k)))
-      (dividedSourcePower W k) = pmSumN (2 * k) D W ι := by
+    AddMonoidAlgebra.coeff (dividedSourcePower W k)
+      (wordExponent ι (vertices (2 * k))) = pmSumN (2 * k) D W ι := by
   rw [dividedSourcePower, MvPolynomial.coeff_C_mul, coeff_sourceQuadratic_pow_full]
   have hf : (k.factorial : R) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero k)
   rw [← mul_assoc, inv_mul_cancel₀ hf, one_mul]
@@ -432,8 +436,8 @@ theorem project_eq_of_full_coefficients (P Q : MatchingPolynomial N D R)
     (hP : MvPolynomial.IsWeightedHomogeneous (fun _ : SiteVariable N D => (1 : ℕ)) P N)
     (hQ : MvPolynomial.IsWeightedHomogeneous (fun _ : SiteVariable N D => (1 : ℕ)) Q N)
     (hc : ∀ ι : V N → Fin D,
-      MvPolynomial.coeff (wordExponent ι (vertices N)) P =
-        MvPolynomial.coeff (wordExponent ι (vertices N)) Q) : project P = project Q := by
+      AddMonoidAlgebra.coeff P (wordExponent ι (vertices N)) =
+        AddMonoidAlgebra.coeff Q (wordExponent ι (vertices N))) : project P = project Q := by
   apply sub_eq_zero.mp
   rw [← map_sub project]
   apply Ideal.Quotient.eq_zero_iff_mem.mpr
@@ -464,8 +468,8 @@ theorem wordExponent_selected_le_one (ι : V N → Fin D) (L : List (V N))
 even after arbitrary polynomial multiplication. -/
 theorem coeff_siteRelation_mul (ι : V N → Fin D) (L : List (V N)) (hL : L.Nodup)
     (v : V N) (i j : Fin D) (P : MatchingPolynomial N D R) :
-    MvPolynomial.coeff (wordExponent ι L)
-      ((MvPolynomial.X (v, i) * MvPolynomial.X (v, j)) * P) = 0 := by
+    AddMonoidAlgebra.coeff ((MvPolynomial.X (v, i) * MvPolynomial.X (v, j)) * P)
+      (wordExponent ι L) = 0 := by
   classical
   have hnot : ¬ (Finsupp.single (v, i) 1 + Finsupp.single (v, j) 1 ≤
       wordExponent ι L) := by
@@ -489,10 +493,10 @@ theorem coeff_siteRelation_mul (ι : V N → Fin D) (L : List (V N)) (hL : L.Nod
 /-- Nondoubled receiving-word coefficients annihilate the entire site ideal. -/
 theorem coeff_siteIdeal_zero (ι : V N → Fin D) (L : List (V N)) (hL : L.Nodup)
     (P : MatchingPolynomial N D R) (hP : P ∈ siteIdeal N D R) :
-    MvPolynomial.coeff (wordExponent ι L) P = 0 := by
+    AddMonoidAlgebra.coeff P (wordExponent ι L) = 0 := by
   classical
   have hall : ∀ Q ∈ siteIdeal N D R, ∀ A : MatchingPolynomial N D R,
-      MvPolynomial.coeff (wordExponent ι L) (Q * A) = 0 := by
+      AddMonoidAlgebra.coeff (Q * A) (wordExponent ι L) = 0 := by
     intro Q hQ
     induction hQ using Submodule.span_induction with
     | mem Q hQ =>
@@ -510,8 +514,8 @@ theorem coeff_siteIdeal_zero (ι : V N → Fin D) (L : List (V N)) (hL : L.Nodup
 /-- Thus the selected coefficient is intrinsic to the physical-site quotient. -/
 theorem coeff_eq_of_project_eq (ι : V N → Fin D) (L : List (V N)) (hL : L.Nodup)
     (P Q : MatchingPolynomial N D R) (h : project P = project Q) :
-    MvPolynomial.coeff (wordExponent ι L) P =
-      MvPolynomial.coeff (wordExponent ι L) Q := by
+    AddMonoidAlgebra.coeff P (wordExponent ι L) =
+      AddMonoidAlgebra.coeff Q (wordExponent ι L) := by
   have hmem : P - Q ∈ siteIdeal N D R :=
     (Ideal.Quotient.mk_eq_mk_iff_sub_mem P Q).mp h
   have hc := coeff_siteIdeal_zero ι L hL (P - Q) hmem
@@ -520,12 +524,12 @@ theorem coeff_eq_of_project_eq (ι : V N → Fin D) (L : List (V N)) (hL : L.Nod
 
 /-- Full-site coefficients on the actual quotient, independent of representative. -/
 noncomputable def siteCoefficient (ι : V N → Fin D) : SiteRing N D R → R :=
-  fun q => MvPolynomial.coeff (wordExponent ι (vertices N)) (Quotient.out q)
+  fun q => AddMonoidAlgebra.coeff (Quotient.out q) (wordExponent ι (vertices N))
 
 @[simp]
 theorem siteCoefficient_project (ι : V N → Fin D) (P : MatchingPolynomial N D R) :
     siteCoefficient ι (project P) =
-      MvPolynomial.coeff (wordExponent ι (vertices N)) P := by
+      AddMonoidAlgebra.coeff P (wordExponent ι (vertices N)) := by
   apply coeff_eq_of_project_eq ι (vertices N) (vertices_nodup N)
   exact Ideal.Quotient.mk_out (project P)
 
@@ -534,7 +538,7 @@ noncomputable def siteCoefficientHom (ι : V N → Fin D) : SiteRing N D R →+ 
   toFun := siteCoefficient ι
   map_zero' := by
     rw [← map_zero project, siteCoefficient_project]
-    exact MvPolynomial.coeff_zero _
+    simp
   map_add' := by
     intro q r
     obtain ⟨P, rfl⟩ := Ideal.Quotient.mk_surjective q

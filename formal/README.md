@@ -1,16 +1,15 @@
 # Lean formalization
 
-The completed proof uses Lean 4.33.1. Start with the
+The completed proof is the Lean project in [all-orders/](all-orders/README.md).
+It uses Lean 4.35.0 and the module system. Start with the
 [repository build instructions](../README.md#run-the-lean-formalization).
 
-| Project | Status and purpose |
+| File | Purpose |
 | --- | --- |
-| [all-orders/](all-orders/README.md) | Complete local complex ternary proof: 55 modules and 919 axiom-checked declarations. |
-| [upstream-adapter/](upstream-adapter/README.md) | Exact upstream theorem for every even `N ≥ 6`, `D ≥ 3`, plus real-weight corollaries; 21 axiom-checked declarations. |
-| [legacy/](legacy/README.md) | Archived phase-one lemmas and planning documents, preserved at their original scope. |
-| [n8-diagonal/](n8-diagonal/) | Earlier independent eight-site formalization project; outside the completed all-orders build. |
+| [Challenge.lean](all-orders/Challenge.lean) | The statement, with the upstream definitions; imports only Mathlib. |
+| [Solution.lean](all-orders/Solution.lean) | The proof of the same statement. |
+| [comparator.json](all-orders/comparator.json) | Names the statement that the registry compares between the two. |
+| [formalization.yaml](all-orders/formalization.yaml) | Provenance, sources, authorship, and review record. |
 
-`all-orders` and `upstream-adapter` contain the current verification scripts,
-source hashes, and axiom reports. The phase-one ledger and standalone Lean
-file retain compatibility symlinks at their former paths for historical
-references. The completed proof does not depend on those legacy files.
+The earlier phase-one lemmas and the separate eight-site project were removed
+from the working tree; they remain in the repository history.

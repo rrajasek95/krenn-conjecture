@@ -3,8 +3,10 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import ReflectionTensorBridge
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
+module
+
+public import ReflectionTensorBridge
+public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 
 /-!
 # Literal physical covariance and selected-site coefficient restrictions
@@ -13,6 +15,8 @@ The covariance is the original canonically oriented endpoint-colour matrix.
 Receiving-word restriction uses the genuine `killCompl` algebra map and its
 exact coefficient theorem, so no selector-evaluation surrogate is used.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.WickPhysicalBridge
 
@@ -163,8 +167,8 @@ theorem topExponent_map_selectedInput (S : Finset (V N)) (ι : V N → Fin D) :
 homogeneity or matching-support premise. -/
 theorem coeff_selectedRestriction (S : Finset (V N)) (ι : V N → Fin D)
     (P : MatchingPolynomial N D K) :
-    MvPolynomial.coeff (topExponent (↥S)) (selectedRestriction S ι P) =
-      MvPolynomial.coeff (∑ q ∈ S, Finsupp.single (q, ι q) 1) P := by
+    AddMonoidAlgebra.coeff (selectedRestriction S ι P) (topExponent (↥S)) =
+      AddMonoidAlgebra.coeff P (∑ q ∈ S, Finsupp.single (q, ι q) 1) := by
   rw [selectedRestriction, MvPolynomial.coeff_killCompl,
     topExponent_map_selectedInput]
 
@@ -183,9 +187,9 @@ theorem wordExponent_eq_finset_sum (ι : V N → Fin D) (L : List (V N))
 
 theorem coeff_selectedRestriction_list (ι : V N → Fin D) (L : List (V N))
     (hL : L.Nodup) (P : MatchingPolynomial N D K) :
-    MvPolynomial.coeff (topExponent (↥L.toFinset))
-      (selectedRestriction L.toFinset ι P) =
-        MvPolynomial.coeff (wordExponent ι L) P := by
+    AddMonoidAlgebra.coeff (selectedRestriction L.toFinset ι P)
+      (topExponent (↥L.toFinset)) =
+        AddMonoidAlgebra.coeff P (wordExponent ι L) := by
   rw [coeff_selectedRestriction, wordExponent_eq_finset_sum ι L hL]
 
 /-- Deleting an unselected physical site commutes with literal word restriction. -/
@@ -258,9 +262,9 @@ theorem centeredMoment_selected_roots {κ : Type*} [Fintype κ] [DecidableEq κ]
     centeredMoment (physicalCovariance W)
       (Sum.elim (fun q : ↥S => physicalBasis (selectedInput S ι q))
         (fun _ : κ => physicalRoot p a)) =
-      MvPolynomial.coeff (∑ q ∈ S, Finsupp.single (q, ι q) 1)
-        (MvPolynomial.C ((k.factorial : K)⁻¹) *
-          rowAt W p a ^ d * deletedQuadratic W p ^ k) := by
+      AddMonoidAlgebra.coeff (MvPolynomial.C ((k.factorial : K)⁻¹) *
+          rowAt W p a ^ d * deletedQuadratic W p ^ k)
+        (∑ q ∈ S, Finsupp.single (q, ι q) 1) := by
   classical
   rw [centeredMoment_isotropic_roots (physicalCovariance W) _ (physicalRoot p a)
     k d (by simpa using hS) hκ (physicalRoot_isotropic W p a)

@@ -1,6 +1,6 @@
 name = "krenn_all_orders"
 version = "0.1.0"
-defaultTargets = ["PolynomialODE", "EndpointDegree", "MatchingModel", "ReplicaCovariance", "ThreeMatching", "CycleCoordinates", "MatchingTransport", "ChordObstruction", "ThreeMatchingObstruction", "FiniteResponseRigidity", "SiteAlgebra", "ResponseFactor", "ForcedMatchingSum", "GramInvariants", "WickCovariance", "SupportMatching", "CofactorDiagonal", "RootResponse", "EndpointPDE", "BinaryPairing", "PhysicalClosure", "OmissionCancellation", "WickCoefficientBridge", "OddResponseVanishing", "CofactorResponse", "ReplicaKernel", "WickRootBridge", "EvenResponse", "ReflectionResponses", "WickShiftedBridge", "OmittedResponse", "WickReplicaBridge", "OmissionDegree", "ReflectionTensorBridge", "PairingDerivative", "WickPairing", "PhysicalEndpoint", "WickEvenResponse", "WickFinitePairing", "WickPhysicalBridge", "RetainedBinary", "OmissionTensor", "OddRotation", "PhysicalMeanWick", "RetainedMeanWick", "EndpointSource", "PhysicalReflection", "WickFiniteOrthogonal", "EndpointCovariance", "WholeBinaryResponse", "OmissionRotation", "BinarySourceInterface", "OmissionConstancy", "DiagonalSource", "KrennConjecture"]
+defaultTargets = ["PolynomialODE", "EndpointDegree", "MatchingModel", "ReplicaCovariance", "ThreeMatching", "CycleCoordinates", "MatchingTransport", "ChordObstruction", "ThreeMatchingObstruction", "FiniteResponseRigidity", "SiteAlgebra", "ResponseFactor", "ForcedMatchingSum", "GramInvariants", "WickCovariance", "SupportMatching", "CofactorDiagonal", "RootResponse", "EndpointPDE", "BinaryPairing", "PhysicalClosure", "OmissionCancellation", "WickCoefficientBridge", "OddResponseVanishing", "CofactorResponse", "ReplicaKernel", "WickRootBridge", "EvenResponse", "ReflectionResponses", "WickShiftedBridge", "OmittedResponse", "WickReplicaBridge", "OmissionDegree", "ReflectionTensorBridge", "PairingDerivative", "WickPairing", "PhysicalEndpoint", "WickEvenResponse", "WickFinitePairing", "WickPhysicalBridge", "RetainedBinary", "OmissionTensor", "OddRotation", "PhysicalMeanWick", "RetainedMeanWick", "EndpointSource", "PhysicalReflection", "WickFiniteOrthogonal", "EndpointCovariance", "WholeBinaryResponse", "OmissionRotation", "BinarySourceInterface", "OmissionConstancy", "DiagonalSource", "KrennConjecture", "UpstreamDefinitions", "UpstreamAdapter", "Solution", "Challenge"]
 
 [leanOptions]
 autoImplicit = false
@@ -8,7 +8,7 @@ autoImplicit = false
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.33.1"
+rev = "v4.35.0"
 
 [[lean_lib]]
 name = "PolynomialODE"
@@ -174,3 +174,15 @@ name = "DiagonalSource"
 
 [[lean_lib]]
 name = "KrennConjecture"
+
+[[lean_lib]]
+name = "UpstreamDefinitions"
+
+[[lean_lib]]
+name = "UpstreamAdapter"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Challenge"

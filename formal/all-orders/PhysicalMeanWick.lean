@@ -3,12 +3,16 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import WickPhysicalBridge
-import WickEvenResponse
-import WickFinitePairing
-import PhysicalEndpoint
+module
+
+public import WickPhysicalBridge
+public import WickEvenResponse
+public import WickFinitePairing
+public import PhysicalEndpoint
 
 /-! # Shifted moments of literal original source rows -/
+
+@[expose] public section
 
 namespace KrennAllOrders.PhysicalMeanWick
 
@@ -76,8 +80,8 @@ theorem shiftedMoment_even_selected (W : WeightsN N D K)
     (m : ℕ) (hS : S.card = 2 * m) :
     shiftedMoment (physicalCovariance W) (meanFunctional W z a)
       (fun v : ↥S => physicalBasis (selectedInput S ι v)) =
-      coeff (∑ v ∈ S, Finsupp.single (v, ι v) 1)
-        (EvenResponse.evenResponse (K := K) m (sourceQuadratic W) (meanRow W z a)) := by
+      AddMonoidAlgebra.coeff (EvenResponse.evenResponse (K := K) m (sourceQuadratic W) (meanRow W z a))
+        (∑ v ∈ S, Finsupp.single (v, ι v) 1) := by
   rw [WickEvenResponse.shiftedMoment_eq_evenResponse _ _ _ m (by simpa using hS)]
   rw [← selectedRestriction_sourceQuadratic, ← selectedRestriction_meanRow]
   have he := EvenResponse.map_evenResponse (K := K) (selectedRestriction S ι).toRingHom
@@ -85,9 +89,10 @@ theorem shiftedMoment_even_selected (W : WeightsN N D K)
   change selectedRestriction S ι (EvenResponse.evenResponse (K := K) m
     (sourceQuadratic W) (meanRow W z a)) = _ at he
   calc
-    _ = coeff (WickCoefficientBridge.topExponent (↥S))
-        (selectedRestriction S ι (EvenResponse.evenResponse (K := K) m
-          (sourceQuadratic W) (meanRow W z a))) := congrArg _ he.symm
+    _ = AddMonoidAlgebra.coeff (selectedRestriction S ι (EvenResponse.evenResponse (K := K) m
+          (sourceQuadratic W) (meanRow W z a)))
+        (WickCoefficientBridge.topExponent (↥S)) :=
+      congrArg (fun P => AddMonoidAlgebra.coeff P (WickCoefficientBridge.topExponent (↥S))) he.symm
     _ = _ := coeff_selectedRestriction S ι _
 
 /-- The physical mean family is linear in the original scalar parameters. -/

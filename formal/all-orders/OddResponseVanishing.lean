@@ -3,10 +3,12 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import RootResponse
-import ResponseFactor
-import FiniteResponseRigidity
-import Mathlib.Algebra.CharZero.Infinite
+module
+
+public import RootResponse
+public import ResponseFactor
+public import FiniteResponseRigidity
+public import Mathlib.Algebra.CharZero.Infinite
 
 /-!
 # Actual finite odd root responses
@@ -18,6 +20,8 @@ terminal response of degree N-1 is present. Reflection and replica rotation
 will be connected to these objects through the explicit finite Wick bridge;
 they are not built into the definitions.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.OddResponseVanishing
 
@@ -40,13 +44,13 @@ theorem siteScalar_apply (a : K) :
 /-- Receiving-word coefficients on the root-deleted sites. -/
 noncomputable def retainedCoefficient (p : V N) (ι : V N → Fin D)
     (q : SiteRing N D K) : K :=
-  MvPolynomial.coeff (wordExponent ι ((vertices N).erase p)) (Quotient.out q)
+  AddMonoidAlgebra.coeff (Quotient.out q) (wordExponent ι ((vertices N).erase p))
 
 @[simp]
 theorem retainedCoefficient_project (p : V N) (ι : V N → Fin D)
     (P : MatchingPolynomial N D K) :
     retainedCoefficient p ι (project P) =
-      MvPolynomial.coeff (wordExponent ι ((vertices N).erase p)) P := by
+      AddMonoidAlgebra.coeff P (wordExponent ι ((vertices N).erase p)) := by
   apply coeff_eq_of_project_eq ι _ ((vertices_nodup N).erase p)
   exact Ideal.Quotient.mk_out (project P)
 
@@ -56,7 +60,7 @@ noncomputable def retainedCoefficientHom (p : V N) (ι : V N → Fin D) :
   toFun := retainedCoefficient p ι
   map_zero' := by
     rw [← map_zero project, retainedCoefficient_project]
-    exact MvPolynomial.coeff_zero _
+    simp
   map_add' := by
     intro q r
     obtain ⟨P, rfl⟩ := Ideal.Quotient.mk_surjective q
@@ -94,8 +98,8 @@ noncomputable def coefficientPolynomial (p : V N) (ι : V N → Fin D)
 @[simp]
 theorem coeff_coefficientPolynomial (p : V N) (ι : V N → Fin D)
     (T : ParameterTensor N D K) (s : Fin D →₀ ℕ) :
-    MvPolynomial.coeff s (coefficientPolynomial p ι T) =
-      retainedCoefficient p ι (MvPolynomial.coeff s T) :=
+    AddMonoidAlgebra.coeff (coefficientPolynomial p ι T) s =
+      retainedCoefficient p ι (AddMonoidAlgebra.coeff T s) :=
   MvPolynomial.coeff_addMonoidAlgebraMap _ _ _
 
 /-- Parameter specialization commutes with the literal physical coefficient functional. -/
@@ -334,7 +338,7 @@ theorem pure_response_factor_homogeneous (W : WeightsN N D K) (p : V N) (k r : �
   intro m hm
   have hpoly := oddResponsePolynomial_homogeneous W p k r (fun _ => i)
   rw [hq] at hpoly
-  have hc : MvPolynomial.coeff (Finsupp.single i 1 + m) (MvPolynomial.X i * q) ≠ 0 := by
+  have hc : AddMonoidAlgebra.coeff (MvPolynomial.X i * q) (Finsupp.single i 1 + m) ≠ 0 := by
     rw [MvPolynomial.coeff_X_mul]
     exact hm
   have hd := hpoly hc
@@ -370,7 +374,7 @@ theorem finiteScalarFactor_eval_zero (k : ℕ) (q : ℕ → MvPolynomial (Fin D)
       omega
     have heval : MvPolynomial.eval (fun _ => 0) (q r) = 0 := by
       rw [MvPolynomial.eval_zero']
-      change MvPolynomial.coeff 0 (q r) = 0
+      change AddMonoidAlgebra.coeff (q r) 0 = 0
       exact (hq r hrk).coeff_eq_zero 0 (by simp only [map_zero]; omega)
     rw [map_mul, MvPolynomial.eval_C, heval, mul_zero]
   · simp

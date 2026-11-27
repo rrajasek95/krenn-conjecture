@@ -3,10 +3,14 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import WholeBinaryResponse
-import EndpointSource
+module
+
+public import WholeBinaryResponse
+public import EndpointSource
 
 /-! # Original binary response consequences of the complex source equations -/
+
+@[expose] public section
 
 namespace KrennAllOrders.BinarySourceInterface
 

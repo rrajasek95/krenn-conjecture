@@ -3,11 +3,15 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import ThreeMatching
-import Mathlib.Combinatorics.SimpleGraph.CycleGraph
-import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
+module
+
+public import ThreeMatching
+public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
+public import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
 
 /-! # Cyclic coordinates for the final matching obstruction -/
+
+@[expose] public section
 
 namespace KrennAllOrders.ThreeMatching
 

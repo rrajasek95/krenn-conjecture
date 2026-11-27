@@ -3,7 +3,9 @@ Copyright (c) 2026 Rishi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import Mathlib.Combinatorics.SimpleGraph.Matching
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Matching
 
 /-!
 # Matching switches and the combinatorial closure of the Krenn--Gu argument
@@ -17,6 +19,8 @@ This file proves structural steps of the final graph argument, including
 uniqueness for a fixed colour word and switching on a closed vertex set. It
 does not assume the three-matching obstruction as an axiom.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

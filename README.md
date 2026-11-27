@@ -5,62 +5,42 @@ conjecture: for every even `N ≥ 6` and every `D ≥ 3`, no assignment of compl
 edge weights has matching amplitude `1` on every monochromatic vertex colouring
 and `0` on every other colouring.
 
-**Status:** the full complex theorem and its real-weight corollaries are
-Lean-verified, with no proof holes or additional axioms. The proof uses only
-`propext`, `Classical.choice`, and `Quot.sound`.
+**Status:** the full complex theorem is Lean-verified, with no proof holes or
+additional axioms. The proof uses only `propext`, `Classical.choice`, and
+`Quot.sound`. The Lean project is laid out for the
+[Palomar registry](https://palomar-registry.org/), and
 [Formal Conjectures PR #6627](https://github.com/google-deepmind/formal-conjectures/pull/6627)
-records the proof links and is awaiting maintainer review.
+records the result upstream.
 
 [Paper PDF](proofs/krenn-gu-all-orders-paper.pdf) ·
-[Complex theorem](formal/upstream-adapter/FullProof.lean#L29) ·
-[Real corollaries](formal/upstream-adapter/RealCorollaries.lean#L63) ·
+[Statement](formal/all-orders/Challenge.lean) ·
+[Proof of the statement](formal/all-orders/Solution.lean) ·
 [Proof-module guide](formal/all-orders/README.md)
 
 ## Run the Lean formalization
 
-Install Git, **Python 3.11 or later**, and
-[elan](https://github.com/leanprover/elan#installation), which provides `lean`
-and `lake`. The project pins Lean **4.33.1** and its mathlib revision.
-The verification scripts use only Python's standard library; the research
-dependencies in `pyproject.toml` are optional for this build.
-
-Clone the repository and verify the local proof:
+Install Git and [elan](https://github.com/leanprover/elan#installation), which
+provides `lean` and `lake`. The project pins Lean **4.35.0** and the matching
+Mathlib revision.
 
 ```sh
 git clone https://github.com/rrajasek95/krenn-conjecture.git
-cd krenn-conjecture
-(cd formal/all-orders && lake exe cache get)
-python3 formal/all-orders/verify.py
+cd krenn-conjecture/formal/all-orders
+lake exe cache get
+lake build
 ```
 
-Expected final line:
-
-```text
-PASS: 55 integrated modules; 919 declarations axiom-checked.
-```
-
-To check the full theorem and real corollaries against the **exact upstream
-definitions**, continue from the repository root:
+The build ends with one expected warning: the statement in `Challenge.lean` is
+left as `sorry`, and `Solution.lean` proves the same statement. To see the
+axioms the proof depends on, run
 
 ```sh
-git clone https://github.com/rrajasek95/formal-conjectures.git ../krenn-upstream
-git -C ../krenn-upstream checkout e2c4441f9545b85790aebcfaa445e194fcab9d5b
-(cd ../krenn-upstream && lake exe cache get)
-python3 formal/upstream-adapter/verify.py --upstream ../krenn-upstream
+echo 'import Solution
+#print axioms MonochromaticQuantumGraph.eqSystem_no_solution_ge6_ge3' > /tmp/Axioms.lean
+lake env lean /tmp/Axioms.lean
 ```
 
-Expected final line:
-
-```text
-PASS: exact upstream all-orders theorem; 21 declarations axiom-checked.
-```
-
-Both verifiers build with warnings treated as errors and reject nonstandard
-axiom dependencies. The declaration counts include definitions with proof
-fields. Source hashes and complete axiom reports are stored with the
-[local proof](formal/all-orders/verification.json) and
-[upstream verification](formal/upstream-adapter/verification.json).
-The upstream checkout must remain at the pinned revision for this replay.
+which prints `[propext, Classical.choice, Quot.sound]`.
 
 ## Read the proof
 
@@ -69,7 +49,7 @@ The upstream checkout must remain at the pinned revision for this replay.
 - [Written all-orders argument](proofs/krenn-gu-all-orders-two-replica-proof.md).
 - [Lean proof chain](formal/all-orders/README.md), from matching coefficients
   through diagonalisation and endpoint identities to the graph contradiction.
-- [Exact upstream statements and reproduction details](formal/upstream-adapter/README.md).
+- [Statement](formal/all-orders/Challenge.lean), which copies the upstream Formal Conjectures definitions.
 - [Statement-fidelity audit](formal/all-orders/EXACT-UPSTREAM-STATEMENT-AND-CLOSURE-AUDIT-2026-09-26.md).
 - [Illustrated undergraduate guides](explainers/README.md), including the complete proof walkthrough.
 
@@ -94,7 +74,7 @@ earlier proof frontier and the scope of each milestone.
 
 | Location | Contents |
 | --- | --- |
-| [formal/](formal/README.md) | Completed Lean proof, upstream adapter, and separately labelled legacy projects. |
+| [formal/](formal/README.md) | Completed Lean proof, with the statement, the proof, and the registry metadata. |
 | [proofs/](proofs/) | Paper, LaTeX sources, written proofs, and presentation build scripts. |
 | [explainers/](explainers/README.md) | Illustrated undergraduate guides to the proof and its consequences. |
 | [research/](research/README.md) | Follow-up subprojects, current frontiers, and a shared replay command. |
@@ -104,9 +84,8 @@ earlier proof frontier and the scope of each milestone.
 | [computations/](computations/) | Research scripts and experiments; older root-level outputs are in [archive/](computations/archive/README.md). |
 | [references/](references/) | Background literature. |
 
-For a reproducible citation, link the relevant Lean declaration at the fixed
-proof commit: [complex result](https://github.com/rrajasek95/krenn-conjecture/blob/7f78a17ecedd245bd1c17b0dce3f6a9ea2afd66f/formal/upstream-adapter/FullProof.lean#L29)
-or [real result](https://github.com/rrajasek95/krenn-conjecture/blob/5e7d0fe0b6058f4658ccc5dae5f148ea8e7bc248/formal/upstream-adapter/RealCorollaries.lean#L63).
+For a reproducible citation, link the statement in
+[`Challenge.lean`](formal/all-orders/Challenge.lean) at a fixed commit.
 
 ## Research subprojects
 

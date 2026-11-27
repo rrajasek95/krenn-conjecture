@@ -3,10 +3,12 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import BinaryPairing
-import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.LinearCombination
+module
+
+public import BinaryPairing
+public import Mathlib.Algebra.Algebra.Basic
+public import Mathlib.Algebra.Field.Basic
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Cancelling the direct term in the even-omission identity
@@ -15,6 +17,8 @@ This is the finite bilinear algebra after differentiating the actual replica
 rotation identity. Both rotation identities and both source response formulas
 are explicit premises; their physical-source derivation is a separate step.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.OmissionCancellation
 

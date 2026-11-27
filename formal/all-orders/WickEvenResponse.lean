@@ -1,5 +1,7 @@
-import WickShiftedBridge
-import EvenResponse
+module
+
+public import WickShiftedBridge
+public import EvenResponse
 
 /-!
 # Actual shifted Wick moments are the finite even and odd source responses
@@ -8,6 +10,8 @@ This file performs only the finite parity reindexing, retaining the endpoint
 term. It identifies the concrete Wick construction with the same divided-power
 response polynomials used by the source differentiation modules.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.WickEvenResponse
 
@@ -57,10 +61,10 @@ theorem shiftedMoment_eq_evenResponse (B : E →ₗ[K] E →ₗ[K] K)
     (μ : E →ₗ[K] K) (v : ι → E) (m : ℕ)
     (hcard : Fintype.card ι = 2 * m) :
     shiftedMoment B μ v =
-      MvPolynomial.coeff (topExponent ι)
-        (EvenResponse.evenResponse (K := K) m
+      AddMonoidAlgebra.coeff (EvenResponse.evenResponse (K := K) m
           (symmetricQuadratic (fun i j => B (v i) (v j)))
-          (linearPolynomial (fun i => μ (v i)))) := by
+          (linearPolynomial (fun i => μ (v i))))
+        (topExponent ι) := by
   rw [shiftedMoment_eq_sum_meanSlice, hcard, Finset.sum_range_succ, sum_range_pairs]
   have hsum : (∑ r ∈ Finset.range m,
       (meanSlice B μ (2 * r) v + meanSlice B μ (2 * r + 1) v)) =
@@ -83,10 +87,10 @@ theorem shiftedMoment_eq_oddResponse (B : E →ₗ[K] E →ₗ[K] K)
     (μ : E →ₗ[K] K) (v : ι → E) (m : ℕ)
     (hcard : Fintype.card ι = 2 * m + 1) :
     shiftedMoment B μ v =
-      MvPolynomial.coeff (topExponent ι)
-        (EvenResponse.oddResponse (K := K) m
+      AddMonoidAlgebra.coeff (EvenResponse.oddResponse (K := K) m
           (symmetricQuadratic (fun i j => B (v i) (v j)))
-          (linearPolynomial (fun i => μ (v i)))) := by
+          (linearPolynomial (fun i => μ (v i))))
+        (topExponent ι) := by
   rw [shiftedMoment_eq_sum_meanSlice, hcard,
     show 2 * m + 1 + 1 = 2 * (m + 1) by omega, sum_range_pairs]
   simp only [EvenResponse.oddResponse, MvPolynomial.coeff_sum]

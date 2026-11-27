@@ -3,8 +3,10 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import Mathlib.Algebra.MvPolynomial.Division
-import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+module
+
+public import Mathlib.Algebra.MvPolynomial.Division
+public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 
 /-!
 # The common scalar factor in the odd-response argument
@@ -16,6 +18,8 @@ higher responses. This file proves their common-factor consequence for any
 family with two distinct coordinates. The reflection identities themselves
 remain hypotheses until the physical Wick construction is instantiated.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.ResponseFactor
 

@@ -3,9 +3,11 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import MatchingModel
-import ThreeMatchingObstruction
-import Mathlib.Data.List.Chain
+module
+
+public import MatchingModel
+public import ThreeMatchingObstruction
+public import Mathlib.Data.List.Chain
 
 /-!
 # The weighted contradiction once each colour has a unique partner
@@ -15,6 +17,8 @@ matching. Each recursion has precisely one nonzero term; its weight cannot
 cancel. The support hypotheses are explicit until supplied by the physical
 diagonal and endpoint identities.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.ForcedMatchingSum
 

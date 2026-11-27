@@ -3,8 +3,10 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import OmissionRotation
-import BinarySourceInterface
+module
+
+public import OmissionRotation
+public import BinarySourceInterface
 
 /-! # Constancy of the actual omitted even response
 
@@ -12,6 +14,8 @@ The rotation identity is the actual finite Wick tensor identity. Its derivative
 and the original binary receiving response equations cancel the direct edge
 term in the parameter polynomial domain.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.OmissionConstancy
 
@@ -153,11 +157,11 @@ theorem pure_even_constancy (m : ℕ) (W : WeightsN (2 * (m + 1)) 3 K)
       OddResponseVanishing.oddResponsePolynomial W p m r
         (receivingWord p q b h w) = 0)
     (a : Fin 3 → K) :
-    coeff (wordExponent (fun _ => b) (retainedVertices p q))
-      (EvenResponse.evenResponse (K := K) m (retainedQuadratic W p q)
-        (OmissionDegree.omittedRowLinear W p q a)) =
-    coeff (wordExponent (fun _ => b) (retainedVertices p q))
-      (EvenResponse.dividedPower (K := K) (retainedQuadratic W p q) m) := by
+    AddMonoidAlgebra.coeff (EvenResponse.evenResponse (K := K) m (retainedQuadratic W p q)
+        (OmissionDegree.omittedRowLinear W p q a))
+      (wordExponent (fun _ => b) (retainedVertices p q)) =
+    AddMonoidAlgebra.coeff (EvenResponse.dividedPower (K := K) (retainedQuadratic W p q) m)
+      (wordExponent (fun _ => b) (retainedVertices p q)) := by
   classical
   have hc := pure_tensor_constancy m W hW p q hpq b h hbh s hsq hzero
   let a4 : Fin 4 → K := ![a 0, a 1, a 2, 0]
@@ -185,11 +189,11 @@ theorem pure_even_constancy_of_eqSystem (m : ℕ)
     (hW : EqSystemN (2 * (m + 1)) 3 W)
     (p q : V (2 * (m + 1))) (hpq : p ≠ q) (b h : Fin 3) (hbh : b ≠ h)
     (a : Fin 3 → ℂ) :
-    coeff (wordExponent (fun _ => b) (retainedVertices p q))
-      (EvenResponse.evenResponse (K := ℂ) m (retainedQuadratic W p q)
-        (OmissionDegree.omittedRowLinear W p q a)) =
-    coeff (wordExponent (fun _ => b) (retainedVertices p q))
-      (EvenResponse.dividedPower (K := ℂ) (retainedQuadratic W p q) m) :=
+    AddMonoidAlgebra.coeff (EvenResponse.evenResponse (K := ℂ) m (retainedQuadratic W p q)
+        (OmissionDegree.omittedRowLinear W p q a))
+      (wordExponent (fun _ => b) (retainedVertices p q)) =
+    AddMonoidAlgebra.coeff (EvenResponse.dividedPower (K := ℂ) (retainedQuadratic W p q) m)
+      (wordExponent (fun _ => b) (retainedVertices p q)) :=
   pure_even_constancy m W hW p q hpq b h hbh
     BinarySourceInterface.normTwo BinarySourceInterface.normTwo_sq
     (BinarySourceInterface.omitted_higher_zero m W hW p q b h) a

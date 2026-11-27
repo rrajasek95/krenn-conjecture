@@ -3,8 +3,10 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Algebra.MvPolynomial.Funext
+module
+
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
+public import Mathlib.Algebra.MvPolynomial.Funext
 
 /-!
 # Finite response rigidity under a replica rotation
@@ -14,6 +16,8 @@ The scalar factor in the odd-response argument satisfies
 A finite polynomial with these properties is identically one. The derivation
 of this functional equation from the physical source is a separate obligation.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.FiniteResponseRigidity
 

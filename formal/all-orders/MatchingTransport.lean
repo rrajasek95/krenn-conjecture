@@ -3,9 +3,13 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import ThreeMatching
+module
+
+public import ThreeMatching
 
 /-! # Transporting matchings and recovering their receiving colour words -/
+
+@[expose] public section
 
 namespace KrennAllOrders.ThreeMatching
 

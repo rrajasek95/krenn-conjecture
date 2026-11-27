@@ -1,5 +1,7 @@
-import WickFinitePairing
-import OddResponseVanishing
+module
+
+public import WickFinitePairing
+public import OddResponseVanishing
 
 /-!
 # Actual odd-response rotation cancels the common scalar factor
@@ -8,6 +10,8 @@ The two means stay independent until their alternating determinant is canceled
 in a polynomial domain. Only afterwards is the second mean specialized to zero.
 The rotation identity itself comes from the actual finite Wick construction.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.OddRotation
 

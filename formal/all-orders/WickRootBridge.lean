@@ -1,5 +1,7 @@
-import WickCoefficientBridge
-import Mathlib.Algebra.MvPolynomial.Coeff
+module
+
+public import WickCoefficientBridge
+public import Mathlib.Algebra.MvPolynomial.Coeff
 
 /-!
 # Repeated isotropic root slots give the literal source response
@@ -8,6 +10,8 @@ The coefficient expansion retains every auxiliary root slot. Pairings between
 two auxiliary slots have zero covariance; the remaining pairings give exactly
 the raw row power, with no factorial left on that row power.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.WickRootBridge
 
@@ -33,7 +37,7 @@ theorem topExponent_multinomial : (topExponent ι).multinomial = (Fintype.card �
 
 /-- Each order of the distinct auxiliary labels contributes once. -/
 theorem coeff_top_sum_X_pow (k : ℕ) :
-    MvPolynomial.coeff (topExponent ι) ((∑ i : ι, MvPolynomial.X i : MvPolynomial ι R) ^ k) =
+    AddMonoidAlgebra.coeff ((∑ i : ι, MvPolynomial.X i : MvPolynomial ι R) ^ k) (topExponent ι) =
       if Fintype.card ι = k then ((Fintype.card ι).factorial : R) else 0 := by
   rw [MvPolynomial.coeff_sum_X_pow_of_fintype, topExponent_multinomial]
   have hd : (topExponent ι).sum (fun _ m => m) = Fintype.card ι :=
@@ -107,23 +111,23 @@ theorem symmetricQuadratic_auxiliaryCovariance {κ : Type*} [Fintype κ]
 coefficient and auxiliary-slot factorial cancel against the total divided power. -/
 theorem coeff_top_auxiliary_root {κ : Type*} [Fintype κ] [DecidableEq κ]
     (Q L : MvPolynomial ι K) (k d : ℕ) (hd : Fintype.card κ = d) :
-    MvPolynomial.coeff (topExponent (ι ⊕ κ))
-      (MvPolynomial.C (((k + d).factorial : K)⁻¹) *
+    AddMonoidAlgebra.coeff (MvPolynomial.C (((k + d).factorial : K)⁻¹) *
         (MvPolynomial.rename Sum.inl Q +
           MvPolynomial.rename Sum.inl L *
-            MvPolynomial.rename Sum.inr (∑ i : κ, MvPolynomial.X i)) ^ (k + d)) =
-      MvPolynomial.coeff (topExponent ι)
-        (MvPolynomial.C ((k.factorial : K)⁻¹) * L ^ d * Q ^ k) := by
+            MvPolynomial.rename Sum.inr (∑ i : κ, MvPolynomial.X i)) ^ (k + d))
+      (topExponent (ι ⊕ κ)) =
+      AddMonoidAlgebra.coeff (MvPolynomial.C ((k.factorial : K)⁻¹) * L ^ d * Q ^ k)
+        (topExponent ι) := by
   rw [MvPolynomial.coeff_C_mul, add_comm (MvPolynomial.rename Sum.inl Q), add_pow,
     MvPolynomial.coeff_sum]
   have hterm : ∀ j : ℕ,
-      MvPolynomial.coeff (topExponent (ι ⊕ κ))
-        (((MvPolynomial.rename Sum.inl L *
+      AddMonoidAlgebra.coeff (((MvPolynomial.rename Sum.inl L *
             MvPolynomial.rename Sum.inr (∑ i : κ, MvPolynomial.X i)) ^ j *
           (MvPolynomial.rename Sum.inl Q) ^ (k + d - j)) *
-          ((k + d).choose j : MvPolynomial (ι ⊕ κ) K)) =
+          ((k + d).choose j : MvPolynomial (ι ⊕ κ) K))
+        (topExponent (ι ⊕ κ)) =
         ((k + d).choose j : K) *
-          MvPolynomial.coeff (topExponent ι) (L ^ j * Q ^ (k + d - j)) *
+          AddMonoidAlgebra.coeff (L ^ j * Q ^ (k + d - j)) (topExponent ι) *
             (if d = j then (d.factorial : K) else 0) := by
     intro j
     rw [show ((k + d).choose j : MvPolynomial (ι ⊕ κ) K) =
@@ -150,7 +154,7 @@ theorem coeff_top_auxiliary_root {κ : Type*} [Fintype κ] [DecidableEq κ]
     have hkd0 : ((k + d).factorial : K) ≠ 0 :=
       Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero (k + d))
     field_simp
-    linear_combination MvPolynomial.coeff (topExponent ι) (L ^ d * Q ^ k) * hfac
+    linear_combination AddMonoidAlgebra.coeff (L ^ d * Q ^ k) (topExponent ι) * hfac
   · intro j _ hj
     rw [if_neg (Ne.symm hj), mul_zero]
   · intro h
@@ -166,10 +170,10 @@ theorem centeredMoment_isotropic_roots {κ E : Type*}
     (k d : ℕ) (hi : Fintype.card ι = 2 * k + d) (hd : Fintype.card κ = d)
     (hgg : B g g = 0) (hcross : ∀ i, B (v i) g = B g (v i)) :
     centeredMoment B (Sum.elim v (fun _ : κ => g)) =
-      MvPolynomial.coeff (topExponent ι)
-        (MvPolynomial.C ((k.factorial : K)⁻¹) *
+      AddMonoidAlgebra.coeff (MvPolynomial.C ((k.factorial : K)⁻¹) *
           linearPolynomial (fun i => B g (v i)) ^ d *
-            symmetricQuadratic (fun i j => B (v i) (v j)) ^ k) := by
+            symmetricQuadratic (fun i j => B (v i) (v j)) ^ k)
+        (topExponent ι) := by
   have heven : Even (Fintype.card (ι ⊕ κ)) := by
     refine ⟨k + d, ?_⟩
     simp only [Fintype.card_sum, hi, hd]

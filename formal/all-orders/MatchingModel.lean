@@ -3,11 +3,13 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import Mathlib.Algebra.MvPolynomial.Basic
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.Data.Fin.Basic
-import Mathlib.Data.List.Pairwise
-import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
+module
+
+public import Mathlib.Algebra.MvPolynomial.Basic
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.Data.Fin.Basic
+public import Mathlib.Data.List.Pairwise
+public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 
 /-!
 # The weighted endpoint-colour matching polynomial
@@ -24,6 +26,8 @@ same-site-zero algebra used in Section 2 of the manuscript. No symmetry of
 endpoint colours or edge weights is imposed. The ordered matching recursion
 uses precisely the edge orientation used upstream.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.MatchingModel
 
@@ -194,17 +198,17 @@ theorem wordExponent_erase (ι : V N → Fin D) (L : List (V N)) (u : V N)
 
 private theorem coeff_X_mul_zero (P : MatchingPolynomial N D α)
     (m : SiteVariable N D →₀ ℕ) (z : SiteVariable N D) (hz : m z = 0) :
-    MvPolynomial.coeff m (MvPolynomial.X z * P) = 0 := by
+    AddMonoidAlgebra.coeff (MvPolynomial.X z * P) m = 0 := by
   classical
   simp [MvPolynomial.coeff_X_mul', Finsupp.mem_support_iff, hz]
 
 /-- Only the two selected endpoint colours can contribute to a word coefficient. -/
 theorem coeff_edgePolynomial_mul (W : WeightsN N D α) (ι : V N → Fin D)
     (L : List (V N)) (v u : V N) (P : MatchingPolynomial N D α) :
-    MvPolynomial.coeff (wordExponent ι L) (edgePolynomial W v u * P) =
+    AddMonoidAlgebra.coeff (edgePolynomial W v u * P) (wordExponent ι L) =
       W (mkEdge v u (ι v) (ι u)) *
-        MvPolynomial.coeff (wordExponent ι L)
-          (MvPolynomial.X (v, ι v) * MvPolynomial.X (u, ι u) * P) := by
+        AddMonoidAlgebra.coeff (MvPolynomial.X (v, ι v) * MvPolynomial.X (u, ι u) * P)
+          (wordExponent ι L) := by
   classical
   simp only [edgePolynomial, Finset.sum_mul, MvPolynomial.coeff_sum]
   rw [Finset.sum_eq_single (ι v)]
@@ -233,7 +237,7 @@ theorem coeff_edgePolynomial_mul (W : WeightsN N D α) (ι : V N → Fin D)
 The list-length hypothesis handles the exact empty/terminal fuel conventions. -/
 theorem coeff_matchingPolynomialAux (W : WeightsN N D α) (ι : V N → Fin D) :
     ∀ (n : ℕ) (L : List (V N)), L.length = n →
-      MvPolynomial.coeff (wordExponent ι L) (matchingPolynomialAux W n L) =
+      AddMonoidAlgebra.coeff (matchingPolynomialAux W n L) (wordExponent ι L) =
         pmSumListAux W ι n L
   | 0, L, h => by
     cases L with
@@ -266,18 +270,18 @@ theorem coeff_matchingPolynomialAux (W : WeightsN N D α) (ι : V N → Fin D) :
 
 theorem coeff_matchingPolynomialList (W : WeightsN N D α) (ι : V N → Fin D)
     (L : List (V N)) :
-    MvPolynomial.coeff (wordExponent ι L) (matchingPolynomialList W L) =
+    AddMonoidAlgebra.coeff (matchingPolynomialList W L) (wordExponent ι L) =
       pmSumList W ι L :=
   coeff_matchingPolynomialAux W ι L.length L rfl
 
 theorem coeff_matchingPolynomialN (W : WeightsN N D α) (ι : V N → Fin D) :
-    MvPolynomial.coeff (wordExponent ι (vertices N)) (matchingPolynomialN W) =
+    AddMonoidAlgebra.coeff (matchingPolynomialN W) (wordExponent ι (vertices N)) =
       pmSumN N D W ι :=
   coeff_matchingPolynomialList W ι _
 
 theorem coeff_matchingPolynomialList_eq_selector (W : WeightsN N D α)
     (ι : V N → Fin D) (L : List (V N)) :
-    MvPolynomial.coeff (wordExponent ι L) (matchingPolynomialList W L) =
+    AddMonoidAlgebra.coeff (matchingPolynomialList W L) (wordExponent ι L) =
       MvPolynomial.eval (selector ι) (matchingPolynomialList W L) :=
   (coeff_matchingPolynomialList W ι L).trans
     (eval_matchingPolynomialAux W ι L.length L).symm
@@ -408,7 +412,7 @@ theorem matchingPolynomialN_siteHomogeneous (W : WeightsN N D α) :
 /-- Thus every occurring monomial has degree exactly one at every site. -/
 theorem matchingPolynomialN_siteDegree (W : WeightsN N D α)
     (m : SiteVariable N D →₀ ℕ)
-    (hm : MvPolynomial.coeff m (matchingPolynomialN W) ≠ 0) (v : V N) :
+    (hm : AddMonoidAlgebra.coeff (matchingPolynomialN W) m ≠ 0) (v : V N) :
     Finsupp.weight siteWeight m v = 1 := by
   rw [matchingPolynomialN_siteHomogeneous W hm]
   rw [siteProfile_nodup _ (vertices_nodup N)]
@@ -417,7 +421,7 @@ theorem matchingPolynomialN_siteDegree (W : WeightsN N D α)
 /-- There is exactly one selected colour at each site of every occurring monomial. -/
 theorem matchingPolynomialN_localDegree (W : WeightsN N D α)
     (m : SiteVariable N D →₀ ℕ)
-    (hm : MvPolynomial.coeff m (matchingPolynomialN W) ≠ 0) (v : V N) :
+    (hm : AddMonoidAlgebra.coeff (matchingPolynomialN W) m ≠ 0) (v : V N) :
     (∑ i : Fin D, m (v, i)) = 1 := by
   rw [← siteWeight_apply]
   exact matchingPolynomialN_siteDegree W m hm v
@@ -425,7 +429,7 @@ theorem matchingPolynomialN_localDegree (W : WeightsN N D α)
 /-- The exact upstream equation system is equivalent to the corresponding full word coefficients. -/
 theorem eqSystemN_iff_coefficients (W : WeightsN N D α) :
     EqSystemN N D W ↔ ∀ ι : V N → Fin D,
-      MvPolynomial.coeff (wordExponent ι (vertices N)) (matchingPolynomialN W) =
+      AddMonoidAlgebra.coeff (matchingPolynomialN W) (wordExponent ι (vertices N)) =
         if allEqual ι then 1 else 0 := by
   simp only [EqSystemN, coeff_matchingPolynomialN]
 

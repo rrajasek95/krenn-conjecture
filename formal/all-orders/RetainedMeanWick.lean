@@ -3,10 +3,14 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import PhysicalMeanWick
-import RetainedBinary
+module
+
+public import PhysicalMeanWick
+public import RetainedBinary
 
 /-! # The physical even tensor on the twice-deleted core -/
+
+@[expose] public section
 
 namespace KrennAllOrders.RetainedMeanWick
 
@@ -44,11 +48,11 @@ omit [CharZero K] in
 by deleting both omitted roots from its quadratic and every row. -/
 theorem coeff_evenResponse_core (m : ℕ) (W : WeightsN N D K) (p q : V N)
     (ι : V N → Fin D) (z : τ → SiteVariable N D) (a : τ → K) :
-    coeff (wordExponent ι (retainedVertices p q))
-      (EvenResponse.evenResponse (K := K) m (sourceQuadratic W) (PhysicalMeanWick.meanRow W z a)) =
-    coeff (wordExponent ι (retainedVertices p q))
-      (EvenResponse.evenResponse (K := K) m (retainedQuadratic W p q)
-        (∑ j, C (a j) * coreRow W p q (z j))) := by
+    AddMonoidAlgebra.coeff (EvenResponse.evenResponse (K := K) m (sourceQuadratic W) (PhysicalMeanWick.meanRow W z a))
+      (wordExponent ι (retainedVertices p q)) =
+    AddMonoidAlgebra.coeff (EvenResponse.evenResponse (K := K) m (retainedQuadratic W p q)
+        (∑ j, C (a j) * coreRow W p q (z j)))
+      (wordExponent ι (retainedVertices p q)) := by
   have hp : p ∉ retainedVertices p q := by simp [mem_retainedVertices]
   have hq : q ∉ retainedVertices p q := by simp [mem_retainedVertices]
   rw [← coeff_word_eraseSite p _ ι _ hp, ← coeff_word_eraseSite q _ ι _ hq]
@@ -63,9 +67,9 @@ theorem shiftedMoment_retained_even (m : ℕ) (W : WeightsN (2 * (m + 1)) D K)
     (z : τ → SiteVariable (2 * (m + 1)) D) (a : τ → K) :
     shiftedMoment (physicalCovariance W) (meanFunctional W z a)
       (fun v : RetainedSites p q => physicalBasis (v.val, ι v.val)) =
-      coeff (wordExponent ι (retainedVertices p q))
-        (EvenResponse.evenResponse (K := K) m (retainedQuadratic W p q)
-          (∑ j, C (a j) * coreRow W p q (z j))) := by
+      AddMonoidAlgebra.coeff (EvenResponse.evenResponse (K := K) m (retainedQuadratic W p q)
+          (∑ j, C (a j) * coreRow W p q (z j)))
+        (wordExponent ι (retainedVertices p q)) := by
   let L := retainedVertices p q
   let vals : ↥L.toFinset → PhysicalSpace (2 * (m + 1)) D K :=
     fun v => physicalBasis (selectedInput L.toFinset ι v)

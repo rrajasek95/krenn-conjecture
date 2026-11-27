@@ -1,6 +1,8 @@
-import ReplicaCovariance
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Tactic.Ring
+module
+
+public import ReplicaCovariance
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.Tactic.Ring
 
 /-!
 # Scalar invariants and Gram coordinates for the two-replica matrix
@@ -9,6 +11,8 @@ This module keeps the algebraic invariant step separate from the construction
 of the physical-source replica kernel.  The relevant covariance and polynomial
 normal-form identities are explicit hypotheses.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -422,8 +426,8 @@ theorem lightScaling_monomial (r s : K) (d : Fin 4 →₀ ℕ) (a : K) :
 
 /-- Coefficientwise diagonal action on light-cone monomials. -/
 theorem coeff_lightScaling (r s : K) (p : MvPolynomial (Fin 4) K) (d : Fin 4 →₀ ℕ) :
-    MvPolynomial.coeff d (lightScaling r s p) =
-      MvPolynomial.coeff d p * r ^ (d 0 + d 2) * s ^ (d 1 + d 3) := by
+    AddMonoidAlgebra.coeff (lightScaling r s p) d =
+      AddMonoidAlgebra.coeff p d * r ^ (d 0 + d 2) * s ^ (d 1 + d 3) := by
   have hs := congrArg (lightScaling r s) (MvPolynomial.as_sum p)
   rw [map_sum] at hs
   rw [hs, MvPolynomial.coeff_sum]
@@ -433,7 +437,7 @@ theorem coeff_lightScaling (r s : K) (p : MvPolynomial (Fin 4) K) (d : Fin 4 →
   · intro b hb hbd
     simp [hbd]
   · intro hd
-    have hcoeff : MvPolynomial.coeff d p = 0 :=
+    have hcoeff : AddMonoidAlgebra.coeff p d = 0 :=
       (MvPolynomial.notMem_support_iff).mp hd
     simp [hcoeff]
 
@@ -528,8 +532,8 @@ theorem balanced_of_lightScaling_two
     (p : MvPolynomial (Fin 4) K) (hscale : lightScaling 2 (2 : K)⁻¹ p = p) :
     ∀ d ∈ p.support, d 0 + d 2 = d 1 + d 3 := by
   intro d hd
-  have hc : MvPolynomial.coeff d p ≠ 0 := MvPolynomial.mem_support_iff.mp hd
-  have hcoeff := congrArg (MvPolynomial.coeff d) hscale
+  have hc : AddMonoidAlgebra.coeff p d ≠ 0 := MvPolynomial.mem_support_iff.mp hd
+  have hcoeff := congrArg (fun P => AddMonoidAlgebra.coeff P d) hscale
   rw [coeff_lightScaling] at hcoeff
   have hpow : (2 : K) ^ (d 0 + d 2) = (2 : K) ^ (d 1 + d 3) := by
     have hprod : (2 : K) ^ (d 0 + d 2) * ((2 : K)⁻¹) ^ (d 1 + d 3) = 1 := by
@@ -550,11 +554,11 @@ theorem light_gram_representation_of_balanced_reflection
     (hbalance : ∀ d ∈ p.support, d 0 + d 2 = d 1 + d 3)
     (hreflection : lightReflection p = p) :
     ∃ g : MvPolynomial (Fin 3) K, lightGramMap g = p := by
-  have hsum : ∑ d ∈ p.support, MvPolynomial.monomial d (MvPolynomial.coeff d p) = p :=
+  have hsum : ∑ d ∈ p.support, MvPolynomial.monomial d (AddMonoidAlgebra.coeff p d) = p :=
     MvPolynomial.support_sum_monomial_coeff p
   have hsumsym : p + lightReflection p =
-      ∑ d ∈ p.support, (MvPolynomial.monomial d (MvPolynomial.coeff d p) +
-        lightReflection (MvPolynomial.monomial d (MvPolynomial.coeff d p))) := by
+      ∑ d ∈ p.support, (MvPolynomial.monomial d (AddMonoidAlgebra.coeff p d) +
+        lightReflection (MvPolynomial.monomial d (AddMonoidAlgebra.coeff p d))) := by
     rw [Finset.sum_add_distrib, ← map_sum, hsum]
   have hsym : p + lightReflection p ∈ (lightGramMap (K := K)).range := by
     rw [hsumsym]

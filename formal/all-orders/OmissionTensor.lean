@@ -3,11 +3,15 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import RetainedBinary
-import PairingDerivative
-import OmissionDegree
+module
+
+public import RetainedBinary
+public import PairingDerivative
+public import OmissionDegree
 
 /-! # The actual binary omission tensor of a ternary source -/
+
+@[expose] public section
 
 namespace KrennAllOrders.OmissionTensor
 
@@ -74,9 +78,9 @@ all three original root rows. -/
 theorem eval_directionZero_responseTensor (m : ℕ) (W : WeightsN N 3 K)
     (p q : V N) (b h : Fin 3) (w : RetainedSites p q → Bool) (a : Fin 4 → K) :
     eval a (directionZero (responseTensor m W p q b h w)) =
-      coeff (wordExponent (receivingWord p q b h w) (retainedVertices p q))
-        (EvenResponse.evenResponse (K := K) m (retainedQuadratic W p q)
-          (eraseSite q (OddResponseVanishing.rowAt W p (fun i => a i.castSucc)))) := by
+      AddMonoidAlgebra.coeff (EvenResponse.evenResponse (K := K) m (retainedQuadratic W p q)
+          (eraseSite q (OddResponseVanishing.rowAt W p (fun i => a i.castSucc))))
+        (wordExponent (receivingWord p q b h w) (retainedVertices p q)) := by
   rw [eval_directionZero, responseTensor, eval_receivingPolynomial,
     eval_physicalEvenResponse, mean_omissionRows_directionZero]
 
@@ -84,10 +88,10 @@ theorem eval_directionZero_responseTensor (m : ℕ) (W : WeightsN N 3 K)
 theorem eval_directionZero_pderiv_responseTensor (m : ℕ) (W : WeightsN N 3 K)
     (p q : V N) (b h : Fin 3) (w : RetainedSites p q → Bool) (a : Fin 4 → K) :
     eval a (directionZero (pderiv 3 (responseTensor m W p q b h w))) =
-      coeff (wordExponent (receivingWord p q b h w) (retainedVertices p q))
-        (retainedRow W q p h *
+      AddMonoidAlgebra.coeff (retainedRow W q p h *
           EvenResponse.lowerOddResponse (K := K) m (retainedQuadratic W p q)
-            (eraseSite q (OddResponseVanishing.rowAt W p (fun i => a i.castSucc)))) := by
+            (eraseSite q (OddResponseVanishing.rowAt W p (fun i => a i.castSucc))))
+        (wordExponent (receivingWord p q b h w) (retainedVertices p q)) := by
   rw [eval_directionZero, responseTensor, ← receivingPolynomial_pderiv,
     pderiv_physicalEvenResponse, eval_receivingPolynomial]
   simp only [map_mul, eval_C, omissionRows_three]
@@ -138,10 +142,10 @@ theorem omitted_source_polynomial (m : ℕ) (W : WeightsN (2 * (m + 1)) 3 K)
   have hs := OmittedResponse.coeff_omitted_source m W hW p q hpq
     (receivingWord p q b h w) (fun i => a i.castSucc) hzero
   rw [receivingWord_at_q, rootExtract_rowAt,
-    extractedQuadratic_eq_retainedRow W p q h hpq, coeff_add, coeff_C_mul] at hs
+    extractedQuadratic_eq_retainedRow W p q h hpq, MvPolynomial.coeff_add, coeff_C_mul] at hs
   have hrhs : (∑ i : Fin 3, a i.castSucc *
-      coeff (wordExponent (receivingWord p q b h w) ((vertices (2 * (m + 1))).erase p))
-        (pureRootWord p i)) = a h.castSucc * (BinaryPairing.pure true w : K) := by
+      AddMonoidAlgebra.coeff (pureRootWord p i)
+        (wordExponent (receivingWord p q b h w) ((vertices (2 * (m + 1))).erase p))) = a h.castSucc * (BinaryPairing.pure true w : K) := by
     rw [Finset.sum_eq_single h]
     · rw [coeff_pureRootWord_eq_retained p q hpq _ h (receivingWord_at_q p q b h w),
         coeff_pureRetainedWord p q b h hbh w]

@@ -3,8 +3,10 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import SiteAlgebra
-import Mathlib.Algebra.MvPolynomial.Rename
+module
+
+public import SiteAlgebra
+public import Mathlib.Algebra.MvPolynomial.Rename
 
 /-!
 # Literal root deletion and response tensors
@@ -14,6 +16,8 @@ alone does not descend to the physical-site quotient. This file constructs the
 actual root-deletion operation and connects it to the quadratic incident rows.
 No response-vanishing or reflection identity is assumed.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.RootResponse
 
@@ -207,7 +211,7 @@ theorem pmSumN_rootExpansion (k : ℕ) (W : WeightsN (2 * (k + 1)) D R)
   have hrec := coeff_sourceQuadratic_pow_succ W ι k p L hp hnodup
   rw [hex, coeff_sourceQuadratic_pow_full] at hrec
   have hterm : (L.map fun q => edgeMatrix W (p, ι p) (q, ι q) *
-      MvPolynomial.coeff (wordExponent ι (L.erase q)) (sourceQuadratic W ^ k)).sum =
+      AddMonoidAlgebra.coeff (sourceQuadratic W ^ k) (wordExponent ι (L.erase q))).sum =
       (k.factorial : R) * (L.map fun q => edgeMatrix W (p, ι p) (q, ι q) *
         pmSumList W ι (L.erase q)).sum := by
     rw [← List.sum_map_mul_left]
@@ -356,7 +360,7 @@ noncomputable def diagonalPolynomial (N D : ℕ) : MatchingPolynomial N D R :=
 
 omit [CharZero R] in
 theorem coeff_diagonalPolynomial (ι : V N → Fin D) (p : V N) :
-    MvPolynomial.coeff (wordExponent ι (vertices N)) (diagonalPolynomial (R := R) N D) =
+    AddMonoidAlgebra.coeff (diagonalPolynomial (R := R) N D) (wordExponent ι (vertices N)) =
       if allEqual ι then 1 else 0 := by
   classical
   unfold diagonalPolynomial

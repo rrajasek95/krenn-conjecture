@@ -1,9 +1,11 @@
-import OddRotation
-import WickPhysicalBridge
-import WickEvenResponse
-import PhysicalReflection
-import Mathlib.Data.Complex.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import OddRotation
+public import WickPhysicalBridge
+public import WickEvenResponse
+public import PhysicalReflection
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # The whole original binary receiving odd-response tower
@@ -12,6 +14,8 @@ The actual source coefficients are assembled with literal shifted Wick moments.
 This module retains the terminal odd degree. Its final source theorem will use
 the physical reflection identities, rather than accepting them as hypotheses.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.WholeBinaryResponse
 
@@ -365,9 +369,9 @@ theorem whole_binary_coefficient_zero (m r : ℕ) (hr : r ≤ m) (hpos : 0 < r)
     (p : V (2 * (m + 1))) (ι : V (2 * (m + 1)) → Fin 3)
     (hbinary : ∃ i j : Fin 3, ∀ v ∈ retainedSites p, ι v = i ∨ ι v = j)
     (a : Fin 3 → ℂ) :
-    coeff (wordExponent ι ((vertices (2 * (m + 1))).erase p))
-      (C (((m - r).factorial : ℂ)⁻¹) * rowAt W p a ^ (2 * r + 1) *
-        deletedQuadratic W p ^ (m - r)) = 0 := by
+    AddMonoidAlgebra.coeff (C (((m - r).factorial : ℂ)⁻¹) * rowAt W p a ^ (2 * r + 1) *
+        deletedQuadratic W p ^ (m - r))
+      (wordExponent ι ((vertices (2 * (m + 1))).erase p)) = 0 := by
   have h := congrArg (eval a) (whole_binary_response_zero m r hr hpos W hW p ι hbinary)
   simpa only [eval_oddResponsePolynomial, oddResponse, hr, if_true,
     retainedCoefficient_project, map_zero] using h

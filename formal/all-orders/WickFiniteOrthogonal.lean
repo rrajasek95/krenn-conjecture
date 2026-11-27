@@ -1,6 +1,10 @@
-import WickFinitePairing
+module
+
+public import WickFinitePairing
 
 /-! # Arbitrary finite-site orthogonal covariance of actual response pairings -/
+
+@[expose] public section
 
 namespace KrennAllOrders.WickFiniteOrthogonal
 

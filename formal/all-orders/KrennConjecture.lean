@@ -3,12 +3,14 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import PhysicalClosure
-import WholeBinaryResponse
-import EndpointCovariance
-import BinarySourceInterface
-import DiagonalSource
-import Mathlib.Analysis.Complex.Polynomial.Basic
+module
+
+public import PhysicalClosure
+public import WholeBinaryResponse
+public import EndpointCovariance
+public import BinarySourceInterface
+public import DiagonalSource
+public import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-!
 # Assembly of the all-orders ternary equation-system contradiction
@@ -18,6 +20,8 @@ The final contradiction is assembled from proved original-source response,
 diagonalisation, and endpoint identities; auxiliary rotation parameters are
 fixed explicitly in the complex field.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.KrennConjecture
 

@@ -3,11 +3,15 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import EvenResponse
-import CofactorResponse
-import OddResponseVanishing
+module
+
+public import EvenResponse
+public import CofactorResponse
+public import OddResponseVanishing
 
 /-! # From actual higher responses to omitted source coefficients -/
+
+@[expose] public section
 
 namespace KrennAllOrders.OmittedResponse
 
@@ -33,10 +37,10 @@ linear term when all its actual higher coefficients vanish. -/
 theorem coeff_oddResponse_eq_linear_of_higher_zero
     (k : ℕ) (Q L : MatchingPolynomial N D K) (m : SiteVariable N D →₀ ℕ)
     (hzero : ∀ r, 0 < r → r ≤ k →
-      MvPolynomial.coeff m
-        (MvPolynomial.C (((k - r).factorial : K)⁻¹) * L ^ (2 * r + 1) * Q ^ (k - r)) = 0) :
-    MvPolynomial.coeff m (EvenResponse.oddResponse (K := K) k Q L) =
-      MvPolynomial.coeff m (MvPolynomial.C ((k.factorial : K)⁻¹) * L * Q ^ k) := by
+      AddMonoidAlgebra.coeff (MvPolynomial.C (((k - r).factorial : K)⁻¹) * L ^ (2 * r + 1) * Q ^ (k - r))
+        m = 0) :
+    AddMonoidAlgebra.coeff (EvenResponse.oddResponse (K := K) k Q L) m =
+      AddMonoidAlgebra.coeff (MvPolynomial.C ((k.factorial : K)⁻¹) * L * Q ^ k) m := by
   classical
   simp only [EvenResponse.oddResponse, MvPolynomial.coeff_sum, oddResponse_term,
     MvPolynomial.coeff_C_mul]
@@ -52,10 +56,10 @@ the raw receiving coefficient needed by the finite omission calculation. -/
 theorem raw_coefficient_zero_of_response_zero (W : WeightsN N D K)
     (p : V N) (k r : ℕ) (hr : r ≤ k) (ι : V N → Fin D) (a : Fin D → K)
     (hz : OddResponseVanishing.oddResponsePolynomial W p k r ι = 0) :
-    MvPolynomial.coeff (wordExponent ι ((vertices N).erase p))
-      (MvPolynomial.C (((k - r).factorial : K)⁻¹) *
+    AddMonoidAlgebra.coeff (MvPolynomial.C (((k - r).factorial : K)⁻¹) *
         OddResponseVanishing.rowAt W p a ^ (2 * r + 1) *
-        deletedQuadratic W p ^ (k - r)) = 0 := by
+        deletedQuadratic W p ^ (k - r))
+      (wordExponent ι ((vertices N).erase p)) = 0 := by
   have h := congrArg (MvPolynomial.eval a) hz
   rw [OddResponseVanishing.eval_oddResponsePolynomial] at h
   simpa only [OddResponseVanishing.oddResponse, if_pos hr,
@@ -68,11 +72,10 @@ theorem coeff_source_oddResponse (k : ℕ) (W : WeightsN (2 * (k + 1)) D K)
     (ι : V (2 * (k + 1)) → Fin D) (a : Fin D → K)
     (hzero : ∀ r, 0 < r → r ≤ k →
       OddResponseVanishing.oddResponsePolynomial W p k r ι = 0) :
-    MvPolynomial.coeff (wordExponent ι ((vertices (2 * (k + 1))).erase p))
-      (EvenResponse.oddResponse (K := K) k (deletedQuadratic W p)
-        (OddResponseVanishing.rowAt W p a)) =
-      ∑ i : Fin D, a i * MvPolynomial.coeff
-        (wordExponent ι ((vertices (2 * (k + 1))).erase p)) (pureRootWord p i) := by
+    AddMonoidAlgebra.coeff (EvenResponse.oddResponse (K := K) k (deletedQuadratic W p)
+        (OddResponseVanishing.rowAt W p a))
+      (wordExponent ι ((vertices (2 * (k + 1))).erase p)) =
+      ∑ i : Fin D, a i * AddMonoidAlgebra.coeff (pureRootWord p i) (wordExponent ι ((vertices (2 * (k + 1))).erase p)) := by
   classical
   rw [coeff_oddResponse_eq_linear_of_higher_zero k _ _ _
     (fun r hp hr => raw_coefficient_zero_of_response_zero W p k r hr ι a (hzero r hp hr))]
@@ -97,8 +100,8 @@ theorem coeff_source_oddResponse (k : ℕ) (W : WeightsN (2 * (k + 1)) D K)
 with that root's receiving colour restored. -/
 theorem coeff_rootExtract (P : MatchingPolynomial N D K)
     (q : V N) (ι : V N → Fin D) (L : List (V N)) (hq : q ∉ L) :
-    MvPolynomial.coeff (wordExponent ι L) (rootExtract q (ι q) P) =
-      MvPolynomial.coeff (wordExponent ι (q :: L)) P := by
+    AddMonoidAlgebra.coeff (rootExtract q (ι q) P) (wordExponent ι L) =
+      AddMonoidAlgebra.coeff P (wordExponent ι (q :: L)) := by
   rw [rootExtract, coeff_word_eraseSite q _ ι L hq]
   exact (coeff_root_pderiv P ι q L hq).symm
 
@@ -106,9 +109,9 @@ theorem coeff_rootExtract (P : MatchingPolynomial N D K)
 retained receiving word, independently of the ordered enumeration. -/
 theorem coeff_retained_rootExtract (P : MatchingPolynomial N D K)
     (p q : V N) (hpq : p ≠ q) (ι : V N → Fin D) :
-    MvPolynomial.coeff (wordExponent ι (retainedVertices p q))
-      (rootExtract q (ι q) P) =
-      MvPolynomial.coeff (wordExponent ι ((vertices N).erase p)) P := by
+    AddMonoidAlgebra.coeff (rootExtract q (ι q) P)
+      (wordExponent ι (retainedVertices p q)) =
+      AddMonoidAlgebra.coeff P (wordExponent ι ((vertices N).erase p)) := by
   have hq : q ∉ retainedVertices p q := by simp [mem_retainedVertices]
   rw [coeff_rootExtract P q ι _ hq]
   congr 1
@@ -124,17 +127,16 @@ theorem coeff_omitted_source (k : ℕ) (W : WeightsN (2 * (k + 1)) D K)
     (ι : V (2 * (k + 1)) → Fin D) (a : Fin D → K)
     (hzero : ∀ r, 0 < r → r ≤ k →
       OddResponseVanishing.oddResponsePolynomial W p k r ι = 0) :
-    MvPolynomial.coeff (wordExponent ι (retainedVertices p q))
-      (rootExtract q (ι q) (OddResponseVanishing.rowAt W p a) *
+    AddMonoidAlgebra.coeff (rootExtract q (ι q) (OddResponseVanishing.rowAt W p a) *
         EvenResponse.evenResponse (K := K) k
           (eraseSite q (deletedQuadratic W p))
           (eraseSite q (OddResponseVanishing.rowAt W p a)) +
        rootExtract q (ι q) (deletedQuadratic W p) *
         EvenResponse.lowerOddResponse (K := K) k
           (eraseSite q (deletedQuadratic W p))
-          (eraseSite q (OddResponseVanishing.rowAt W p a))) =
-      ∑ i : Fin D, a i * MvPolynomial.coeff
-        (wordExponent ι ((vertices (2 * (k + 1))).erase p)) (pureRootWord p i) := by
+          (eraseSite q (OddResponseVanishing.rowAt W p a)))
+      (wordExponent ι (retainedVertices p q)) =
+      ∑ i : Fin D, a i * AddMonoidAlgebra.coeff (pureRootWord p i) (wordExponent ι ((vertices (2 * (k + 1))).erase p)) := by
   rw [← EvenResponse.rootExtract_oddResponse, coeff_retained_rootExtract _ p q hpq ι]
   exact coeff_source_oddResponse k W hW p ι a hzero
 

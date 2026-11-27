@@ -9,18 +9,25 @@ and every `D ≥ 3`, using the exact upstream weighted matching definitions:
     MonochromaticQuantumGraph.EqSystemN N D W
 ```
 
-The final declaration is
-[`UpstreamFullProof.eqSystem_no_solution_ge6_ge3`](../upstream-adapter/FullProof.lean).
-The same file proves the `True ↔ ...` wrapper corresponding to the upstream
-question's affirmative answer. There are no remaining reflection, response,
-rotation, diagonalisation, cofactor, or endpoint hypotheses.
+The statement is in [`Challenge.lean`](Challenge.lean), which imports only
+Mathlib and leaves the proof as `sorry`. [`Solution.lean`](Solution.lean)
+proves the same declaration,
+`MonochromaticQuantumGraph.eqSystem_no_solution_ge6_ge3`. There are no
+remaining reflection, response, rotation, diagonalisation, cofactor, or
+endpoint hypotheses.
+
+The definitions are copied from the Formal Conjectures file
+`FormalConjectures/Paper/MonochromaticQuantumGraph.lean` at commit
+`f606af160664c5a10952e9a957b100a1cd45bbeb`.
+[`UpstreamDefinitions.lean`](UpstreamDefinitions.lean) holds the same text for
+the proof modules to import.
 
 The local theorem
 [`KrennConjecture.not_eqSystemN_three`](KrennConjecture.lean)
 proves the ternary contradiction at every even order at least six. The
-[literal adapter](../upstream-adapter/UpstreamAdapter.lean) identifies local
-and upstream weights, matching recursion, and equation systems. The proved
-upstream palette-restriction API then supplies every `D ≥ 3`.
+[literal adapter](UpstreamAdapter.lean) identifies local and upstream weights,
+matching recursion, and equation systems. Restricting a solution to three
+colours then supplies every `D ≥ 3`.
 
 ## Proof chain
 
@@ -36,7 +43,7 @@ upstream palette-restriction API then supplies every `D ≥ 3`.
 | Polynomial invariant ring and endpoint differential equations | [ReplicaCovariance](ReplicaCovariance.lean), [GramInvariants](GramInvariants.lean), [ReplicaKernel](ReplicaKernel.lean), [EndpointPDE](EndpointPDE.lean), [PolynomialODE](PolynomialODE.lean) |
 | All endpoint inputs derived from the original source | [PhysicalEndpoint](PhysicalEndpoint.lean), [EndpointSource](EndpointSource.lean), [EndpointCovariance](EndpointCovariance.lean), [BinarySourceInterface](BinarySourceInterface.lean) |
 | Unique colour support and the unconditional three-matching obstruction | [EndpointDegree](EndpointDegree.lean), [SupportMatching](SupportMatching.lean), [ForcedMatchingSum](ForcedMatchingSum.lean), [ThreeMatching](ThreeMatching.lean), [CycleCoordinates](CycleCoordinates.lean), [MatchingTransport](MatchingTransport.lean), [ChordObstruction](ChordObstruction.lean), [ThreeMatchingObstruction](ThreeMatchingObstruction.lean) |
-| Final contradiction and exact upstream theorem | [PhysicalClosure](PhysicalClosure.lean), [KrennConjecture](KrennConjecture.lean), [FullProof](../upstream-adapter/FullProof.lean) |
+| Final contradiction and exact upstream theorem | [PhysicalClosure](PhysicalClosure.lean), [KrennConjecture](KrennConjecture.lean), [UpstreamAdapter](UpstreamAdapter.lean), [Solution](Solution.lean) |
 
 The response theorem concerns receiving words using at most two colours;
 all departure-row parameters remain arbitrary. That scope suffices for every
@@ -47,16 +54,9 @@ genericity, or inherited source condition on deleted graphs.
 
 ## Verification
 
-The integrated package builds with warnings treated as errors. The
-[axiom report](axioms.txt) lists only `propext`, `Classical.choice`, and
-`Quot.sound`. No proof hole, custom axiom, or native-evaluation axiom occurs
-in the final proof dependencies.
-
-[Verification metadata](verification.json) records the exact toolchain,
-source hashes, and every audited declaration. The count includes definitions
-with proof fields and is not a count of theorems. The
-[upstream verification](../upstream-adapter/verification.json) separately
-checks the literal adapter and the exact final declarations.
+No proof hole, custom axiom, or native-evaluation axiom occurs in the final
+proof dependencies: `#print axioms` on the final theorem lists only `propext`,
+`Classical.choice`, and `Quot.sound`. Every Lean file uses the module system.
 
 ## Reproduce
 
@@ -64,22 +64,20 @@ Install Lean through `elan`, then run from this directory:
 
 ```sh
 lake exe cache get
-python3 verify.py
+lake build
 ```
 
-Use the [upstream verification instructions](../upstream-adapter/README.md)
-to check the full `N,D` theorem against the pinned formal-conjectures definitions.
-
-The toolchain is Lean 4.33.1. The manifest pins mathlib revision
-`0df444a360eaa60ab8c11dca51a86af692955474` (tag `v4.33.1`).
+The toolchain is Lean 4.35.0. The manifest pins Mathlib revision
+`56a005855ea17e0b0958f73ec801ae140b0a1679` (tag `v4.35.0`).
 
 ## Upstream contribution and written proof
 
 [PR #6627](https://github.com/google-deepmind/formal-conjectures/pull/6627)
-contains the short palette-restriction API and records the external full proof.
-Formal Conjectures is a statement repository; the complete checked proof is
-in this external project.
+records the result upstream. Formal Conjectures is a statement repository;
+the complete checked proof is in this project.
 
 The [cited research PDF](../../proofs/krenn-gu-all-orders-paper.pdf) explains
-the mathematical argument. The [formalization workplan](WORKPLAN.md) records
-module ownership and the completion requirements.
+the mathematical argument. The [formalization workplan](WORKPLAN.md) and the
+[statement audit](EXACT-UPSTREAM-STATEMENT-AND-CLOSURE-AUDIT-2026-09-26.md) are
+dated records from the original Lean 4.33.1 development and describe the
+layout and verification scripts of that time.

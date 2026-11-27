@@ -3,9 +3,11 @@ Copyright (c) 2026 Rishi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import ChordObstruction
-import CycleCoordinates
-import MatchingTransport
+module
+
+public import ChordObstruction
+public import CycleCoordinates
+public import MatchingTransport
 
 /-!
 # The three-perfect-matching obstruction
@@ -15,6 +17,8 @@ matchings admits a perfect matching with a nonconstant receiving colour word.
 Shared physical edges are allowed: the no-mixed-matching assumption first
 excludes them, and then the alternating-cycle and chord constructions apply.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.ThreeMatching
 

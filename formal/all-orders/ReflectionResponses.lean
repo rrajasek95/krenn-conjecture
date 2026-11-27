@@ -3,10 +3,12 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import WickCovariance
-import OddResponseVanishing
-import Mathlib.LinearAlgebra.Multilinear.Curry
-import Mathlib.Tactic.FinCases
+module
+
+public import WickCovariance
+public import OddResponseVanishing
+public import Mathlib.LinearAlgebra.Multilinear.Curry
+public import Mathlib.Tactic.FinCases
 
 /-!
 # Antisymmetric contractions of actual finite Wick moments
@@ -16,6 +18,8 @@ symmetry of the constructed moments. No reflection identity for a physical
 response is assumed. The connection to receiving-word quadratic coefficients
 uses the separate Wick coefficient bridge.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.ReflectionResponses
 
@@ -432,15 +436,15 @@ theorem X_pow_mul_X_pow (a b : ℕ) :
 of the corresponding literal one-slot replacements. -/
 theorem coeff_rootPolynomial_one [Fintype κ]
     (f : MultilinearMap R (fun _ : κ => F) R) (X Y : F) :
-    MvPolynomial.coeff (twoExponent (Fintype.card κ - 1) 1) (rootPolynomial f X Y) =
+    AddMonoidAlgebra.coeff (rootPolynomial f X Y) (twoExponent (Fintype.card κ - 1) 1) =
       ∑ i : κ, f (Function.update (fun _ : κ => X) i Y) := by
   classical
   unfold rootPolynomial
   rw [MvPolynomial.coeff_sum]
   have heach (A : Finset κ) :
-      MvPolynomial.coeff (twoExponent (Fintype.card κ - 1) 1)
-        (MvPolynomial.C (f (A.piecewise (fun _ => Y) (fun _ => X))) *
-          MvPolynomial.X 0 ^ (Fintype.card κ - A.card) * MvPolynomial.X 1 ^ A.card) =
+      AddMonoidAlgebra.coeff (MvPolynomial.C (f (A.piecewise (fun _ => Y) (fun _ => X))) *
+          MvPolynomial.X 0 ^ (Fintype.card κ - A.card) * MvPolynomial.X 1 ^ A.card)
+        (twoExponent (Fintype.card κ - 1) 1) =
       if A.card = 1 then f (A.piecewise (fun _ => Y) (fun _ => X)) else 0 := by
     rw [mul_assoc, X_pow_mul_X_pow, MvPolynomial.coeff_C_mul]
     simp only [MvPolynomial.coeff_monomial, twoExponent_eq_iff]
@@ -467,7 +471,7 @@ theorem sum_one_root_replacements_eq_zero [Fintype κ] [CharZero R]
       (Function.update (fun _ : κ => (L, 0)) i (0, L))) = 0 := by
   rw [← coeff_rootPolynomial_one]
   rw [rootPolynomial_reflectedMoment_eq_zero B n hn u v L]
-  exact MvPolynomial.coeff_zero _
+  simp
 
 theorem symmetric_one_root_replacements
     (f : MultilinearMap R (fun _ : κ => F) R) (hf : SlotSymmetric f)

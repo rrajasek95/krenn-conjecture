@@ -3,10 +3,14 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import SiteAlgebra
-import Mathlib.LinearAlgebra.Matrix.SemiringInverse
+module
+
+public import SiteAlgebra
+public import Mathlib.LinearAlgebra.Matrix.SemiringInverse
 
 /-! # Cofactor identities force diagonal endpoint-colour blocks -/
+
+@[expose] public section
 
 namespace KrennAllOrders.CofactorDiagonal
 

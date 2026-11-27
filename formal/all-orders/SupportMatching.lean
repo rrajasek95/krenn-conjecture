@@ -3,9 +3,11 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import SiteAlgebra
-import ForcedMatchingSum
-import EndpointDegree
+module
+
+public import SiteAlgebra
+public import ForcedMatchingSum
+public import EndpointDegree
 
 /-!
 # From supported endpoint identities to the exact weighted contradiction
@@ -14,6 +16,8 @@ Symmetric, loop-free weights with one supported neighbour at each vertex give
 an actual partner involution. Applying this to each diagonal colour block
 connects the endpoint identities to the checked matching obstruction.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.SupportMatching
 

@@ -3,8 +3,10 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import RootResponse
-import SupportMatching
+module
+
+public import RootResponse
+public import SupportMatching
 
 /-!
 # Exact remaining physical obligations for the ternary conjecture
@@ -14,6 +16,8 @@ defined in `RootResponse`. Row expansion, degree one, forced noncancellation,
 and the combinatorial obstruction are proved imports. Only diagonalisation
 and the supported endpoint identity remain explicit premises here.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.PhysicalClosure
 

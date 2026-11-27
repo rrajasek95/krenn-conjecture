@@ -3,8 +3,10 @@ Copyright (c) 2026 Rishi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import ThreeMatching
-import Mathlib.Combinatorics.SimpleGraph.CycleGraph
+module
+
+public import ThreeMatching
+public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 
 /-!
 # Filling the intervals between matching chords
@@ -13,6 +15,8 @@ These constructions use the cyclic order on `Fin (n + 2)`. They build actual
 partner involutions using prescribed chords at selected vertices and cycle
 edges elsewhere.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

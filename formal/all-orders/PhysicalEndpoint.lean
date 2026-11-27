@@ -3,11 +3,13 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import EvenResponse
-import ReplicaKernel
-import CofactorResponse
-import OmittedResponse
-import Mathlib.Algebra.MvPolynomial.Equiv
+module
+
+public import EvenResponse
+public import ReplicaKernel
+public import CofactorResponse
+public import OmittedResponse
+public import Mathlib.Algebra.MvPolynomial.Equiv
 
 /-!
 # Actual retained quadratic and endpoint response polynomials
@@ -17,6 +19,8 @@ physical-site polynomials. Receiving-word extraction is applied
 coefficientwise. In particular, differentiating a mean is not differentiation
 of an already specialized source equation.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.PhysicalEndpoint
 
@@ -40,7 +44,7 @@ noncomputable def receivingPolynomial (n : SiteVariable N D →₀ ℕ)
 
 @[simp] theorem coeff_receivingPolynomial (n : SiteVariable N D →₀ ℕ)
     (P : MeanTensor N D K) (a : Fin 4 →₀ ℕ) :
-    coeff a (receivingPolynomial n P) = coeff n (coeff a P) :=
+    AddMonoidAlgebra.coeff (receivingPolynomial n P) a = AddMonoidAlgebra.coeff (AddMonoidAlgebra.coeff P a) n :=
   coeff_addMonoidAlgebraMap _ _ _
 
 @[simp] theorem receivingPolynomial_add (n : SiteVariable N D →₀ ℕ)
@@ -65,7 +69,7 @@ theorem receivingPolynomial_pderiv (n : SiteVariable N D →₀ ℕ)
 
 @[simp] theorem receivingPolynomial_C (n : SiteVariable N D →₀ ℕ)
     (P : PhysicalPolynomial N D K) :
-    receivingPolynomial n (C P) = C (coeff n P) := by
+    receivingPolynomial n (C P) = C (AddMonoidAlgebra.coeff P n) := by
   unfold receivingPolynomial
   exact AddMonoidAlgebra.map_single _ _ _
 
@@ -73,13 +77,13 @@ theorem receivingPolynomial_pderiv (n : SiteVariable N D →₀ ℕ)
 theorem eval_receivingPolynomial (n : SiteVariable N D →₀ ℕ)
     (P : MeanTensor N D K) (a : Fin 4 → K) :
     eval a (receivingPolynomial n P) =
-      coeff n (eval (fun j => C (a j)) P) := by
+      AddMonoidAlgebra.coeff (eval (fun j => C (a j)) P) n := by
   classical
   induction P using MvPolynomial.induction_on' with
   | monomial s q =>
     unfold receivingPolynomial
     have hmap : AddMonoidAlgebra.map (lcoeff K n).toAddMonoidHom (monomial s q) =
-        monomial s (coeff n q) := AddMonoidAlgebra.map_single _ _ _
+        monomial s (AddMonoidAlgebra.coeff q n) := AddMonoidAlgebra.map_single _ _ _
     rw [hmap, eval_monomial, eval_monomial]
     have hprod : s.prod (fun j k => (C (a j) : PhysicalPolynomial N D K) ^ k) =
         C (s.prod (fun j k => a j ^ k)) := by
@@ -88,7 +92,7 @@ theorem eval_receivingPolynomial (n : SiteVariable N D →₀ ℕ)
     rw [hprod, mul_comm q, coeff_C_mul]
     ring
   | add P Q hP hQ =>
-    simp only [receivingPolynomial_add, map_add, coeff_add, hP, hQ]
+    simp only [receivingPolynomial_add, map_add, MvPolynomial.coeff_add, hP, hQ]
 
 /-- The actual quadratic left after both physical roots are erased. -/
 noncomputable def retainedQuadratic (W : WeightsN N D K) (p q : V N) :
@@ -156,8 +160,8 @@ theorem eval_pderiv_receivingEvenResponse (m : ℕ)
     (Q : PhysicalPolynomial N D K) (rows : Fin 4 → PhysicalPolynomial N D K)
     (n : SiteVariable N D →₀ ℕ) (a : Fin 4 → K) (j : Fin 4) :
     eval a (pderiv j (receivingPolynomial n (physicalEvenResponse m Q rows))) =
-      coeff n (rows j * EvenResponse.lowerOddResponse (K := K) m Q
-        (∑ k : Fin 4, C (a k) * rows k)) := by
+      AddMonoidAlgebra.coeff (rows j * EvenResponse.lowerOddResponse (K := K) m Q
+        (∑ k : Fin 4, C (a k) * rows k)) n := by
   rw [← receivingPolynomial_pderiv, eval_receivingPolynomial,
     pderiv_physicalEvenResponse]
   have hf : ∀ c : K, eval (fun k => (C (a k) : PhysicalPolynomial N D K))
@@ -179,17 +183,17 @@ omit [CharZero K] in
 theorem eval_endpointResponse (m : ℕ) (W : WeightsN N D K)
     (p q : V N) (b h : Fin D) (n : SiteVariable N D →₀ ℕ) (a : Fin 4 → K) :
     eval a (endpointResponse m W p q b h n) =
-      coeff n (EvenResponse.evenResponse (K := K) m (retainedQuadratic W p q)
-        (∑ j : Fin 4, C (a j) * endpointRows W p q b h j)) := by
+      AddMonoidAlgebra.coeff (EvenResponse.evenResponse (K := K) m (retainedQuadratic W p q)
+        (∑ j : Fin 4, C (a j) * endpointRows W p q b h j)) n := by
   rw [endpointResponse, eval_receivingPolynomial, eval_physicalEvenResponse]
 
 theorem eval_pderiv_endpointResponse (m : ℕ) (W : WeightsN N D K)
     (p q : V N) (b h : Fin D) (n : SiteVariable N D →₀ ℕ) (a : Fin 4 → K)
     (j : Fin 4) :
     eval a (pderiv j (endpointResponse m W p q b h n)) =
-      coeff n (endpointRows W p q b h j *
+      AddMonoidAlgebra.coeff (endpointRows W p q b h j *
         EvenResponse.lowerOddResponse (K := K) m (retainedQuadratic W p q)
-          (∑ k : Fin 4, C (a k) * endpointRows W p q b h k)) := by
+          (∑ k : Fin 4, C (a k) * endpointRows W p q b h k)) n := by
   exact eval_pderiv_receivingEvenResponse m _ _ n a j
 
 omit [CharZero K] in
@@ -254,7 +258,7 @@ omit [CharZero K] in
 at another retained site is different. -/
 theorem coeff_pureRootWord_wrong_color (p q : V N) (hpq : p ≠ q)
     (ι : V N → Fin D) (h : Fin D) (hh : h ≠ ι q) :
-    coeff (wordExponent ι ((vertices N).erase p)) (pureRootWord (R := K) p h) = 0 := by
+    AddMonoidAlgebra.coeff (pureRootWord (R := K) p h) (wordExponent ι ((vertices N).erase p)) = 0 := by
   classical
   have hq : q ∈ (vertices N).erase p :=
     (List.mem_erase_of_ne hpq.symm).mpr (mem_vertices q)
@@ -293,15 +297,15 @@ theorem numerical_source_boundary (m : ℕ) (W : WeightsN (2 * (m + 1)) D K)
     (hdiag : edgeMatrix W (p, h) (q, b) = 0)
     (hzero : ∀ r, 0 < r → r ≤ m →
       OddResponseVanishing.oddResponsePolynomial W p m r ι = 0) (s t : K) :
-    coeff (wordExponent ι (CofactorResponse.retainedVertices p q))
-      (C (s * edgeMatrix W (p, b) (q, b)) *
+    AddMonoidAlgebra.coeff (C (s * edgeMatrix W (p, b) (q, b)) *
           EvenResponse.evenResponse (K := K) m (retainedQuadratic W p q)
             (C s * retainedRow W p q b + C t * retainedRow W p q h) +
         retainedRow W q p b *
           EvenResponse.lowerOddResponse (K := K) m (retainedQuadratic W p q)
-            (C s * retainedRow W p q b + C t * retainedRow W p q h)) =
-      s * coeff (wordExponent ι ((vertices (2 * (m + 1))).erase p))
-        (pureRootWord p b) := by
+            (C s * retainedRow W p q b + C t * retainedRow W p q h))
+      (wordExponent ι (CofactorResponse.retainedVertices p q)) =
+      s * AddMonoidAlgebra.coeff (pureRootWord p b)
+        (wordExponent ι ((vertices (2 * (m + 1))).erase p)) := by
   classical
   have hz := OmittedResponse.coeff_omitted_source m W hW p q hpq ι
     (twoColorParameters b h s t) hzero
@@ -328,8 +332,8 @@ theorem mean_source_boundary (m : ℕ) (W : WeightsN (2 * (m + 1)) D K)
         (wordExponent ι (CofactorResponse.retainedVertices p q))) +
       C (edgeMatrix W (p, b) (q, b)) * X 0 * endpointResponse m W p q b h
         (wordExponent ι (CofactorResponse.retainedVertices p q))) =
-      X 0 * C (coeff (wordExponent ι ((vertices (2 * (m + 1))).erase p))
-        (pureRootWord p b)) := by
+      X 0 * C (AddMonoidAlgebra.coeff (pureRootWord p b)
+        (wordExponent ι ((vertices (2 * (m + 1))).erase p))) := by
   apply MvPolynomial.funext
   intro a
   rw [eval_meanPplane]
@@ -341,7 +345,7 @@ theorem mean_source_boundary (m : ℕ) (W : WeightsN (2 * (m + 1)) D K)
   rw [hrow]
   have hn := numerical_source_boundary m W hW p q hpq b h hbh ι hι hdiag hzero
     (a 0) (a 2)
-  rw [coeff_add, coeff_C_mul] at hn
+  rw [MvPolynomial.coeff_add, coeff_C_mul] at hn
   dsimp [endpointRows]
   convert hn using 1
   ring
@@ -420,8 +424,8 @@ theorem mean_scalar_boundary (m : ℕ) (W : WeightsN (2 * (m + 1)) D K)
         (wordExponent ι (CofactorResponse.retainedVertices p q))) +
       C (edgeMatrix W (p, b) (q, b)) * X 0 * endpointResponse m W p q b h
         (wordExponent ι (CofactorResponse.retainedVertices p q))) =
-      X 0 * C (coeff (wordExponent ι ((vertices (2 * (m + 1))).erase p))
-        (pureRootWord p b)) := by
+      X 0 * C (AddMonoidAlgebra.coeff (pureRootWord p b)
+        (wordExponent ι ((vertices (2 * (m + 1))).erase p))) := by
   have hs := congrArg ReplicaKernel.meanXAxis
     (mean_source_boundary m W hW p q hpq b h hbh ι hι hdiag hzero)
   rw [meanXAxis_meanPplane] at hs
@@ -436,15 +440,15 @@ theorem numerical_second_source_boundary (m : ℕ)
     (hdiag : edgeMatrix W (p, b) (q, h) = 0)
     (hzero : ∀ r, 0 < r → r ≤ m →
       OddResponseVanishing.oddResponsePolynomial W p m r ι = 0) (s t : K) :
-    coeff (wordExponent ι (CofactorResponse.retainedVertices p q))
-      (C (t * edgeMatrix W (p, h) (q, h)) *
+    AddMonoidAlgebra.coeff (C (t * edgeMatrix W (p, h) (q, h)) *
           EvenResponse.evenResponse (K := K) m (retainedQuadratic W p q)
             (C s * retainedRow W p q b + C t * retainedRow W p q h) +
         retainedRow W q p h *
           EvenResponse.lowerOddResponse (K := K) m (retainedQuadratic W p q)
-            (C s * retainedRow W p q b + C t * retainedRow W p q h)) =
-      t * coeff (wordExponent ι ((vertices (2 * (m + 1))).erase p))
-        (pureRootWord p h) := by
+            (C s * retainedRow W p q b + C t * retainedRow W p q h))
+      (wordExponent ι (CofactorResponse.retainedVertices p q)) =
+      t * AddMonoidAlgebra.coeff (pureRootWord p h)
+        (wordExponent ι ((vertices (2 * (m + 1))).erase p)) := by
   classical
   have hz := OmittedResponse.coeff_omitted_source m W hW p q hpq ι
     (twoColorParameters b h s t) hzero
@@ -471,8 +475,8 @@ theorem mean_second_source_boundary (m : ℕ)
         (wordExponent ι (CofactorResponse.retainedVertices p q))) +
       C (edgeMatrix W (p, h) (q, h)) * X 2 * endpointResponse m W p q b h
         (wordExponent ι (CofactorResponse.retainedVertices p q))) =
-      X 2 * C (coeff (wordExponent ι ((vertices (2 * (m + 1))).erase p))
-        (pureRootWord p h)) := by
+      X 2 * C (AddMonoidAlgebra.coeff (pureRootWord p h)
+        (wordExponent ι ((vertices (2 * (m + 1))).erase p))) := by
   apply MvPolynomial.funext
   intro a
   rw [eval_meanPplane]
@@ -484,7 +488,7 @@ theorem mean_second_source_boundary (m : ℕ)
   rw [hrow]
   have hn := numerical_second_source_boundary m W hW p q hpq b h hbh ι hι hdiag hzero
     (a 0) (a 2)
-  rw [coeff_add, coeff_C_mul] at hn
+  rw [MvPolynomial.coeff_add, coeff_C_mul] at hn
   dsimp [endpointRows]
   convert hn using 1
   ring
@@ -530,9 +534,9 @@ theorem rootExtract_pureRootWord (p q : V N) (hpq : p ≠ q) (i h : Fin D) :
 
 theorem coeff_pureRootWord_eq_retained (p q : V N) (hpq : p ≠ q)
     (ι : V N → Fin D) (h : Fin D) (hι : ι q = h) :
-    coeff (wordExponent ι ((vertices N).erase p)) (pureRootWord (R := K) p h) =
-      coeff (wordExponent ι (CofactorResponse.retainedVertices p q))
-        (pureRetainedWord p q h) := by
+    AddMonoidAlgebra.coeff (pureRootWord (R := K) p h) (wordExponent ι ((vertices N).erase p)) =
+      AddMonoidAlgebra.coeff (pureRetainedWord p q h)
+        (wordExponent ι (CofactorResponse.retainedVertices p q)) := by
   rw [← OmittedResponse.coeff_retained_rootExtract _ p q hpq ι, hι,
     rootExtract_pureRootWord p q hpq h h, if_pos rfl]
 

@@ -3,11 +3,15 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import RetainedMeanWick
-import OmissionTensor
-import OmissionCancellation
+module
+
+public import RetainedMeanWick
+public import OmissionTensor
+public import OmissionCancellation
 
 /-! # Actual rotation and constancy of the omitted response tensor -/
+
+@[expose] public section
 
 namespace KrennAllOrders.OmissionRotation
 

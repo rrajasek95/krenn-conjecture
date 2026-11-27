@@ -1,1 +1,0 @@
-legacy/FORMALIZATION.md

@@ -3,14 +3,16 @@ Copyright (c) 2026 Rishi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import Mathlib.LinearAlgebra.Multilinear.Basic
-import Mathlib.LinearAlgebra.Multilinear.Curry
-import Mathlib.LinearAlgebra.BilinearMap
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Logic.Equiv.Sum
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.LinearAlgebra.Multilinear.Basic
+public import Mathlib.LinearAlgebra.Multilinear.Curry
+public import Mathlib.LinearAlgebra.BilinearMap
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Logic.Equiv.Sum
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
 
 /-!
 # Finite Wick pairing moments and covariance-preserving substitutions
@@ -24,6 +26,8 @@ naturality from that construction, then specializes to two-replica rotations.
 The later identification with physical-site divided quadratic coefficients is
 an additional bridge; it is not an assumption of these theorems.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.WickCovariance
 

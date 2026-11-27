@@ -1,4 +1,6 @@
-import WickPairing
+module
+
+public import WickPairing
 
 /-! # Site-enumeration independent actual Wick response pairing
 
@@ -6,6 +8,8 @@ The finite-site adapter preserves the literal signed complement pairing and
 therefore transports the proved actual rotation identity to arbitrary finite
 retained-site types, including deleted-vertex subtypes.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders.WickFinitePairing
 

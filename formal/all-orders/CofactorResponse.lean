@@ -3,10 +3,14 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import RootResponse
-import CofactorDiagonal
+module
+
+public import RootResponse
+public import CofactorDiagonal
 
 /-! # Literal cofactor sums as retained two-row coefficients -/
+
+@[expose] public section
 
 namespace KrennAllOrders.CofactorResponse
 
@@ -20,7 +24,7 @@ omit [CharZero R] in
 coefficient, for an arbitrary polynomial representative. -/
 theorem coeff_eraseSite_of_omitted (p : V N) (P : MatchingPolynomial N D R)
     (m : SiteVariable N D →₀ ℕ) (hm : ∀ i, m (p, i) = 0) :
-    MvPolynomial.coeff m (eraseSite p P) = MvPolynomial.coeff m P := by
+    AddMonoidAlgebra.coeff (eraseSite p P) m = AddMonoidAlgebra.coeff P m := by
   classical
   induction P using MvPolynomial.induction_on generalizing m with
   | C a => rw [eraseSite_C]
@@ -30,9 +34,7 @@ theorem coeff_eraseSite_of_omitted (p : V N) (P : MatchingPolynomial N D R)
     rw [map_mul, eraseSite_X]
     by_cases hz : z.1 = p
     · have hmz : m z = 0 := by simpa only [← hz] using hm z.2
-      simp only [if_pos hz, mul_zero, MvPolynomial.coeff_zero,
-        MvPolynomial.coeff_mul_X', Finsupp.mem_support_iff, hmz, ne_eq,
-        not_true_eq_false, if_false]
+      simp [hz, MvPolynomial.coeff_mul_X', hmz]
     · rw [if_neg hz, MvPolynomial.coeff_mul_X', MvPolynomial.coeff_mul_X']
       congr 1
       apply hP
@@ -42,13 +44,13 @@ theorem coeff_eraseSite_of_omitted (p : V N) (P : MatchingPolynomial N D R)
 omit [CharZero R] in
 theorem coeff_word_eraseSite (p : V N) (P : MatchingPolynomial N D R)
     (ι : V N → Fin D) (L : List (V N)) (hp : p ∉ L) :
-    MvPolynomial.coeff (wordExponent ι L) (eraseSite p P) =
-      MvPolynomial.coeff (wordExponent ι L) P :=
+    AddMonoidAlgebra.coeff (eraseSite p P) (wordExponent ι L) =
+      AddMonoidAlgebra.coeff P (wordExponent ι L) :=
   coeff_eraseSite_of_omitted p P _ (wordExponent_not_mem ι L p hp)
 
 theorem coeff_dividedSourcePower_list (W : WeightsN N D R) (ι : V N → Fin D)
     (k : ℕ) (L : List (V N)) (hlen : L.length = 2 * k) (hL : L.Pairwise (· < ·)) :
-    MvPolynomial.coeff (wordExponent ι L) (dividedSourcePower W k) =
+    AddMonoidAlgebra.coeff (dividedSourcePower W k) (wordExponent ι L) =
       pmSumList W ι L := by
   rw [dividedSourcePower, MvPolynomial.coeff_C_mul,
     coeff_sourceQuadratic_pow W ι k L hlen hL, pmSumList, hlen]
@@ -73,7 +75,7 @@ theorem pmSumList_rootExpansion (W : WeightsN N D R) (ι : V N → Fin D)
   have hrec := coeff_sourceQuadratic_pow_succ W ι k p L hp hnodup
   rw [hex, coeff_sourceQuadratic_pow W ι (k + 1) S hlenS hS] at hrec
   have hterm : (L.map fun q => edgeMatrix W (p, ι p) (q, ι q) *
-      MvPolynomial.coeff (wordExponent ι (L.erase q)) (sourceQuadratic W ^ k)).sum =
+      AddMonoidAlgebra.coeff (sourceQuadratic W ^ k) (wordExponent ι (L.erase q))).sum =
       (k.factorial : R) * (L.map fun q => edgeMatrix W (p, ι p) (q, ι q) *
         pmSumList W ι (L.erase q)).sum := by
     rw [← List.sum_map_mul_left]
@@ -103,9 +105,9 @@ appears: the rows are independently assigned their retained sites. -/
 theorem coeff_two_rows_dividedPower (W : WeightsN N D R) (ι : V N → Fin D)
     (z t : SiteVariable N D) (k : ℕ) (L : List (V N))
     (hlen : L.length = 2 * (k + 1)) (hL : L.Pairwise (· < ·)) :
-    MvPolynomial.coeff (wordExponent ι L)
-      (rowPolynomial (edgeMatrix W) z * rowPolynomial (edgeMatrix W) t *
-        dividedSourcePower W k) =
+    AddMonoidAlgebra.coeff (rowPolynomial (edgeMatrix W) z * rowPolynomial (edgeMatrix W) t *
+        dividedSourcePower W k)
+      (wordExponent ι L) =
       (L.map fun r => edgeMatrix W z (r, ι r) *
         ((L.erase r).map fun s => edgeMatrix W t (s, ι s) *
           pmSumList W ι ((L.erase r).erase s)).sum).sum := by
@@ -180,9 +182,9 @@ two-row coefficient, with the normalization and ordered double sum proved. -/
 theorem cofactorSum_eq_two_row_coefficient (k : ℕ) (W : WeightsN (2 * (k + 2)) D R)
     (i h : Fin D) (p q : V (2 * (k + 2))) (hpq : p ≠ q) :
     (∑ r, edgeMatrix W (p, i) (r, h) * pureCofactor W h r q) =
-      MvPolynomial.coeff (wordExponent (fun _ => h) (retainedVertices p q))
-        (rowPolynomial (edgeMatrix W) (p, i) * rowPolynomial (edgeMatrix W) (p, h) *
-          dividedSourcePower W k) := by
+      AddMonoidAlgebra.coeff (rowPolynomial (edgeMatrix W) (p, i) * rowPolynomial (edgeMatrix W) (p, h) *
+          dividedSourcePower W k)
+        (wordExponent (fun _ => h) (retainedVertices p q)) := by
   classical
   have hlen : (retainedVertices p q).length = 2 * (k + 1) := by
     rw [retainedVertices_length p q hpq]
@@ -303,9 +305,9 @@ off-diagonal entry. Finite matrix cancellation then diagonalises the source. -/
 theorem source_diagonal_of_two_row_vanishing (k : ℕ)
     (W : WeightsN (2 * (k + 2)) D R) (hW : EqSystemN (2 * (k + 2)) D W)
     (hvanish : ∀ p q, p ≠ q → ∀ i h,
-      MvPolynomial.coeff (wordExponent (fun _ => h) (retainedVertices p q))
-        (rowPolynomial (edgeMatrix W) (p, i) * rowPolynomial (edgeMatrix W) (p, h) *
-          dividedSourcePower W k) = 0) :
+      AddMonoidAlgebra.coeff (rowPolynomial (edgeMatrix W) (p, i) * rowPolynomial (edgeMatrix W) (p, h) *
+          dividedSourcePower W k)
+        (wordExponent (fun _ => h) (retainedVertices p q)) = 0) :
     ∀ p q i h, i ≠ h → edgeMatrix W (p, i) (q, h) = 0 := by
   apply CofactorDiagonal.source_diagonal_of_cofactor_sums W (pureCofactor W)
   · intro h p q
@@ -334,8 +336,8 @@ theorem cofactorSum_eq_omitted_two_row_coefficient (k : ℕ)
     (W : WeightsN (2 * (k + 2)) D R) (i h : Fin D)
     (p q : V (2 * (k + 2))) (hpq : p ≠ q) :
     (∑ r, edgeMatrix W (p, i) (r, h) * pureCofactor W h r q) =
-      MvPolynomial.coeff (wordExponent (fun _ => h) (retainedVertices p q))
-        (omittedTwoRowPolynomial W p q i h k) := by
+      AddMonoidAlgebra.coeff (omittedTwoRowPolynomial W p q i h k)
+        (wordExponent (fun _ => h) (retainedVertices p q)) := by
   have hp : p ∉ retainedVertices p q := by simp [mem_retainedVertices]
   have hq : q ∉ retainedVertices p q := by simp [mem_retainedVertices]
   rw [cofactorSum_eq_two_row_coefficient k W i h p q hpq]
@@ -350,8 +352,8 @@ of global diagonalisation at this stage. -/
 theorem source_diagonal_of_omission_vanishing (k : ℕ)
     (W : WeightsN (2 * (k + 2)) D R) (hW : EqSystemN (2 * (k + 2)) D W)
     (hvanish : ∀ p q, p ≠ q → ∀ i h,
-      MvPolynomial.coeff (wordExponent (fun _ => h) (retainedVertices p q))
-        (omittedTwoRowPolynomial W p q i h k) = 0) :
+      AddMonoidAlgebra.coeff (omittedTwoRowPolynomial W p q i h k)
+        (wordExponent (fun _ => h) (retainedVertices p q)) = 0) :
     ∀ p q i h, i ≠ h → edgeMatrix W (p, i) (q, h) = 0 := by
   apply source_diagonal_of_two_row_vanishing k W hW
   intro p q hpq i h

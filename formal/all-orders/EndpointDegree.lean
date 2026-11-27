@@ -3,7 +3,9 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import Mathlib.Algebra.BigOperators.Field
+module
+
+public import Mathlib.Algebra.BigOperators.Field
 
 /-!
 # Supported endpoint identities force degree one
@@ -12,6 +14,8 @@ This is the finite-sum step in Section 5 of the all-orders two-replica proof.
 The endpoint identities and the matching expansion are explicit hypotheses.
 This file does not assume or assert the Krenn–Gu conjecture.
 -/
+
+@[expose] public section
 
 namespace KrennAllOrders
 

@@ -3,10 +3,14 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import EvenResponse
-import BinaryPairing
+module
+
+public import EvenResponse
+public import BinaryPairing
 
 /-! # Differentiating the finite signed-complement contraction -/
+
+@[expose] public section
 
 namespace KrennAllOrders.PairingDerivative
 

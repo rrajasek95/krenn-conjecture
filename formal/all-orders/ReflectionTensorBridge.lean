@@ -3,11 +3,15 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import ReflectionResponses
-import WickRootBridge
-import BinaryPairing
+module
+
+public import ReflectionResponses
+public import WickRootBridge
+public import BinaryPairing
 
 /-! # The receiving-word expansion of the actual determinant contraction -/
+
+@[expose] public section
 
 namespace KrennAllOrders.ReflectionTensorBridge
 

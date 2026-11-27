@@ -3,12 +3,16 @@ Copyright 2026 Rishi.
 Released under Apache 2.0 license.
 -/
 
-import EndpointSource
-import RetainedMeanWick
-import WickFinitePairing
-import WickFiniteOrthogonal
+module
+
+public import EndpointSource
+public import RetainedMeanWick
+public import WickFinitePairing
+public import WickFiniteOrthogonal
 
 /-! # Covariance of the actual finite endpoint kernel -/
+
+@[expose] public section
 
 namespace KrennAllOrders.EndpointCovariance
 
