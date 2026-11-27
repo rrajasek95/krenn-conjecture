@@ -428,7 +428,7 @@ theorem X_pow_mul_X_pow (a b : ℕ) :
     (MvPolynomial.X 0 ^ a * MvPolynomial.X 1 ^ b : MvPolynomial (Fin 2) R) =
       MvPolynomial.monomial (twoExponent a b) 1 := by
   rw [MvPolynomial.X_pow_eq_monomial, MvPolynomial.X_pow_eq_monomial,
-    MvPolynomial.monomial_mul]
+    MvPolynomial.monomial_mul_monomial]
   simp only [one_mul]
   rfl
 

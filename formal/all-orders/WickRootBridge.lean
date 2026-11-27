@@ -156,7 +156,7 @@ theorem coeff_top_auxiliary_root {κ : Type} [Fintype κ] [DecidableEq κ]
     field_simp
     linear_combination AddMonoidAlgebra.coeff (L ^ d * Q ^ k) (topExponent ι) * hfac
   · intro j _ hj
-    rw [if_neg (Ne.symm hj), mul_zero]
+    rw [ite_eq_right (Ne.symm hj), mul_zero]
   · intro h
     exact False.elim (h (Finset.mem_range.mpr (by omega)))
 

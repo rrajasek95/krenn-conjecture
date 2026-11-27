@@ -123,15 +123,15 @@ theorem endpoint_kernel_invariant (m : ℕ)
   have h₀ : O 0 0 * O 0 0 + O 0 1 * O 0 1 = 1 := by
     have hh := congrArg (fun M : Matrix (Fin 2) (Fin 2) K => M 0 0) hoo
     simpa only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply,
-      Fin.sum_univ_two, if_true] using hh
+      Fin.sum_univ_two, ite_true] using hh
   have h₁ : O 1 0 * O 1 0 + O 1 1 * O 1 1 = 1 := by
     have hh := congrArg (fun M : Matrix (Fin 2) (Fin 2) K => M 1 1) hoo
     simpa only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply,
-      Fin.sum_univ_two, if_true] using hh
+      Fin.sum_univ_two, ite_true] using hh
   have h₀₁ : O 0 0 * O 1 0 + O 0 1 * O 1 1 = 0 := by
     have hh := congrArg (fun M : Matrix (Fin 2) (Fin 2) K => M 0 1) hoo
     simpa only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply,
-      Fin.sum_univ_two, if_neg (by decide : (0 : Fin 2) ≠ 1)] using hh
+      Fin.sum_univ_two, ite_eq_right (by decide : (0 : Fin 2) ≠ 1)] using hh
   have heven : Even (Fintype.card (RetainedSites p q)) := by
     rw [card_retainedSites p q hpq]
     exact ⟨m, by omega⟩

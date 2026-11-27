@@ -70,7 +70,7 @@ noncomputable def retainedCoefficientHom (p : V N) (ι : V N → Fin D) :
     calc
       _ = retainedCoefficient p ι (project (P + Q)) :=
         congrArg (retainedCoefficient p ι) (map_add project P Q).symm
-      _ = _ := by rw [retainedCoefficient_project, MvPolynomial.coeff_add,
+      _ = _ := by rw [retainedCoefficient_project, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
         retainedCoefficient_project, retainedCoefficient_project]
 
 /-- Scalar linearity of retained-word extraction. -/
@@ -194,11 +194,11 @@ theorem eval_oddResponseTensor (W : WeightsN N D K) (p : V N)
       (oddResponseTensor W p k r) = oddResponse W p k r a := by
   unfold oddResponseTensor oddResponse
   by_cases hr : r ≤ k
-  · rw [if_pos hr, if_pos hr]
+  · rw [ite_eq_left hr, ite_eq_left hr]
     simp only [map_mul, map_pow, MvPolynomial.eval_C]
     rw [eval_parameterRow]
     simp only [siteScalar_apply]
-  · rw [if_neg hr, if_neg hr, map_zero]
+  · rw [ite_eq_right hr, ite_eq_right hr, map_zero]
 
 omit [CharZero K] in
 /-- The constructed parameter response polynomial evaluates to its literal receiving amplitude. -/
@@ -212,7 +212,7 @@ theorem eval_oddResponsePolynomial (W : WeightsN N D K) (p : V N)
 theorem oddResponse_zero (k : ℕ) (W : WeightsN (2 * (k + 1)) D K)
     (hW : EqSystemN (2 * (k + 1)) D W) (p : V (2 * (k + 1))) (a : Fin D → K) :
     oddResponse W p k 0 a = ∑ i : Fin D, siteScalar (a i) * project (pureRootWord p i) := by
-  simp only [oddResponse, Nat.zero_le, if_true, Nat.sub_zero, Nat.mul_zero,
+  simp only [oddResponse, Nat.zero_le, ite_true, Nat.sub_zero, Nat.mul_zero,
     zero_add, pow_one, rowAt, siteScalar_apply]
   exact rootFamily_response_eq_pure k W hW p _
 
@@ -248,13 +248,13 @@ theorem oddResponseTensor_homogeneous (W : WeightsN N D K) (p : V N) (k r : ℕ)
       (oddResponseTensor W p k r) (2 * r + 1) := by
   unfold oddResponseTensor
   by_cases hr : r ≤ k
-  · rw [if_pos hr]
+  · rw [ite_eq_left hr]
     simpa [nsmul_eq_mul] using
       ((parameterRow_homogeneous W p).pow (2 * r + 1)).C_mul
         (siteScalar (((k - r).factorial : K)⁻¹)) |>.mul
       ((MvPolynomial.isWeightedHomogeneous_C (fun _ : Fin D => (1 : ℕ))
         (project (deletedQuadratic W p))).pow (k - r))
-  · rw [if_neg hr]
+  · rw [ite_eq_right hr]
     exact MvPolynomial.isWeightedHomogeneous_zero _ _ _
 
 omit [CharZero K] in
@@ -276,7 +276,7 @@ theorem retainedCoefficient_pureRootWord (p q : V N) (hqp : q ≠ p) (h i : Fin 
   · have hq : q ∈ (vertices N).erase p :=
       (List.mem_erase_of_ne hqp).mpr (mem_vertices q)
     have hone : wordExponent (fun _ : V N => i) ((vertices N).erase p) (q, i) = 1 := by
-      rw [wordExponent_selected, ((vertices_nodup N).erase p).count, if_pos hq]
+      rw [wordExponent_selected, ((vertices_nodup N).erase p).count, ite_eq_left hq]
     have hzero := wordExponent_wrong_color (fun _ : V N => h) ((vertices N).erase p)
       q i (Ne.symm hi)
     have hex : wordExponent (fun _ : V N => i) ((vertices N).erase p) ≠
@@ -284,7 +284,7 @@ theorem retainedCoefficient_pureRootWord (p q : V N) (hqp : q ≠ p) (h i : Fin 
       intro heq
       rw [heq, hzero] at hone
       norm_num at hone
-    rw [if_neg hex, if_neg hi]
+    rw [ite_eq_right hex, ite_eq_right hi]
 
 /-- The linear pure response polynomial is the independent coordinate X_h.
 This is the actual source input to polynomial cancellation in the reflection proof. -/
@@ -346,6 +346,7 @@ theorem pure_response_factor_homogeneous (W : WeightsN N D K) (p : V N) (k r : �
   simp only [one_nsmul] at hd
   omega
 
+omit [CharZero K] in
 /-- A nonzero independent linear response kills a mixed coefficient once its
 reflection product is known. It does not cancel at individual parameter values. -/
 theorem mixed_response_zero_of_reflection (W : WeightsN N D K) (p : V N)

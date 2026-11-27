@@ -197,7 +197,7 @@ theorem centeredMoment_of_even (B : E →ₗ[R] E →ₗ[R] R)
     (h : Even (Fintype.card ι)) (v : ι → E) :
     centeredMoment B v = wickMoment B (Fintype.card ι / 2)
       (fun i => v (evenSlotsEquiv h i)) := by
-  simp only [centeredMoment, dif_pos h, MultilinearMap.domDomCongr_apply]
+  simp only [centeredMoment, dite_eq_left h, MultilinearMap.domDomCongr_apply]
 
 @[simp]
 theorem centeredMoment_of_not_even (B : E →ₗ[R] E →ₗ[R] R)

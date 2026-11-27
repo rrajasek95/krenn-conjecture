@@ -142,7 +142,7 @@ theorem omitted_source_polynomial (m : ℕ) (W : WeightsN (2 * (m + 1)) 3 K)
   have hs := OmittedResponse.coeff_omitted_source m W hW p q hpq
     (receivingWord p q b h w) (fun i => a i.castSucc) hzero
   rw [receivingWord_at_q, rootExtract_rowAt,
-    extractedQuadratic_eq_retainedRow W p q h hpq, MvPolynomial.coeff_add, coeff_C_mul] at hs
+    extractedQuadratic_eq_retainedRow W p q h hpq, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, coeff_C_mul] at hs
   have hrhs : (∑ i : Fin 3, a i.castSucc *
       AddMonoidAlgebra.coeff (pureRootWord p i)
         (wordExponent (receivingWord p q b h w) ((vertices (2 * (m + 1))).erase p))) = a h.castSucc * (BinaryPairing.pure true w : K) := by

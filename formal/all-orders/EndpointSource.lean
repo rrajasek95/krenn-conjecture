@@ -167,7 +167,7 @@ theorem u_boundary (m : ℕ) (W : WeightsN (2 * (m + 1)) D K)
     (hz (Function.update ι p h) (onPalette_update ι b h h p hι (Or.inr rfl))) (a 1) 0
   rw [retainedExponent_update q p ι h, retainedVertices_symm q p] at he
   rw [retainedQuadratic_symm W q p] at he
-  simpa only [mul_zero, zero_mul, C_0, zero_add, add_zero, MvPolynomial.coeff_zero, map_zero] using he
+  simpa only [mul_zero, zero_mul, C_0, zero_add, add_zero, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, map_zero] using he
 
 omit [CharZero K] in
 theorem eraseSite_idempotent (q : V N) (P : PhysicalPolynomial N D K) :
@@ -240,7 +240,7 @@ theorem coeff_zero_of_pderiv_zero (P : ReplicaKernel.MeanPolynomial K)
   have hc := congrArg (fun P => AddMonoidAlgebra.coeff P (n - Finsupp.single i 1)) hP
   have hiK : ((n - Finsupp.single i 1 : Fin 4 →₀ ℕ) i : K) + 1 = (n i : K) := by
     exact_mod_cast hi
-  rw [coeff_pderiv, tsub_add_cancel_of_le hle, hiK, MvPolynomial.coeff_zero] at hc
+  rw [coeff_pderiv, tsub_add_cancel_of_le hle, hiK, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at hc
   exact (mul_eq_zero.mp hc).resolve_right (Nat.cast_ne_zero.mpr hn)
 
 /-- Restricting the auxiliary means to zero leaves a constant polynomial
@@ -384,7 +384,7 @@ theorem response_origin_eq_pureCofactor (m : ℕ)
   rw [dividedSourcePower, coeff_C_mul,
     coeff_sourceQuadratic_pow W (fun _ => b) m _ hlen
       (List.Pairwise.erase q (List.Pairwise.erase p (vertices_pairwise_lt _))),
-    RootResponse.pureCofactor, if_neg hpq, pmSumList]
+    RootResponse.pureCofactor, ite_eq_right hpq, pmSumList]
   change (m.factorial : K)⁻¹ * ((m.factorial : K) *
       pmSumListAux W (fun _ => b) (2 * m) (CofactorResponse.retainedVertices p q)) =
     pmSumListAux W (fun _ => b) (CofactorResponse.retainedVertices p q).length
@@ -421,7 +421,7 @@ theorem C_binarySign (p q : V N) (w : RetainedSites p q → Bool) :
   rw [BinaryPairing.sign, map_prod]
   apply Finset.prod_congr rfl
   intro v _
-  cases w v <;> simp only [Bool.false_eq_true, if_false, if_true, map_one, map_neg]
+  cases w v <;> simp only [Bool.false_eq_true, ite_false, ite_true, map_one, map_neg]
 
 omit [CharZero K] in
 /-- The replica's finite contraction is exactly the previously proved
@@ -435,9 +435,9 @@ theorem contraction_eq_binaryPairing (p q : V N)
   refine Finset.sum_congr (by ext w; simp) ?_
   intro w _
   rw [Finset.sum_eq_single (BinaryPairing.complement w)]
-  · simp only [binaryKernel, if_true, C_binarySign]
+  · simp only [binaryKernel, ite_true, C_binarySign]
   · intro z _ hz
-    simp only [binaryKernel, if_neg hz, map_zero, zero_mul]
+    simp only [binaryKernel, ite_eq_right hz, map_zero, zero_mul]
   · simp
 
 omit [CharZero K] in
@@ -450,9 +450,9 @@ theorem scalarContraction_eq_binaryPairing (p q : V N)
   refine Finset.sum_congr (by ext w; simp) ?_
   intro w _
   rw [Finset.sum_eq_single (BinaryPairing.complement w)]
-  · simp only [binaryKernel, if_true]
+  · simp only [binaryKernel, ite_true]
   · intro z _ hz
-    simp only [binaryKernel, if_neg hz, zero_mul]
+    simp only [binaryKernel, ite_eq_right hz, zero_mul]
   · simp
 
 /-- The actual pure first-colour tensor supplies the unchanged second-colour

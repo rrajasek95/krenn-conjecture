@@ -55,7 +55,7 @@ theorem eq_C_coeff_zero_of_derivative_add_C_mul_eq_C {p : R[X]} {d k : R}
     coeff_eq_zero_of_natDegree_lt (Nat.lt_succ_self p.natDegree)
   have hleading : d * p.leadingCoeff = 0 := by
     simpa only [coeff_add, coeff_derivative, coeff_C_mul, htop, zero_mul, zero_add,
-      coeff_natDegree, coeff_C, if_neg hdegree] using hcoeff
+      coeff_natDegree, coeff_C, ite_eq_right hdegree] using hcoeff
   exact (mul_ne_zero hd (leadingCoeff_ne_zero.mpr hp)) hleading
 
 /-- The constant coefficient of a polynomial ODE solution satisfies the scalar equation. -/

@@ -161,7 +161,7 @@ theorem no_mixed_of_eqSystem_and_support (W : WeightsN N D K)
   rintro ⟨M, word, hreal, v, w, hne⟩
   have hnonzero := pmSumN_ne_zero_of_realizes W colours hsupport M word hreal
   have hzero := hEq word
-  rw [if_neg (not_allEqual_of_distinct word hne)] at hzero
+  rw [ite_eq_right (not_allEqual_of_distinct word hne)] at hzero
   exact hnonzero hzero
 
 /-- The complete ternary contradiction, conditional only on deriving the

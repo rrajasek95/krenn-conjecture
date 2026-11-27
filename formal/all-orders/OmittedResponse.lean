@@ -62,7 +62,7 @@ theorem raw_coefficient_zero_of_response_zero (W : WeightsN N D K)
       (wordExponent ι ((vertices N).erase p)) = 0 := by
   have h := congrArg (MvPolynomial.eval a) hz
   rw [OddResponseVanishing.eval_oddResponsePolynomial] at h
-  simpa only [OddResponseVanishing.oddResponse, if_pos hr,
+  simpa only [OddResponseVanishing.oddResponse, ite_eq_left hr,
     OddResponseVanishing.retainedCoefficient_project, map_zero] using h
 
 /-- Full finite response coefficients are determined by the original pure

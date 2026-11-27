@@ -29,13 +29,13 @@ theorem coeff_eraseSite_of_omitted (p : V N) (P : MatchingPolynomial N D R)
   induction P using MvPolynomial.induction_on generalizing m with
   | C a => rw [eraseSite_C]
   | add P Q hP hQ =>
-    rw [map_add, MvPolynomial.coeff_add, MvPolynomial.coeff_add, hP _ hm, hQ _ hm]
+    rw [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hP _ hm, hQ _ hm]
   | mul_X P z hP =>
     rw [map_mul, eraseSite_X]
     by_cases hz : z.1 = p
     · have hmz : m z = 0 := by simpa only [← hz] using hm z.2
       simp [hz, MvPolynomial.coeff_mul_X', hmz]
-    · rw [if_neg hz, MvPolynomial.coeff_mul_X', MvPolynomial.coeff_mul_X']
+    · rw [ite_eq_right hz, MvPolynomial.coeff_mul_X', MvPolynomial.coeff_mul_X']
       congr 1
       apply hP
       intro i
@@ -164,7 +164,7 @@ theorem pureCofactor_retained_rootExpansion (k : ℕ) (W : WeightsN (2 * (k + 2)
     pureCofactor W h r q =
       (((retainedVertices p q).erase r).map fun s => edgeMatrix W (p, h) (s, h) *
         pmSumList W (fun _ => h) (((retainedVertices p q).erase r).erase s)).sum := by
-  rw [pureCofactor, if_neg hrq]
+  rw [pureCofactor, ite_eq_right hrq]
   change pmSumList W (fun _ => h) (retainedVertices r q) = _
   have hlen : (retainedVertices r q).length = 2 * (k + 1) := by
     rw [retainedVertices_length r q hrq]
@@ -278,8 +278,8 @@ theorem cofactorSum_same_root (k : ℕ) (W : WeightsN (2 * (k + 2)) D R)
           intro hrp
           subst r
           exact (vertices_nodup _).not_mem_erase (List.mem_toFinset.mp hr)
-        simp only [word, oneDefectWord, if_neg hrp]
-        rw [pureCofactor_symm W h r p, pureCofactor, if_neg hrp.symm]
+        simp only [word, oneDefectWord, ite_eq_right hrp]
+        rw [pureCofactor_symm W h r p, pureCofactor, ite_eq_right hrp.symm]
         congr 1
         apply pmSumListAux_congr_word
         intro v hv
@@ -313,13 +313,13 @@ theorem source_diagonal_of_two_row_vanishing (k : ℕ)
   · intro h p q
     by_cases hpq : p = q
     · subst q
-      simpa only [if_pos rfl] using cofactorSum_same_root k W hW p h h
-    · rw [if_neg hpq, cofactorSum_eq_two_row_coefficient k W h h p q hpq]
+      simpa only [ite_eq_left rfl] using cofactorSum_same_root k W hW p h h
+    · rw [ite_eq_right hpq, cofactorSum_eq_two_row_coefficient k W h h p q hpq]
       exact hvanish p q hpq h h
   · intro i h hih p q
     by_cases hpq : p = q
     · subst q
-      simpa only [if_neg hih] using cofactorSum_same_root k W hW p i h
+      simpa only [ite_eq_right hih] using cofactorSum_same_root k W hW p i h
     · rw [cofactorSum_eq_two_row_coefficient k W i h p q hpq]
       exact hvanish p q hpq i h
 

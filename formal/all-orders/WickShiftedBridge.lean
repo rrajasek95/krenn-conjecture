@@ -231,7 +231,7 @@ theorem meanSlice_eq_coeff (B : E →ₗ[K] E →ₗ[K] K) (μ : E →ₗ[K] K)
   intro s _
   rw [coeff_subset_linearPolynomial_pow]
   by_cases hs : s.card = d
-  · rw [if_pos hs, if_pos hs]
+  · rw [ite_eq_left hs, ite_eq_left hs]
     have hcompl : sᶜ.card = 2 * k := by
       rw [Finset.card_compl, hs, hcard]
       omega
@@ -245,7 +245,7 @@ theorem meanSlice_eq_coeff (B : E →ₗ[K] E →ₗ[K] K) (μ : E →ₗ[K] K)
     exact centeredMoment_relabel B
       (Equiv.subtypeEquivRight (fun i : ι => (Finset.mem_compl (s := s) (a := i)).symm))
       (fun i : {i // i ∈ sᶜ} => v i)
-  · rw [if_neg hs, if_neg hs]
+  · rw [ite_eq_right hs, ite_eq_right hs]
     simp
 
 omit [DecidableEq ι] [CharZero K] in
@@ -260,7 +260,7 @@ theorem shiftedMoment_eq_sum_meanSlice (B : E →ₗ[K] E →ₗ[K] K)
   rw [Finset.sum_eq_single s.card]
   · simp
   · intro d _ hd
-    rw [if_neg (Ne.symm hd)]
+    rw [ite_eq_right (Ne.symm hd)]
   · intro h
     exact False.elim (h (Finset.mem_range.mpr (by have := Finset.card_le_univ s; omega)))
 
@@ -298,12 +298,12 @@ theorem shiftedMoment_eq_coeff_sum (B : E →ₗ[K] E →ₗ[K] K)
   apply Finset.sum_congr rfl
   intro d hd
   by_cases heven : Even (Fintype.card ι - d)
-  · rw [if_pos heven]
+  · rw [ite_eq_left heven]
     apply meanSlice_eq_coeff
     have hdn : d ≤ Fintype.card ι := by simpa using Finset.mem_range.mp hd
     obtain ⟨k, hk⟩ := heven
     omega
-  · rw [if_neg heven, meanSlice_eq_zero_of_odd B μ v d heven]
+  · rw [ite_eq_right heven, meanSlice_eq_zero_of_odd B μ v d heven]
 
 end Field
 

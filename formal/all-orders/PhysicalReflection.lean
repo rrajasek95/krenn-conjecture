@@ -162,7 +162,7 @@ theorem wordExponent_eq_constant_iff (ι : V N → Fin D) (L : List (V N))
   · intro heq q hq
     by_contra hne
     have hone : wordExponent ι L (q, ι q) = 1 := by
-      rw [wordExponent_selected, hL.count, if_pos hq]
+      rw [wordExponent_selected, hL.count, ite_eq_left hq]
     rw [heq, wordExponent_wrong_color (fun _ => h) L q (ι q) hne] at hone
     exact Nat.one_ne_zero hone.symm
   · intro hagree
@@ -279,9 +279,9 @@ theorem originalResponseTensor_linear_pair (k : ℕ)
         have hj : j = h := by simpa [receivingWord, q.2, hq] using hq'
         have hi : i = h := by simpa [receivingWord, t.2, ht] using ht'
         exact hij (hi.trans hj.symm)
-      simp only [hzero, if_false, mul_zero, Finset.sum_const_zero,
+      simp only [hzero, ite_false, mul_zero, Finset.sum_const_zero,
         Pi.add_apply, Pi.smul_apply, smul_eq_mul, BinaryPairing.pure,
-        if_neg hwf, if_neg hwt, mul_zero, add_zero]
+        ite_eq_right hwf, ite_eq_right hwt, mul_zero, add_zero]
 
 omit [CharZero K] in
 theorem originalResponseTensor_false (k r : ℕ)
@@ -377,8 +377,8 @@ theorem originalResponseTensor_linear_mixed (k : ℕ)
       intro q hq
       have hqS : q ∈ retainedSites p := List.mem_toFinset.mpr hq
       simpa [receivingWord, hqS, hwf ⟨q, hqS⟩] using hc q hq
-    simp only [hzero, if_false, mul_zero, Finset.sum_const_zero,
-      Pi.smul_apply, smul_eq_mul, BinaryPairing.pure, if_neg hwt, mul_zero]
+    simp only [hzero, ite_false, mul_zero, Finset.sum_const_zero,
+      Pi.smul_apply, smul_eq_mul, BinaryPairing.pure, ite_eq_right hwt, mul_zero]
 
 /-- A nonconstant original receiving word avoiding colour `h` has zero cross
 product with `X h`. The hypotheses concern only retained sites. -/

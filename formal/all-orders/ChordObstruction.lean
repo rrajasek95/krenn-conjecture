@@ -48,7 +48,7 @@ theorem prev_val (i : Fin (n + 2)) :
   by_cases hi : i = 0
   · subst i
     simp
-  · rw [Fin.val_sub_one_of_ne_zero hi, if_neg]
+  · rw [Fin.val_sub_one_of_ne_zero hi, ite_eq_right]
     exact fun h => hi (Fin.ext h)
 
 theorem next_adj (i : Fin (n + 2)) :
@@ -70,22 +70,22 @@ noncomputable def fill (H : Matching (Fin (n + 2))) (hole forward : Fin (n + 2) 
   partner i := if hole i then H.partner i else if forward i then i + 1 else i - 1
   partner_partner i := by
     by_cases hi : hole i
-    · simp only [if_pos hi, if_pos (hclosed i hi), H.partner_partner]
+    · simp only [ite_eq_left hi, ite_eq_left (hclosed i hi), H.partner_partner]
     · by_cases hf : forward i
       · obtain ⟨hn, hnf⟩ := hnext i hi hf
-        simp only [if_neg hi, if_pos hf, if_neg hn, if_neg hnf, add_sub_cancel_right]
+        simp only [ite_eq_right hi, ite_eq_left hf, ite_eq_right hn, ite_eq_right hnf, add_sub_cancel_right]
       · obtain ⟨hp, hpf⟩ := hprev i hi hf
-        simp only [if_neg hi, if_neg hf, if_neg hp, if_pos hpf, sub_add_cancel]
+        simp only [ite_eq_right hi, ite_eq_right hf, ite_eq_right hp, ite_eq_left hpf, sub_add_cancel]
   partner_ne_self i := by
     by_cases hi : hole i
-    · simpa only [if_pos hi] using H.partner_ne_self i
+    · simpa only [ite_eq_left hi] using H.partner_ne_self i
     · by_cases hf : forward i
-      · simp only [if_neg hi, if_pos hf]
+      · simp only [ite_eq_right hi, ite_eq_left hf]
         intro h
         have ha := next_adj i
         rw [h] at ha
         exact (SimpleGraph.cycleGraph (n + 2)).irrefl ha
-      · simp only [if_neg hi, if_neg hf]
+      · simp only [ite_eq_right hi, ite_eq_right hf]
         intro h
         have ha := prev_adj i
         rw [h] at ha
@@ -94,13 +94,13 @@ noncomputable def fill (H : Matching (Fin (n + 2))) (hole forward : Fin (n + 2) 
 theorem fill_at_hole (H : Matching (Fin (n + 2))) (hole forward : Fin (n + 2) → Prop)
     (hclosed hnext hprev) {i : Fin (n + 2)} (hi : hole i) :
     (fill H hole forward hclosed hnext hprev).partner i = H.partner i := by
-  simp only [fill, if_pos hi]
+  simp only [fill, ite_eq_left hi]
 
 theorem fill_off_hole (H : Matching (Fin (n + 2))) (hole forward : Fin (n + 2) → Prop)
     (hclosed hnext hprev) {i : Fin (n + 2)} (hi : ¬hole i) :
     (SimpleGraph.cycleGraph (n + 2)).Adj i
       ((fill H hole forward hclosed hnext hprev).partner i) := by
-  simp only [fill, if_neg hi]
+  simp only [fill, ite_eq_right hi]
   split_ifs
   · exact next_adj i
   · exact prev_adj i

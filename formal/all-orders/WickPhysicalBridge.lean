@@ -104,7 +104,7 @@ omit [Fintype σ] [Fintype τ] in
 theorem killCompl_X_outside (f : σ → τ) (hf : Function.Injective f) (j : τ)
     (hj : j ∉ Set.range f) :
     MvPolynomial.killCompl (R := K) hf (MvPolynomial.X j) = 0 := by
-  simp only [MvPolynomial.killCompl, MvPolynomial.aeval_X, dif_neg hj]
+  simp only [MvPolynomial.killCompl, MvPolynomial.aeval_X, dite_eq_right hj]
 
 theorem killCompl_linearPolynomial (f : σ → τ) (hf : Function.Injective f) (μ : τ → K) :
     MvPolynomial.killCompl hf (linearPolynomial μ) = linearPolynomial (fun i => μ (f i)) := by
@@ -203,14 +203,14 @@ theorem selectedRestriction_eraseSite (S : Finset (V N)) (ι : V N → Fin D)
   | mul_X P z ih =>
     simp only [map_mul, ih, eraseSite_X]
     by_cases hz : z.1 = p
-    · rw [if_pos hz, map_zero]
+    · rw [ite_eq_left hz, map_zero]
       have hout : z ∉ Set.range (selectedInput S ι) := by
         rintro ⟨q, hq⟩
         have hqp : q.1 = p := (congrArg Prod.fst hq).trans hz
         exact hp (hqp ▸ q.2)
       rw [show selectedRestriction S ι (MvPolynomial.X z) = 0 from
         killCompl_X_outside _ _ _ hout]
-    · rw [if_neg hz]
+    · rw [ite_eq_right hz]
 
 theorem selectedRestriction_rowAt (S : Finset (V N)) (ι : V N → Fin D)
     (W : WeightsN N D K) (p : V N) (a : Fin D → K) :
@@ -302,7 +302,7 @@ theorem centeredMoment_eq_eval_oddResponsePolynomial (k r : ℕ) (hr : r ≤ k)
   rw [centeredMoment_selected_roots (retainedSites p) ι W p a (k - r) (2 * r + 1)
     (by rw [retainedSites_card]; omega) (Fintype.card_fin _) (root_not_mem_retainedSites p)]
   rw [eval_oddResponsePolynomial]
-  simp only [oddResponse, hr, if_true, retainedCoefficient_project]
+  simp only [oddResponse, hr, ite_true, retainedCoefficient_project]
   rw [wordExponent_eq_finset_sum ι _ ((vertices_nodup _).erase p)]
   rfl
 

@@ -76,7 +76,7 @@ theorem eraseSite_mem_siteIdeal (p : V N) (P : MatchingPolynomial N D R)
     rcases hP with ⟨v, i, j, rfl⟩
     by_cases hv : v = p
     · simp [hv]
-    · simp only [map_mul, eraseSite_X, if_neg hv]
+    · simp only [map_mul, eraseSite_X, ite_eq_right hv]
       exact Ideal.subset_span ⟨v, i, j, rfl⟩
   | zero => simp
   | add P Q _ _ ih ih' =>
@@ -250,7 +250,7 @@ theorem pureCofactor_symm (W : WeightsN N D R) (h : Fin D) (p q : V N) :
   simp only [pureCofactor]
   by_cases hpq : p = q
   · simp [hpq]
-  · rw [if_neg hpq, if_neg (Ne.symm hpq), List.erase_comm]
+  · rw [ite_eq_right hpq, ite_eq_right (Ne.symm hpq), List.erase_comm]
 
 /-- The unit pure target gives the literal arbitrary-root edge/cofactor row sum. -/
 theorem pureCofactor_rowSum_eq_one (k : ℕ) (W : WeightsN (2 * (k + 1)) D R)
@@ -264,7 +264,7 @@ theorem pureCofactor_rowSum_eq_one (k : ℕ) (W : WeightsN (2 * (k + 1)) D R)
       induction L with
       | nil => simp
       | cons v L ih => exact List.isChain_cons.mpr ⟨fun _ _ => True.intro, ih⟩
-    simp only [allEqual, allEqualList, hc, if_true]
+    simp only [allEqual, allEqualList, hc, ite_true]
   rw [pmSumN_rootExpansion k W (fun _ => h) p] at htarget
   let L := (vertices (2 * (k + 1))).erase p
   have hL : L.Nodup := (vertices_nodup _).erase p
@@ -280,7 +280,7 @@ theorem pureCofactor_rowSum_eq_one (k : ℕ) (W : WeightsN (2 * (k + 1)) D R)
           intro hqp
           subst q
           exact (vertices_nodup _).not_mem_erase (List.mem_toFinset.mp hq)
-        rw [pureCofactor, if_neg (Ne.symm hqp)]
+        rw [pureCofactor, ite_eq_right (Ne.symm hqp)]
       _ = _ := by
         apply Finset.sum_subset (Finset.subset_univ _)
         intro q _ hq
@@ -366,7 +366,7 @@ theorem coeff_diagonalPolynomial (ι : V N → Fin D) (p : V N) :
   unfold diagonalPolynomial
   rw [MvPolynomial.coeff_sum]
   by_cases hι : allEqual ι
-  · rw [if_pos hι]
+  · rw [ite_eq_left hι]
     have hc := (allEqual_iff_constant_at ι p).mp hι
     rw [Finset.sum_eq_single (ι p)]
     · rw [← hc]
@@ -376,9 +376,9 @@ theorem coeff_diagonalPolynomial (ι : V N → Fin D) (p : V N) :
         intro heq
         have heq' := wordExponent_full_injective heq
         exact hh (congrFun heq' p)
-      simp only [MvPolynomial.coeff_monomial, if_neg hex]
+      simp only [MvPolynomial.coeff_monomial, ite_eq_right hex]
     · simp
-  · rw [if_neg hι]
+  · rw [ite_eq_right hι]
     apply Finset.sum_eq_zero
     intro h _
     have hex : wordExponent (fun _ : V N => h) (vertices N) ≠ wordExponent ι (vertices N) := by
@@ -387,7 +387,7 @@ theorem coeff_diagonalPolynomial (ι : V N → Fin D) (p : V N) :
       apply hι
       rw [← heq']
       exact allEqual_constant h
-    simp only [MvPolynomial.coeff_monomial, if_neg hex]
+    simp only [MvPolynomial.coeff_monomial, ite_eq_right hex]
 
 /-- Full pure words have ordinary degree N. -/
 theorem wordExponent_full_degree (ι : V N → Fin D) :
@@ -445,7 +445,7 @@ theorem eraseSite_wordMonomial (p : V N) (ι : V N → Fin D) (L : List (V N))
     have heq : (MvPolynomial.monomial (wordExponent ι (v :: L)) (1 : R)) =
         MvPolynomial.monomial (wordExponent ι L) 1 * MvPolynomial.X (v, ι v) := by
       rw [wordExponent, add_comm, MvPolynomial.monomial_add_single, pow_one]
-    rw [heq, map_mul, eraseSite_X, if_neg hvp, ih hpL]
+    rw [heq, map_mul, eraseSite_X, ite_eq_right hvp, ih hpL]
 
 /-- The pure target with its root removed. -/
 noncomputable def pureRootWord (p : V N) (h : Fin D) : MatchingPolynomial N D R :=
@@ -460,12 +460,12 @@ theorem rootExtract_pureWord (p : V N) (i h : Fin D) :
   rw [MvPolynomial.pderiv_monomial]
   by_cases hi : i = h
   · subst i
-    rw [if_pos rfl, wordExponent_selected, (vertices_nodup N).count]
-    simp only [mem_vertices, if_true, Nat.cast_one, mul_one]
+    rw [ite_eq_left rfl, wordExponent_selected, (vertices_nodup N).count]
+    simp only [mem_vertices, ite_true, Nat.cast_one, mul_one]
     rw [wordExponent_erase (fun _ => h) (vertices N) p (mem_vertices p),
       add_tsub_cancel_left]
     exact eraseSite_wordMonomial p _ _ (vertices_nodup N).not_mem_erase
-  · rw [if_neg hi, wordExponent_wrong_color (fun _ => h) (vertices N) p i hi]
+  · rw [ite_eq_right hi, wordExponent_wrong_color (fun _ => h) (vertices N) p i hi]
     simp
 
 omit [CharZero R] in

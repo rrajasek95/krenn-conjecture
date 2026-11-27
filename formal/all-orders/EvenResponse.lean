@@ -191,7 +191,7 @@ theorem pderiv_eraseSite_of_ne (P : MatchingPolynomial N D R)
         have := congrArg Prod.fst heq
         exact hpq (hz.symm.trans this.symm)
       simp [RootResponse.eraseSite_X, hz, MvPolynomial.pderiv_X, hzq]
-    · simp only [map_mul, RootResponse.eraseSite_X, if_neg hz,
+    · simp only [map_mul, RootResponse.eraseSite_X, ite_eq_right hz,
         MvPolynomial.pderiv_mul, map_add, hP]
       by_cases heq : (q, h) = z
       · simp [MvPolynomial.pderiv_X, heq]

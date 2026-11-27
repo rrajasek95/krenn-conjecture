@@ -92,7 +92,7 @@ theorem eval_receivingPolynomial (n : SiteVariable N D →₀ ℕ)
     rw [hprod, mul_comm q, coeff_C_mul]
     ring
   | add P Q hP hQ =>
-    simp only [receivingPolynomial_add, map_add, MvPolynomial.coeff_add, hP, hQ]
+    simp only [receivingPolynomial_add, map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hP, hQ]
 
 /-- The actual quadratic left after both physical roots are erased. -/
 noncomputable def retainedQuadratic (W : WeightsN N D K) (p q : V N) :
@@ -267,11 +267,11 @@ theorem coeff_pureRootWord_wrong_color (p q : V N) (hpq : p ≠ q)
       wordExponent ι ((vertices N).erase p) := by
     intro heq
     have he := congrArg (fun n : SiteVariable N D →₀ ℕ => n (q, h)) heq
-    rw [wordExponent_selected, hn.count, if_pos hq,
+    rw [wordExponent_selected, hn.count, ite_eq_left hq,
       wordExponent_wrong_color ι _ q h hh] at he
     exact Nat.one_ne_zero he
   rw [pureRootWord, coeff_monomial]
-  exact if_neg heq
+  exact ite_eq_right heq
 
 noncomputable def meanPplane : ReplicaKernel.MeanPolynomial K →+*
     ReplicaKernel.MeanPolynomial K := eval₂Hom C ![X 0, 0, X 2, 0]
@@ -317,7 +317,7 @@ theorem numerical_source_boundary (m : ℕ) (W : WeightsN (2 * (m + 1)) D K)
   have hpure := coeff_pureRootWord_wrong_color (K := K) p q hpq ι h
     (hι.symm ▸ hbh.symm)
   simp only [twoColorParameters, add_mul, Finset.sum_add_distrib, ite_mul, zero_mul]
-  simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true, hpure, mul_zero, add_zero]
+  simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true, hpure, mul_zero, add_zero]
 
 /-- The `p`-plane source boundary is an equality of constructed mean
 polynomials, proved from the literal omitted source coefficients. -/
@@ -345,7 +345,7 @@ theorem mean_source_boundary (m : ℕ) (W : WeightsN (2 * (m + 1)) D K)
   rw [hrow]
   have hn := numerical_source_boundary m W hW p q hpq b h hbh ι hι hdiag hzero
     (a 0) (a 2)
-  rw [MvPolynomial.coeff_add, coeff_C_mul] at hn
+  rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, coeff_C_mul] at hn
   dsimp [endpointRows]
   convert hn using 1
   ring
@@ -361,7 +361,7 @@ theorem mean_pderiv_commute (P : ReplicaKernel.MeanPolynomial K) (i j : Fin 4) :
     rfl
   · ext n
     simp only [coeff_pderiv, Finsupp.add_apply, Finsupp.single_apply,
-      if_neg hij, if_neg (Ne.symm hij), add_zero]
+      ite_eq_right hij, ite_eq_right (Ne.symm hij), add_zero]
     rw [show (n + Finsupp.single i 1) + Finsupp.single j 1 =
       (n + Finsupp.single j 1) + Finsupp.single i 1 by ac_rfl]
     ring
@@ -460,7 +460,7 @@ theorem numerical_second_source_boundary (m : ℕ)
   have hpure := coeff_pureRootWord_wrong_color (K := K) p q hpq ι b
     (hι.symm ▸ hbh)
   simp only [twoColorParameters, add_mul, Finset.sum_add_distrib, ite_mul, zero_mul]
-  simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true, hpure, mul_zero, zero_add]
+  simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true, hpure, mul_zero, zero_add]
 
 /-- This is the complete original second-colour plane source equation, with
 all finite higher odd responses, rather than an inherited retained source. -/
@@ -488,7 +488,7 @@ theorem mean_second_source_boundary (m : ℕ)
   rw [hrow]
   have hn := numerical_second_source_boundary m W hW p q hpq b h hbh ι hι hdiag hzero
     (a 0) (a 2)
-  rw [MvPolynomial.coeff_add, coeff_C_mul] at hn
+  rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, coeff_C_mul] at hn
   dsimp [endpointRows]
   convert hn using 1
   ring
@@ -525,11 +525,11 @@ theorem rootExtract_pureRootWord (p q : V N) (hpq : p ≠ q) (i h : Fin D) :
   rw [pderiv_monomial]
   by_cases hi : i = h
   · subst i
-    rw [if_pos rfl, wordExponent_selected, hn.count, if_pos hq]
+    rw [ite_eq_left rfl, wordExponent_selected, hn.count, ite_eq_left hq]
     simp only [Nat.cast_one, mul_one]
     rw [wordExponent_erase (fun _ => h) _ q hq, add_tsub_cancel_left]
     exact eraseSite_wordMonomial q _ _ hn.not_mem_erase
-  · rw [if_neg hi, wordExponent_wrong_color (fun _ => h) _ q i hi]
+  · rw [ite_eq_right hi, wordExponent_wrong_color (fun _ => h) _ q i hi]
     simp
 
 theorem coeff_pureRootWord_eq_retained (p q : V N) (hpq : p ≠ q)
@@ -538,6 +538,6 @@ theorem coeff_pureRootWord_eq_retained (p q : V N) (hpq : p ≠ q)
       AddMonoidAlgebra.coeff (pureRetainedWord p q h)
         (wordExponent ι (CofactorResponse.retainedVertices p q)) := by
   rw [← OmittedResponse.coeff_retained_rootExtract _ p q hpq ι, hι,
-    rootExtract_pureRootWord p q hpq h h, if_pos rfl]
+    rootExtract_pureRootWord p q hpq h h, ite_eq_left rfl]
 
 end KrennAllOrders.PhysicalEndpoint

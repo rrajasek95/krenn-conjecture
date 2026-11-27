@@ -35,7 +35,7 @@ omit [CharZero K] in
 @[simp] theorem receivingWord_at_retained (p q : V N) (b h : Fin D)
     (w : RetainedSites p q → Bool) (v : RetainedSites p q) :
     receivingWord p q b h w v = if w v then h else b := by
-  simp only [receivingWord, dif_pos v.property]
+  simp only [receivingWord, dite_eq_left v.property]
 
 @[simp] theorem receivingWord_true (p q : V N) (b h : Fin D) :
     receivingWord p q b h (fun _ => true) = fun _ => h := by
@@ -54,8 +54,8 @@ theorem coeff_pureRetainedWord (p q : V N) (b h : Fin D) (hbh : b ≠ h)
   rw [coeff_monomial]
   by_cases hw : w = (fun _ => true)
   · simp [hw]
-  · rw [if_neg hw]
-    apply if_neg
+  · rw [ite_eq_right hw]
+    apply ite_eq_right
     intro heq
     apply hw
     funext v
@@ -66,7 +66,7 @@ theorem coeff_pureRetainedWord (p q : V N) (b h : Fin D) (hbh : b ≠ h)
       rw [receivingWord_at_retained, hfalse]
       exact hbh.symm
     have hc := congrArg (fun n : SiteVariable N D →₀ ℕ => n (v.val, h)) heq
-    rw [wordExponent_selected, (retainedVertices_nodup p q).count, if_pos hmem,
+    rw [wordExponent_selected, (retainedVertices_nodup p q).count, ite_eq_left hmem,
       wordExponent_wrong_color _ _ v.val h hcolor] at hc
     exact Nat.one_ne_zero hc
 
@@ -106,14 +106,14 @@ theorem coeff_pureRetainedWord_false (p q : V N) (b h : Fin D) (hbh : b ≠ h)
   unfold pureRetainedWord BinaryPairing.pure
   rw [coeff_monomial]
   by_cases hw : w = (fun _ => false)
-  · rw [if_pos hw]
-    apply if_pos
+  · rw [ite_eq_left hw]
+    apply ite_eq_left
     apply wordExponent_congr_on_list
     intro v hv
     have hpq := (mem_retainedVertices p q v).mp hv
     simp [receivingWord, hpq, hw]
-  · rw [if_neg hw]
-    apply if_neg
+  · rw [ite_eq_right hw]
+    apply ite_eq_right
     intro heq
     apply hw
     funext v
@@ -124,7 +124,7 @@ theorem coeff_pureRetainedWord_false (p q : V N) (b h : Fin D) (hbh : b ≠ h)
       rw [receivingWord_at_retained, htrue]
       exact hbh
     have hc := congrArg (fun n : SiteVariable N D →₀ ℕ => n (v.val, b)) heq
-    rw [wordExponent_selected, (retainedVertices_nodup p q).count, if_pos hmem,
+    rw [wordExponent_selected, (retainedVertices_nodup p q).count, ite_eq_left hmem,
       wordExponent_wrong_color _ _ v.val b hcolor] at hc
     exact Nat.one_ne_zero hc
 

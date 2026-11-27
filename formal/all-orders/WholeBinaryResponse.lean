@@ -4,7 +4,7 @@ public import OddRotation
 public import WickPhysicalBridge
 public import WickEvenResponse
 public import PhysicalReflection
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
@@ -80,7 +80,7 @@ theorem meanSlice_eq_isotropic_root_moment {E ι : Type}
   rw [← MvPolynomial.coeff_C_mul]
   unfold dividedQuadratic
   congr 1
-  ring
+  ring_nf
 
 /-- Literal shifted moments equal the factorial-normalized sum of every actual
 raw odd root coefficient, including the terminal response. -/
@@ -141,7 +141,7 @@ theorem oddResponsePolynomial_binary_const (W : WeightsN N D K) (p : V N)
       oddResponsePolynomial W p m r (fun _ => if b then j else i) := by
   apply oddResponsePolynomial_congr
   intro v hv
-  simp only [binaryWord, dif_pos hv]
+  simp only [binaryWord, dite_eq_left hv]
 
 /-- Assembly of the actual finite binary receiving tensor from its pure
 common factors and its mixed-word zeros. These are intermediate reflection
@@ -247,7 +247,7 @@ theorem binary_mixed_response_zero (m r : ℕ) (hr : r ≤ m)
   · exact binaryWord_nonconstant p hij w hw0 hw1
   · intro v hv
     have hv' : v ∈ retainedSites p := List.mem_toFinset.mpr hv
-    simp only [binaryWord, dif_pos hv']
+    simp only [binaryWord, dite_eq_left hv']
     split_ifs <;> exact Ne.symm ‹h ≠ _›
 
 /-- A complete common-factor family is obtained from the actual source
@@ -373,7 +373,7 @@ theorem whole_binary_coefficient_zero (m r : ℕ) (hr : r ≤ m) (hpos : 0 < r)
         deletedQuadratic W p ^ (m - r))
       (wordExponent ι ((vertices (2 * (m + 1))).erase p)) = 0 := by
   have h := congrArg (eval a) (whole_binary_response_zero m r hr hpos W hW p ι hbinary)
-  simpa only [eval_oddResponsePolynomial, oddResponse, hr, if_true,
+  simpa only [eval_oddResponsePolynomial, oddResponse, hr, ite_true,
     retainedCoefficient_project, map_zero] using h
 
 end KrennAllOrders.WholeBinaryResponse

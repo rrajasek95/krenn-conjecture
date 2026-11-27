@@ -666,8 +666,8 @@ theorem scalingFrame_orthogonal {i : K} (hi : i ^ 2 = -1) :
   ext j k
   fin_cases j <;> fin_cases k <;>
     simp [scalingFrame, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp
-  all_goals
-    ring_nf <;> norm_num [hi]
+  all_goals ring_nf
+  all_goals norm_num [hi]
 
 omit [CharZero K] [Infinite K] in
 theorem eval_lightScaling (r s : K) (p : MvPolynomial (Fin 4) K) (z : Fin 4 → K) :
@@ -704,8 +704,9 @@ theorem cartesian_scalingFrame {i : K} (hi : i ^ 2 = -1) (z : Fin 4 → K) :
   fin_cases j <;>
     simp [cartesianOfLight, scalingFrame, columnAssignment, Matrix.mulVec,
       dotProduct, Fin.sum_univ_two] <;> field_simp
-  all_goals
-    ring_nf <;> (norm_num [hi]; ring)
+  all_goals ring_nf
+  all_goals norm_num [hi]
+  all_goals ring
 
 /-- Reflection of both light-cone columns is an ordinary Cartesian reflection. -/
 def reflectionFrame : Matrix (Fin 2) (Fin 2) K := !![1, 0; 0, -1]

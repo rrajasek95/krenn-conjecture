@@ -120,13 +120,13 @@ noncomputable def switch (F G : Matching V) (S : Set V)
     partner := fun v => if v ∈ S then F.partner v else G.partner v
     partner_partner := fun v => by
       by_cases hv : v ∈ S
-      · simp only [if_pos hv, if_pos (hF hv), F.partner_partner]
+      · simp only [ite_eq_left hv, ite_eq_left (hF hv), F.partner_partner]
       · have hgv : G.partner v ∉ S := fun h => hv ((hG.partner_mem_iff v).mp h)
-        simp only [if_neg hv, if_neg hgv, G.partner_partner]
+        simp only [ite_eq_right hv, ite_eq_right hgv, G.partner_partner]
     partner_ne_self := fun v => by
       by_cases hv : v ∈ S
-      · simpa only [if_pos hv] using F.partner_ne_self v
-      · simpa only [if_neg hv] using G.partner_ne_self v }
+      · simpa only [ite_eq_left hv] using F.partner_ne_self v
+      · simpa only [ite_eq_right hv] using G.partner_ne_self v }
 
 theorem switch_partner (F G : Matching V) (S : Set V)
     (hF : F.Closed S) (hG : G.Closed S) (v : V) :
@@ -169,10 +169,10 @@ theorem realizes_switch (colours : C → Matching V) (a b : C) (S : Set V)
   classical
   intro v
   by_cases hv : v ∈ S
-  · simp only [Matching.switch_partner, if_pos hv, if_pos (ha hv)]
+  · simp only [Matching.switch_partner, ite_eq_left hv, ite_eq_left (ha hv)]
     trivial
   · have hgv : (colours b).partner v ∉ S := fun h => hv ((hb.partner_mem_iff v).mp h)
-    simp only [Matching.switch_partner, if_neg hv, if_neg hgv]
+    simp only [Matching.switch_partner, ite_eq_right hv, ite_eq_right hgv]
     trivial
 
 /-- A proper nonempty common closed set gives a mixed matching by switching colours. -/
@@ -185,7 +185,7 @@ theorem hasMixedMatching_of_closed_cut (colours : C → Matching V) {a b : C}
   obtain ⟨v, hv⟩ := hin
   obtain ⟨w, hw⟩ := hout
   refine ⟨v, w, ?_⟩
-  simpa only [if_pos hv, if_neg hw] using hab
+  simpa only [ite_eq_left hv, ite_eq_right hw] using hab
 
 /-- A shared physical edge can be coloured one way, with the other matching used elsewhere. -/
 theorem hasMixedMatching_of_shared_edge (colours : C → Matching V) {a b : C}

@@ -378,12 +378,12 @@ theorem monomial_mem_siteIdeal_of_doubled (m : SiteVariable N D →₀ ℕ) (a :
     have heq : (MvPolynomial.X (v, i) * MvPolynomial.X (v, j) :
         MatchingPolynomial N D R) = MvPolynomial.monomial
           (Finsupp.single (v, i) 1 + Finsupp.single (v, j) 1) 1 := by
-      simp [MvPolynomial.X, MvPolynomial.monomial_mul]
+      simp [MvPolynomial.X, MvPolynomial.monomial_mul_monomial]
     rw [← heq]
     exact Ideal.subset_span ⟨v, i, j, rfl⟩
   have heq := add_tsub_cancel_of_le hij
   rw [← heq]
-  simpa only [MvPolynomial.monomial_mul, one_mul] using
+  simpa only [MvPolynomial.monomial_mul_monomial, one_mul] using
     (siteIdeal N D R).mul_mem_right
       (MvPolynomial.monomial (m - (Finsupp.single (v, i) 1 + Finsupp.single (v, j) 1)) a)
       hgen
@@ -417,7 +417,7 @@ theorem exists_word_of_full_squarefree (m : SiteVariable N D →₀ ℕ)
   by_cases hi : i = ι v
   · subst i
     rw [wordExponent_selected, (vertices_nodup N).count]
-    simp only [mem_vertices, if_true]
+    simp only [mem_vertices, ite_true]
     exact hchosen
   · have herase : ∑ j ∈ Finset.univ.erase (ι v), m (v, j) = 0 := by
       have hh := Finset.sum_erase_add Finset.univ (fun j => m (v, j)) (Finset.mem_univ (ι v))
@@ -487,8 +487,8 @@ theorem coeff_siteRelation_mul (ι : V N → Fin D) (L : List (V N)) (hL : L.Nod
   have hmono : (MvPolynomial.X (v, i) * MvPolynomial.X (v, j) :
       MatchingPolynomial N D R) =
       MvPolynomial.monomial (Finsupp.single (v, i) 1 + Finsupp.single (v, j) 1) 1 := by
-    simp [MvPolynomial.X, MvPolynomial.monomial_mul]
-  rw [hmono, MvPolynomial.coeff_monomial_mul', if_neg hnot]
+    simp [MvPolynomial.X, MvPolynomial.monomial_mul_monomial]
+  rw [hmono, MvPolynomial.coeff_monomial_mul', ite_eq_right hnot]
 
 /-- Nondoubled receiving-word coefficients annihilate the entire site ideal. -/
 theorem coeff_siteIdeal_zero (ι : V N → Fin D) (L : List (V N)) (hL : L.Nodup)
@@ -548,7 +548,7 @@ noncomputable def siteCoefficientHom (ι : V N → Fin D) : SiteRing N D R →+ 
     calc
       siteCoefficient ι (project P + project Q) = siteCoefficient ι (project (P + Q)) :=
         congrArg (siteCoefficient ι) (map_add project P Q).symm
-      _ = _ := by rw [siteCoefficient_project, MvPolynomial.coeff_add,
+      _ = _ := by rw [siteCoefficient_project, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
         siteCoefficient_project, siteCoefficient_project]
 
 @[simp]
