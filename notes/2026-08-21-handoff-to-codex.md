@@ -11,7 +11,7 @@ every future lane) + certification/SUPERSESSIONS.md (records
 Six-site theorem; clean-pair descent; the eight-site
 block-diagonal theorem (any field; proofs/
 eight-site-diagonal-obstruction.md + checker + 193 artifacts);
-the slice machinery (proofs/slice-master-relations.md §§1-4,6-8,
+the slice machinery (proofs/partial-results/slice-master-relations.md §§1-4,6-8,
 record -02) and the delivery layer (§5: the governing rank lemma
 + the disjunctive m=25 delivery lemma, record -04, audit A11);
 the Route-A record corrections (record -03).
@@ -28,7 +28,7 @@ dirs — per convention these are INPUTS, not spine)
   computations/unaudited-audit-a12-2026-08-21/REPORT.md, with the
   recommendation to promote it as record -05 (seven required edits
   listed there) AND one correction to COMMITTED spine: Remark 5.8
-  of proofs/slice-master-relations.md carries A11's unsupported
+  of proofs/partial-results/slice-master-relations.md carries A11's unsupported
   "4/32" figure (true counts 1/11 and 2/42; the document's own
   checker record already says 1) — fix via the supersession
   discipline. A12 also sharpened the m=28 retraction (root cause

@@ -90,7 +90,7 @@ that value, (4) is a six-site ordinary source whose output consists of
 three nonzero diagonal tensors.  An invertible diagonal change of basis at
 one output site normalizes their three coefficients to one.  This produces
 `Delta_(6,3)`, contradicting the pinned arbitrary-complex six-site theorem
-in `proofs/six-site-arbitrary-complex-obstruction.md`.
+in `proofs/partial-results/six-site-arbitrary-complex-obstruction.md`.
 
 Consequently
 

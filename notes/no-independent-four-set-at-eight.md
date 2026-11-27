@@ -41,7 +41,7 @@ all eight constant-fibre cases the rectangle closure fills **all \(36\)** cells
 proved exhaustively, so testing the closure is complete.
 
 *Route B, for the complete \(K_{4,4}\).*
-[`k44-coordinate-complement-obstruction.md`](../proofs/k44-coordinate-complement-obstruction.md)
+[`k44-coordinate-complement-obstruction.md`](../proofs/partial-results/k44-coordinate-complement-obstruction.md)
 Theorem 2, re-run and UNSAT after 38 CEGAR rounds.  This is the one sub-case
 Route A does not cover: at degree four the one-match colouring isolates the
 *free* edge rather than an anchor.

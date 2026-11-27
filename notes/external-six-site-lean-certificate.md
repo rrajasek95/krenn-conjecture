@@ -40,7 +40,7 @@ Read from the official source:
 
 That is \(H_6(A)=\Delta_{6,3}=\sum_ce_c^{\otimes6}\) over arbitrary complex
 matrices — hypothesis for hypothesis, the statement of Theorem 1.1 of
-[`six-site-arbitrary-complex-obstruction.md`](../proofs/six-site-arbitrary-complex-obstruction.md),
+[`six-site-arbitrary-complex-obstruction.md`](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md),
 which is `SP-K6` in [`BASELINE.md`](../certification/BASELINE.md).
 
 The definitional comparison above was made by reading the Lean source.  It is a

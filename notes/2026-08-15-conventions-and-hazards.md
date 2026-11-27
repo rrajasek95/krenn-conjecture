@@ -23,7 +23,7 @@ lanes and outside readers do not trip. Update in place.
 4. **"O1" collision**: `notes/route-registry.md` O1 is a legacy
    route identifier, NOT the odd-holonomy kill mechanism.
 5. **"witness" has a FOURTH sense as of the N=8 diagonal theorem.**
-   Item 2 lists three; `proofs/eight-site-diagonal-obstruction.md`
+   Item 2 lists three; `proofs/partial-results/eight-site-diagonal-obstruction.md`
    adds a fourth, unrelated one:
    - *B2 witness site* (W29/A9, 2026-08-19/20): one of the three
      sites `y_0, y_1, y_2` produced by Lemma 3.4 (W29-B2) when a
@@ -37,7 +37,7 @@ lanes and outside readers do not trip. Update in place.
    sense ever appears, the right move is a rename, not a fifth entry.
 6. **"X_k", "off-count", "level", and "diagonal" in the N=8 campaign**
    (W28/W29/A8/A9; promoted with
-   `proofs/eight-site-diagonal-obstruction.md`):
+   `proofs/partial-results/eight-site-diagonal-obstruction.md`):
    - *off-count* of a word `w` on `N` sites is
      `off(w) = N - max_c |w^{-1}(c)|`, the number of sites outside the
      largest colour class. `off(w) = 0` exactly for constant words.

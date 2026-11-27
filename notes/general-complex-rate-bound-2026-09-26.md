@@ -127,7 +127,7 @@ For each receiving word, the coefficient norm of \(\Psi\), and also of
 and there are at most \(I_N\) partial matchings.
 
 The universal reflection identity in Section 2 of the
-[exact proof](../proofs/krenn-gu-all-orders-two-replica-proof.md) holds without
+[exact proof](../proofs/two-replica/krenn-gu-all-orders-two-replica-proof.md) holds without
 any purity assumption. Sum its divided odd responses of degrees at least
 three, and replace \(\Phi\) by (4). The error term has norm at most
 \(M\xi\). For a binary mixed word avoiding color \(h\), this gives

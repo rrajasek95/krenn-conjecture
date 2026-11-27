@@ -1,6 +1,6 @@
 # Exact obstruction for all four five-edge six-vertex rank graphs
 
-This note continues `proofs/saturated-rank-graph-obstruction.md`.  It keeps
+This note continues `proofs/partial-results/saturated-rank-graph-obstruction.md`.  It keeps
 arbitrary complex entries and, unlike the saturated case, also keeps the
 possible noncoordinate factors on the at most two defective rank-one
 incidences.

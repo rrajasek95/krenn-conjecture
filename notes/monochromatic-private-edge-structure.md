@@ -13,7 +13,7 @@ the **MONOCHROMATIC-EDGE model**, i.e. \(A_{uv}\) diagonal with
 themselves constrain bicoloured sources.  In particular this is *not* an
 attack on the open case: in the monochromatic-edge model \(N=8,d=3\) and
 \(N=10,d=3\) are already closed by
-[`proofs/diagonal-hafnian-recurrence-obstruction.md`](../proofs/diagonal-hafnian-recurrence-obstruction.md).
+[`proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md`](../proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md).
 The open case is the GENERAL / bicoloured one (DeepMind's Lean
 `eqSystem8_no_solution_d3`, research open), in which the results below
 enter only as a lever, through

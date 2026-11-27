@@ -790,7 +790,7 @@ makes all nine cross blocks nonzero rank-one matrices.  The six internal
 triangle blocks have rank at least two.  This is precisely the saturated
 \(C_3\sqcup C_3\) rank pattern excluded, with arbitrary endpoint colors and
 complex cancellation retained, by
-[saturated-rank-graph-obstruction.md](../proofs/saturated-rank-graph-obstruction.md).
+[saturated-rank-graph-obstruction.md](../proofs/partial-results/saturated-rank-graph-obstruction.md).
 \(\square\)
 
 Combining this with Theorem 6.5 and the order-six conclusion after

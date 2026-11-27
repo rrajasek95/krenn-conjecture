@@ -38,7 +38,7 @@ such `v` to make the toggled set feasible.  Equation (3) excludes every
 choice.  Thus `F` is not an even delta-matroid.
 
 This example still satisfies the exact per-pivot hafnian recurrence used in
-`proofs/diagonal-hafnian-recurrence-obstruction.md`.  Consequently a
+`proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md`.  Consequently a
 uniform proof has to use that weaker recurrence structure directly; it
 cannot import delta-matroid exchange or a representable-Pfaffian partition
 theorem.

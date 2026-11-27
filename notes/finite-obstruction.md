@@ -540,7 +540,7 @@ transitive on its edges and also preserves its complement `P`, proving the
 claim for every complementary pair. \(\square\)
 
 The full proof is also isolated in
-`proofs/prism-plus-one-edge-obstruction.md`.  The script
+`proofs/partial-results/prism-plus-one-edge-obstruction.md`.  The script
 `computations/verify_prism_plus_one_combinatorics.py` independently
 enumerates all `3^9` prism edge-color assignments, retains the 48 assignments
 proper at the four cubic vertices, and checks the obstruction exactly.

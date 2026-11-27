@@ -364,7 +364,7 @@ projection equations, all six root ranks, every rational norm constant, and
 rejection of a corrupted Gram matrix.
 
 The general boundary statements use the
-[exact six-site no-go](../proofs/six-site-arbitrary-complex-obstruction.md).
+[exact six-site no-go](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md).
 The two numerical fidelity ceilings have self-contained proofs above and do
 not assume that theorem. The linear-algebra and continuity arguments remain
 written proofs requiring independent audit. No historical priority is claimed.

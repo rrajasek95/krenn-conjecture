@@ -27,7 +27,7 @@
 
 ### 0.1 Input A — the committed eight-site theorem
 
-`proofs/eight-site-diagonal-obstruction.md`, **Theorem 1.2** (line 62),
+`proofs/partial-results/eight-site-diagonal-obstruction.md`, **Theorem 1.2** (line 62),
 "amplitude-nonzero strengthening", verbatim:
 
 > Let `F` be any field, of any characteristic. There is no block-diagonal
@@ -62,7 +62,7 @@ Ledger row: `formal/FORMALIZATION.md:67`, item **A7** ("Palette projection"),
 status **F** (formalized). Prose statements of the same lemma:
 `PROOF-SKETCH.md:102-108` (**Proposition 1.1 (colour reduction) [P]**,
 status READY per `notes/proof-sketch-claim-index.md:41`);
-`proofs/six-site-arbitrary-complex-obstruction.md` §2 lines 63-79;
+`proofs/partial-results/six-site-arbitrary-complex-obstruction.md` §2 lines 63-79;
 `notes/final-resolution-foundations-draft.md` §2.4 **Lemma 2.7**;
 `notes/clean-pair-cap-exact-descent-target.md` §5. Checker:
 `computations/verify_colour_projection_monotonicity.py`.
@@ -203,7 +203,7 @@ In particular there is no block-diagonal `(4, 4)` source, and the free-set
 normal form disposes of that case with **zero** cases to check.
 
 **Proof.** This is Lemma 3.4 (**W29-B2**, line 223) of
-`proofs/eight-site-diagonal-obstruction.md`, read at general palette size.
+`proofs/partial-results/eight-site-diagonal-obstruction.md`, read at general palette size.
 Fix a solve site `z`, put `V' = V - z`, `x^c_y = t^c_{zy}`,
 `h_c(y) = haf(t^c | V' - y)`, and let `F_c` be the free set of colour `c`
 (Definition 3.1, line 203, read with the split ranging over the other `d - 1`

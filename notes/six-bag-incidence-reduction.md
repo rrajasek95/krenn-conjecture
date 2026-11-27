@@ -223,7 +223,7 @@ that source, so factors chosen for different `M` cannot be kept from
 recombining around alternating cycles.
 
 The first exact consequence of that missing axiom is already recorded in
-`proofs/selected-one-factor-cancellation-cycle.md`: three selected constant
+`proofs/partial-results/selected-one-factor-cancellation-cycle.md`: three selected constant
 matching occurrences force a fourth, mixed occurrence and hence an external
 cancellation mate.  What is not yet proved is that the resulting family of
 alternating-cycle mates is incompatible with (12) over all partitions.

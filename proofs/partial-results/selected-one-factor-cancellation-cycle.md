@@ -51,7 +51,7 @@ to an alternating Hamilton cycle.
 (Bogdanov 2017); the occurrence-multigraph form used here is Thm 1.7 of
 Chandran-Gajjala-Illickan, arXiv:2407.00303 (the simple-graph form is
 Thm 1 of Chandran-Gajjala, arXiv:2202.05562).  See
-[`references/REFERENCES.md`](../references/REFERENCES.md).  No priority is
+[`references/REFERENCES.md`](../../references/REFERENCES.md).  No priority is
 claimed for it here.
 
 Color each vertex by the decoration of its incident edge in `M`.  This

@@ -109,7 +109,7 @@ and their two left factors span the column space
 row space.  This gives (7). `QED`
 
 We will also use the three-slice center lemma from
-`proofs/exceptional-triangle-obstruction.md`: a three-way diagonal tensor
+`proofs/partial-results/exceptional-triangle-obstruction.md`: a three-way diagonal tensor
 with three nonzero coefficients written as one nonzero slice centered at
 each of its three modes has three distinct coordinate singleton factors.
 

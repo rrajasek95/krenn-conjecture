@@ -310,7 +310,7 @@ after a harmless common rescaling.  Thus (28) contains one nonzero target
 corner and a literal zero at every other typed corner.
 
 We use the crossed-target lemma from
-[n8-clean-nearperfect-paircap-obstruction.md](../proofs/n8-clean-nearperfect-paircap-obstruction.md).
+[n8-clean-nearperfect-paircap-obstruction.md](../proofs/partial-results/n8-clean-nearperfect-paircap-obstruction.md).
 If nonzero points \(A,B,C,D\) satisfy
 
 \[

@@ -11,8 +11,8 @@ import shutil
 import subprocess
 
 
-ROOT = Path(__file__).resolve().parents[1]
-PROOFS = ROOT / 'proofs'
+ROOT = Path(__file__).resolve().parents[2]
+PROOFS = ROOT / 'proofs' / 'two-replica'
 ORIGINAL = PROOFS / 'krenn-gu-all-orders-two-replica-proof.md'
 EXPECTED_ORIGINAL = 'fb0fa1e9447d8044981692d6e9bbbeff8e6a2cfc90119b6a296cbf506b9a3c9d'
 TEX = PROOFS / 'krenn-gu-all-orders-two-replica.tex'

@@ -225,7 +225,7 @@ improvement cannot be a no-op:
 | \(\ge10\) | \((0,2,N-2)\) | **none** |
 
 Since \(N=6\) is vacuous
-([`proofs/six-site-arbitrary-complex-obstruction.md`](../proofs/six-site-arbitrary-complex-obstruction.md)
+([`proofs/partial-results/six-site-arbitrary-complex-obstruction.md`](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md)
 Th. 1.1), the counting route now leaves **only the shape \((0,2,6)\) at
 \(N=8\)**, where the committed note left \((0,2,N-2)\) for all
 \(N\ge10\) plus \((0,4,4)\) and \((2,2,2)\).
@@ -464,7 +464,7 @@ anchors, the split equations and (E1)–(E3).**
 
 **This packet is a GUARD, not a source.**  No exact ternary source exists
 at \(N=6\) at all:
-[`proofs/six-site-arbitrary-complex-obstruction.md`](../proofs/six-site-arbitrary-complex-obstruction.md)
+[`proofs/partial-results/six-site-arbitrary-complex-obstruction.md`](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md)
 Theorem 1.1 (cited, not re-run) excludes every complex block family with
 \(H_6(A)=\Delta_{6,3}\).  The checker *requires* that the packet is
 **not** exact, with a message saying exactly this, so it can never be
@@ -607,7 +607,7 @@ used by the checker; they are recorded to keep the outlook honest.
 
 * **The Boolean route.**  Adding (E1)/(E2)/(E3) and liveness to the
   recurrence shadow of
-  [`proofs/diagonal-hafnian-recurrence-obstruction.md`](../proofs/diagonal-hafnian-recurrence-obstruction.md)
+  [`proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md`](../proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md)
   cannot work: without the clauses (8) — which encode the *absence* of a
   live split — the all-ones assignment already models the recurrence, and
   (E1) only forces \(z_a(S)=0\) for \(u\in S\), \(v\notin S\), which the

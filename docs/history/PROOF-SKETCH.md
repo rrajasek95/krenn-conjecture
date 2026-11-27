@@ -1,10 +1,10 @@
 # Proof progress on the Krenn–Gu conjecture
 
-**Read the paper:** [PDF with references](proofs/krenn-gu-all-orders-paper.pdf) · [LaTeX source](proofs/krenn-gu-all-orders-paper.tex) · [Reading and build guide](proofs/PRESENTATION.md).
+**Read the paper:** [PDF with references](proofs/krenn-gu-all-orders-paper.pdf) · [LaTeX source](proofs/krenn-gu-all-orders-paper.tex) · [Reading and build guide](proofs/two-replica/PRESENTATION.md).
 **Initial Lean formalization:** [checked lemmas and remaining work](formal/all-orders/README.md) · [DeepMind draft PR #6627](https://github.com/google-deepmind/formal-conjectures/pull/6627).
 
 **Complete all-orders research proof, 2026-09-26.**
-The [self-contained proof](proofs/krenn-gu-all-orders-two-replica-proof.md)
+The [self-contained proof](proofs/two-replica/krenn-gu-all-orders-two-replica-proof.md)
 has passed two independent complete analytic audits and root review.
 Finite two-replica orthogonal covariance forces
 `haf(B)=B_pq haf(B[V without p,q])` at every supported edge. Each color
@@ -2059,7 +2059,7 @@ smallest case left open by all of the above — here and in the
 In this document's certified baseline, that general case remains open;
 one of its strata is closed. The newer proposed general assembly is
 linked in the current-review notice above.
-**Theorem 1.2 [P] (`proofs/eight-site-diagonal-obstruction.md`).** Over
+**Theorem 1.2 [P] (`proofs/partial-results/eight-site-diagonal-obstruction.md`).** Over
 any field, of any characteristic, no *block-diagonal* ternary weighting
 of $K_8$ — one in which every pair matrix is
 $A_{uv} = \operatorname{diag}(t^0_{uv}, t^1_{uv}, t^2_{uv})$, i.e. the
@@ -2280,9 +2280,9 @@ graph, which by Lemma 3.1a is one of the nineteen types, each of which
 is impossible by Lemma 3.1b. $\square$
 
 The full development is
-[proofs/six-site-obstruction-exposition.md](proofs/six-site-obstruction-exposition.md)
+[proofs/partial-results/six-site-obstruction-exposition.md](proofs/partial-results/six-site-obstruction-exposition.md)
 (canonical artifact
-[proofs/six-site-arbitrary-complex-obstruction.md](proofs/six-site-arbitrary-complex-obstruction.md)).
+[proofs/partial-results/six-site-arbitrary-complex-obstruction.md](proofs/partial-results/six-site-arbitrary-complex-obstruction.md)).
 The theorem has been independently re-audited, and it is corroborated
 by a concurrent, independent Lean 4 certificate of its normalized
 fiber [11], obtained through a different decomposition (support orbits
@@ -2741,7 +2741,7 @@ that have not yet passed this repository's independent audit gauntlet.
 The slice-machinery layer that the residual programme at
 $25 \le m \le 28$ runs on — the master relations, the cofactor identity on
 the augmented slice matrix, and the Q-span bound — is now committed spine
-with its own checker (`proofs/slice-master-relations.md`, `SLICE-MASTER`);
+with its own checker (`proofs/partial-results/slice-master-relations.md`, `SLICE-MASTER`);
 it proves no case of the conjecture by itself, and the accompanying record
 corrections (`SUPERSESSION-2026-08-20-03`) retire three spurious stored
 verdicts and scope the m=28 refutation to `F_31`. The delivery layer on top
@@ -2753,7 +2753,7 @@ One branch of this decomposition has since left **[U]** status. The
 *block-diagonal* stratum at $n = 8$ — every pair matrix diagonal, so
 that a word's amplitude factorises as
 $\Phi(w) = \prod_c \operatorname{haf}(t^c \mid w^{-1}(c))$ — is
-**[P] empty**, over any field: `proofs/eight-site-diagonal-obstruction.md`.
+**[P] empty**, over any field: `proofs/partial-results/eight-site-diagonal-obstruction.md`.
 Two consequences for the support programme below. First, the
 single-cell diagonal regime that the budget forces at $m = 3n/2$ is
 refuted at $n = 8$ by a second, independent route, one that does not go

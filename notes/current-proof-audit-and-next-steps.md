@@ -500,11 +500,11 @@ is recorded in
 
 | Required claim | Audited status | Evidence or missing step |
 |---|---|---|
-| Decorated graph equals an aggregate matching tensor | Proved | Section 2 of [the six-site theorem](../proofs/six-site-arbitrary-complex-obstruction.md) retains endpoint order, parallel sources, arbitrary finite multiplicity, zero blocks, and arbitrary complex weights including zero. |
+| Decorated graph equals an aggregate matching tensor | Proved | Section 2 of [the six-site theorem](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md) retains endpoint order, parallel sources, arbitrary finite multiplicity, zero blocks, and arbitrary complex weights including zero. |
 | Complex cancellation | Explicitly retained | Parallel sources are aggregated only by physical pair and ordered endpoint-color pair.  Every matching fibre and every common-power coefficient is collected before a zero conclusion is drawn; no promoted argument infers summandwise vanishing from a cancelling complex sum. |
 | $k_{\max}(2)=\infty$ | Proved construction | Arbitrarily many parallel monochromatic pairs. |
 | $k_{\max}(4)=3$ | Proved | The three pairings give partition rank at most three; the diagonal tensor has partition rank equal to its palette size.  The $K_4$ one-factorization attains three; see [the tensor route](tensor-route.md). |
-| $k_{\max}(6)=2$ | Proved | [The arbitrary-complex six-site obstruction](../proofs/six-site-arbitrary-complex-obstruction.md) excludes three chosen palette colors after coordinate projection.  The two alternating matchings of $C_6$ attain two. |
+| $k_{\max}(6)=2$ | Proved | [The arbitrary-complex six-site obstruction](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md) excludes three chosen palette colors after coordinate projection.  The two alternating matchings of $C_6$ attain two. |
 | Lower bound two for every even $n\ge6$ | Proved construction | The two alternating perfect matchings of $C_n$, with unit equal-endpoint colors. |
 | Upper bound two for every even $n\ge8$ | **Open in this workspace** | Minimum-support selection now gives a physical active cap line at every order, but the uniform active-line-to-active-clean-point implication is missing.  Neither a finite list of collision orders nor a fixed specialization can discharge this quantifier. |
 | Exact normalization and palette bookkeeping | Proved in the completed local theorems | The target is the full diagonal tensor with each constant coefficient exactly one.  Projection to any three palette colors preserves those three unit coefficients.  Global use still depends on the missing reduction. |
@@ -520,7 +520,7 @@ order eight onward.
 
 ### 3.1 Six sites
 
-[The six-site theorem](../proofs/six-site-arbitrary-complex-obstruction.md)
+[The six-site theorem](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md)
 exhausts all nineteen maximum-degree-two defect graphs for arbitrary
 $3\times3$ endpoint-ordered complex aggregate matrices, including zero
 blocks.  Its persistent artifacts have the following audited SHA-256 values:

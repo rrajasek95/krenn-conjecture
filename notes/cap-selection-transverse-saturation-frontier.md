@@ -262,7 +262,7 @@ eight-site subfamilies obtained by deleting \(\{r,s\}\), \(\{p,s\}\),
 with all other slice data zero: each colour uses its own channel.  The
 silent site acquires exactly the rank-one same-colour degree-three
 attachment pattern of the cubic-vertex lemma
-([prism-plus-one-edge-obstruction](../proofs/prism-plus-one-edge-obstruction.md)),
+([prism-plus-one-edge-obstruction](../proofs/partial-results/prism-plus-one-edge-obstruction.md)),
 now derived from the pure-word rows alone.  The realization problem for
 (4) is three simultaneous pure-word conditions on three overlapping
 eight-site subfamilies of one nine-site family, and it is solvable:

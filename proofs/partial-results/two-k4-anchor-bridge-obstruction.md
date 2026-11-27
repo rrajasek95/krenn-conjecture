@@ -235,7 +235,7 @@ such a matrix contaminates several anchor slices simultaneously and is a
 genuinely larger ansatz.
 
 The exact audit
-[`computations/verify_two_k4_anchor_bridge_obstruction.py`](../computations/verify_two_k4_anchor_bridge_obstruction.py)
+[`computations/verify_two_k4_anchor_bridge_obstruction.py`](../../computations/verify_two_k4_anchor_bridge_obstruction.py)
 enumerates the 27 anchor-free underlying full matchings (and all 42 after
 adding `L_*R_*`), checks the reduction to the nine signatures (4),
 exhausts the `512` bridge supports, and audits the endpoint-line

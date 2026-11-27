@@ -7,7 +7,7 @@ Let `V` be finite and let `F` be a family of even subsets of `V`.  Put
 \]
 
 Assume `emptyset in F` and the two per-pivot rules used in
-`proofs/diagonal-hafnian-recurrence-obstruction.md`: for every even
+`proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md`: for every even
 `S` of size at least four and every `u in S`, with
 
 \[

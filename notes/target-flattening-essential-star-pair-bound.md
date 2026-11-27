@@ -170,7 +170,7 @@ Lemma 3.1 says that all other incident blocks are zero and the three
 surviving blocks have one-dimensional mode-\(u\) support. The aggregate
 support degree of \(u\) is exactly three and all three blocks have rank
 one. The cubic-vertex lemma in
-[the prism-plus-one-edge obstruction](../proofs/prism-plus-one-edge-obstruction.md)
+[the prism-plus-one-edge obstruction](../proofs/partial-results/prism-plus-one-edge-obstruction.md)
 then applies at the orders \(N\ge8\) under consideration and upgrades them,
 using the full target equation, to three nonzero
 same-colour coordinate cells with distinct colours at \(u\).

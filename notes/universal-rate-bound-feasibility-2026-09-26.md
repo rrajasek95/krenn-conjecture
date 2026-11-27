@@ -65,7 +65,7 @@ It is a normalized generation strength; §3 supplies a physical probability
 conversion. “Universal” means independent of the architecture and all its
 weights, within a specified source and detection model.
 
-At n=6,8,10 the admitted [six-site](../proofs/six-site-arbitrary-complex-obstruction.md)
+At n=6,8,10 the admitted [six-site](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md)
 and [eight-/ten-site](../certification/stronger-results-2026-09-26/THEOREMS.md)
 exclusions apply. An analogous bound at every even
 n>=6, tending to zero at F=1, would itself exclude exact GHZ sources at all

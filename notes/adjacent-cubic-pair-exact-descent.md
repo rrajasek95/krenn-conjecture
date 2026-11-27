@@ -17,7 +17,7 @@ by a residual tensor or require a genericity hypothesis.
 Consequently an order-minimal counterexample of order at least eight cannot
 contain an adjacent cubic pair.  At order eight the descent lands at order
 six, which is excluded by
-[`the arbitrary-complex six-site obstruction`](../proofs/six-site-arbitrary-complex-obstruction.md).
+[`the arbitrary-complex six-site obstruction`](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md).
 Combined with the majority-cubic reduction in
 [`n8-oriented-rankone-curvature-full-nine-frontier.md`](n8-oriented-rankone-curvature-full-nine-frontier.md),
 this closes the majority-cubic branch of the uniform rank-one/essential-star

@@ -4,7 +4,7 @@
 
 **PASS**, for the intended induction scope `|B| >= 8`, with
 `U=B-{p,q}` and `|U|=2h`.  The proof in
-[`clean-pair-cap-exact-descent.md`](../proofs/clean-pair-cap-exact-descent.md)
+[`clean-pair-cap-exact-descent.md`](../proofs/partial-results/clean-pair-cap-exact-descent.md)
 is mathematically sound.  The cap partition, powers of `s`, divided-power
 factorials, endpoint order, one-site normalization, and finite decorated
 lift all check independently.

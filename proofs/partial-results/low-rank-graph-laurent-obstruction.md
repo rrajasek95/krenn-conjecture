@@ -31,7 +31,7 @@ The seven nontriangle types are excluded by the
 Laurent-fiber enumeration in
 `computations/verify_f3_toric_obstruction.py`.  The remaining triangle is
 excluded by the independent 32-block certificate in
-`proofs/exceptional-triangle-obstruction.md`.
+`proofs/partial-results/exceptional-triangle-obstruction.md`.
 
 Together with the previously proved four-, five-, and six-edge rank-graph
 obstructions, this yields the following six-site result.
@@ -42,9 +42,9 @@ $H_6(A)=\Delta_{6,3}$.
 
 Indeed, the forced-anchor theorem gives maximum degree at most two in $F$,
 so $|F|\leq6$.  The theorem above handles $|F|\leq3$;
-`proofs/four-edge-rank-graph-obstruction.md`,
-`proofs/five-edge-rank-graph-obstruction.md`, and
-`proofs/saturated-rank-graph-obstruction.md` handle $|F|=4,5,6$.
+`proofs/partial-results/four-edge-rank-graph-obstruction.md`,
+`proofs/partial-results/five-edge-rank-graph-obstruction.md`, and
+`proofs/partial-results/saturated-rank-graph-obstruction.md` handle $|F|=4,5,6$.
 
 ## 1. The necessary support relaxation
 
@@ -316,7 +316,7 @@ For the remaining three-edge type $C_3\sqcup3P_1$, the separate exact audit
 uses 29 exceptional-triangle rigidity blocks and 3 partition-rank blocks,
 then reaches UNSAT after 32 support representatives and zero cancellation
 transfers.  Its proof is given in
-`proofs/exceptional-triangle-obstruction.md`.
+`proofs/partial-results/exceptional-triangle-obstruction.md`.
 The historical 192- and 29-block transcripts in earlier drafts are stale:
 the current stronger orbit blocking deterministically produces the 32-block
 line (`3` partition-rank and `29` triangle-rank representatives) without
@@ -407,7 +407,7 @@ These tests passed independently of the seven Laurent exhaustive searches.
 
 Small solver-independent chart certificates for both two-edge types, the
 one-edge type, the empty graph, and a generalized `3P2` chart are recorded
-in `proofs/representative-low-rank-laurent-certificates.md`.  Their three
+in `proofs/partial-results/representative-low-rank-laurent-certificates.md`.  Their three
 verifiers reconstruct all 729 coefficient fibers and check the displayed
 integer exponent identities without invoking a SAT solver.
 

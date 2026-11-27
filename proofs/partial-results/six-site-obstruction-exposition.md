@@ -1,5 +1,5 @@
 > **Expository edition.** This page is an editorially polished rendering of
-> [`proofs/six-site-arbitrary-complex-obstruction.md`](six-site-arbitrary-complex-obstruction.md),
+> [`proofs/partial-results/six-site-arbitrary-complex-obstruction.md`](six-site-arbitrary-complex-obstruction.md),
 > the canonical artifact, which remains byte-frozen as the pin target of the
 > verification chain. The mathematical content is identical; only structure,
 > prose, and rendering were changed. On any discrepancy the canonical file governs.
@@ -9,7 +9,7 @@
 **Theorem A of the descent program. Status: [P] — proved, with exact
 checkers and independent re-audit.**
 
-In the notation of [`PROOF-SKETCH.md`](../PROOF-SKETCH.md) §1: a
+In the notation of [`PROOF-SKETCH.md`](../../PROOF-SKETCH.md) §1: a
 *bicoloured weighting* of $K_6$ in three colours assigns a complex weight
 $w_{uv}(i,j)$ to each edge $uv$ and each ordered colour pair
 $(i,j)\in\{0,1,2\}^2$, a *word* is a vertex colouring
@@ -25,7 +25,7 @@ matchings of $K_6$. This note proves:
 > constant word $c$ and $\Phi(c)=0$ for every non-constant word.
 
 **Role.** This is the base case of the descent program of
-[`PROOF-SKETCH.md`](../PROOF-SKETCH.md) §3. Clean-pair descent (Theorem B
+[`PROOF-SKETCH.md`](../../PROOF-SKETCH.md) §3. Clean-pair descent (Theorem B
 there) removes two sites at a time from a minimal counterexample, so the
 descent must terminate at $n=6$; the theorem above is the contradiction
 that closes the induction. Nothing in the theorem is conditional on the
@@ -46,16 +46,16 @@ a fresh re-encoding of the finite content, byte-identical CNF digests,
 and a hand re-derivation of the nineteen-type census — under the
 supersession records `SUPERSESSION-2026-08-01-01` and
 `SUPERSESSION-2026-08-01-03` of
-[`certification/SUPERSESSIONS.md`](../certification/SUPERSESSIONS.md),
+[`certification/SUPERSESSIONS.md`](../../certification/SUPERSESSIONS.md),
 with the audit report in
-[`certification/audits/SUPERSESSION-2026-08-01-03.md`](../certification/audits/SUPERSESSION-2026-08-01-03.md).
+[`certification/audits/SUPERSESSION-2026-08-01-03.md`](../../certification/audits/SUPERSESSION-2026-08-01-03.md).
 It is corroborated by the Lean 4 certificate of the normalized six-site
 fiber (`eqSystem6_no_solution_d3` over $\mathbb C$), formal-conjectures
 pull request #4610 (2026), developed independently and concurrently,
 which reaches the same conclusion through a different decomposition —
 support orbits rather than rank strata; the comparison of the two
 statements is recorded in
-[`notes/external-six-site-lean-certificate.md`](../notes/external-six-site-lean-certificate.md).
+[`notes/external-six-site-lean-certificate.md`](../../notes/external-six-site-lean-certificate.md).
 The solver-free full-column anchor lemma of formal-conjectures pull
 request #4661 (2026) subsumes the forced-incidence step that both
 developments use.
@@ -113,7 +113,7 @@ exactly one choice of a source above each matched pair. Such choices are
 in bijection with consistent source subsets. Therefore the coefficient of
 $e_{c(0)}\otimes\cdots\otimes e_{c(5)}$ in $(1)$ is $w_G(c)$: the total
 weight of the word $c$ in the decorated graph $G$, written $\Phi(c)$ in
-the notation of [`PROOF-SKETCH.md`](../PROOF-SKETCH.md) §1. This proves
+the notation of [`PROOF-SKETCH.md`](../../PROOF-SKETCH.md) §1. This proves
 the aggregate formulation even with parallel sources, asymmetric endpoint
 colors, zero weights, and cancellations among sources on the same pair.
 
@@ -154,7 +154,7 @@ least two. Write $d_R(v)$ and $d_F(v)$ for the degree of a vertex $v$ in
 $R$ and in $F$.
 
 The forced incident-edge theorem of
-[`slice-cover.md`](../notes/slice-cover.md) applies at every ordered
+[`slice-cover.md`](../../notes/slice-cover.md) applies at every ordered
 vertex/color pair. It says that for every $v$ and $c\in\{0,1,2\}$ there
 is an active incident pair $vu$ of rank one whose factor at $u$ is a
 nonzero multiple of $e_c$. The three witnesses at a fixed $v$ are
@@ -328,7 +328,7 @@ implications stated above.
 [`saturated-rank-graph-obstruction.md`](saturated-rank-graph-obstruction.md)
 excludes both $|F|=6$ types. Both arguments start from a strengthening of
 $(5)$ that is proved by the defect budget of
-[`six-vertex-rank-graph.md`](../notes/six-vertex-rank-graph.md). Orient an
+[`six-vertex-rank-graph.md`](../../notes/six-vertex-rank-graph.md). Orient an
 incidence at $v$ across $vu$ and call it a *defect* when the factor at
 the opposite endpoint $u$ is noncoordinate. The forced incident-edge
 theorem supplies three coordinate outgoing incidences of distinct colors
@@ -393,7 +393,7 @@ supplements enumerate support charts and certify propositional
 exhaustion.
 
 The forced-anchor step is proved by hand in
-[`slice-cover.md`](../notes/slice-cover.md), and nothing in Theorem 1.1
+[`slice-cover.md`](../../notes/slice-cover.md), and nothing in Theorem 1.1
 depends on a machine check of it. Because that proof is
 field-independent, its three-term step admits an exhaustive confirmation
 over small finite fields, which is a separate supplementary run:

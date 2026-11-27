@@ -19,10 +19,10 @@ them on matching-supported monomial and pseudorandom packets, counting
 the nonvacuous equations (see the warning in §3).  The live-split
 forcing theorem is *proved*, conditional on the already-established
 UNSAT theorem of
-[`proofs/diagonal-hafnian-recurrence-obstruction.md`](../proofs/diagonal-hafnian-recurrence-obstruction.md),
+[`proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md`](../proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md),
 hence available only at \(N\in\{6,8,10\}\) — and *vacuous* at \(N=6\),
 where
-[`proofs/six-site-arbitrary-complex-obstruction.md`](../proofs/six-site-arbitrary-complex-obstruction.md)
+[`proofs/partial-results/six-site-arbitrary-complex-obstruction.md`](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md)
 Theorem 1.1 already excludes exact sources unconditionally.  The
 essentiality structure lemma and its corollaries are *proved* by hand
 here and *verified on instances* by the checker; C2 and C4 in particular
@@ -166,7 +166,7 @@ content at those orders.
 
 ## 4. Live splits exist at \(N\in\{6,8,10\}\)
 
-[`proofs/diagonal-hafnian-recurrence-obstruction.md`](../proofs/diagonal-hafnian-recurrence-obstruction.md)
+[`proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md`](../proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md)
 proves a purely **Boolean** theorem.  Write \(z_c(S)=[\,h_c(S)\ne0\,]\).
 Its system consists of
 
@@ -210,7 +210,7 @@ has a nonzero term.  Every factor of that term is nonzero, and by the
 parity fact \(M\) has at least two crossing edges.  \(\square\)
 
 **Theorem B is vacuous at \(N=6\).**
-[`proofs/six-site-arbitrary-complex-obstruction.md`](../proofs/six-site-arbitrary-complex-obstruction.md),
+[`proofs/partial-results/six-site-arbitrary-complex-obstruction.md`](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md),
 Theorem 1.1, already proves **unconditionally** that no collection of
 complex blocks satisfies \(H_6(A)=\Delta_{6,3}\).  So at \(N=6\)
 Theorem B's hypothesis is empty and it says nothing new; its content is
@@ -512,7 +512,7 @@ them where (E3) would otherwise bite.
 **Proved.**  Lemma 0; Theorem A; the parity fact; Theorem B (live-split
 forcing, at \(N\in\{6,8,10\}\), citing the SAT theorem — and *vacuous*
 at \(N=6\), where
-[`proofs/six-site-arbitrary-complex-obstruction.md`](../proofs/six-site-arbitrary-complex-obstruction.md)
+[`proofs/partial-results/six-site-arbitrary-complex-obstruction.md`](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md)
 Theorem 1.1 already excludes exact sources unconditionally, so the real
 content is at \(N=8,10\)); Lemma E \((*)\), (E1), (E2), (E3); C1 colour
 injectivity; C2 the \(a=\chi_u\) branch; C3 disjoint-bad-pair rigidity;
@@ -565,7 +565,7 @@ Closing that gap is the open work.
 
 **Uniformity in \(N\) is open.**  Theorem B is available only at
 \(N\in\{6,8,10\}\), because that is where the Boolean engine of
-[`proofs/diagonal-hafnian-recurrence-obstruction.md`](../proofs/diagonal-hafnian-recurrence-obstruction.md)
+[`proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md`](../proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md)
 closed.  That note states its own obstacle to induction: a realization at
 larger order does not automatically restrict to a common feasible
 principal set in all three colours.  Nothing here improves that.
@@ -592,7 +592,7 @@ goodness, but it also does not supply it.
 
 1. Live-split existence holds only at \(N\in\{6,8,10\}\), and is
    **vacuous at \(N=6\)**
-   ([`proofs/six-site-arbitrary-complex-obstruction.md`](../proofs/six-site-arbitrary-complex-obstruction.md)
+   ([`proofs/partial-results/six-site-arbitrary-complex-obstruction.md`](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md)
    Theorem 1.1 already excludes exact six-site sources unconditionally).
    Uniformity in \(N\) is open, and this note does not attempt it.
 2. Lemma E and its corollaries are hand proofs.  The checker verifies

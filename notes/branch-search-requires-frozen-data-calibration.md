@@ -43,7 +43,7 @@ it is the entire engine.
 ## 2. Why the h=2 row is the one that matters
 
 At six vertices the answer is already known.
-[`six-site-arbitrary-complex-obstruction.md`](../proofs/six-site-arbitrary-complex-obstruction.md)
+[`six-site-arbitrary-complex-obstruction.md`](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md)
 proves that no six-vertex three-colour GHZ realization exists over arbitrary
 complex matrices, so the h=2 system in the table is **infeasible**, and the
 procedure still sees nothing whatever.

@@ -46,7 +46,7 @@ which prints `[propext, Classical.choice, Quot.sound]`.
 
 - [Cited paper](proofs/krenn-gu-all-orders-paper.pdf) and
   [LaTeX source](proofs/krenn-gu-all-orders-paper.tex).
-- [Written all-orders argument](proofs/krenn-gu-all-orders-two-replica-proof.md).
+- [Written all-orders argument](proofs/two-replica/krenn-gu-all-orders-two-replica-proof.md).
 - [Lean proof chain](formal/all-orders/README.md), from matching coefficients
   through diagonalisation and endpoint identities to the graph contradiction.
 - [Statement](formal/all-orders/Challenge.lean), which copies the upstream Formal Conjectures definitions.
@@ -74,7 +74,7 @@ earlier proof frontier and the scope of each milestone.
 | Location | Contents |
 | --- | --- |
 | [formal/](formal/README.md) | Completed Lean proof, with the statement, the proof, and the registry metadata. |
-| [proofs/](proofs/) | Paper, LaTeX sources, written proofs, and presentation build scripts. |
+| [proofs/](proofs/README.md) | The September paper and its source, supporting material, and earlier notes on partial results. |
 | [explainers/](explainers/README.md) | Illustrated undergraduate guides to the proof and its consequences. |
 | [research/](research/README.md) | Follow-up subprojects, current frontiers, and a shared replay command. |
 | [certification/](certification/) | Frozen historical proof packages, audits, and exact replay records. |

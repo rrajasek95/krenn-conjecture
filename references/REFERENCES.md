@@ -221,7 +221,7 @@ the escape clause "or the amount of these PMs does not allow
 cancellations" — it is not a weighted no-go.
 Consequently `N = 8, d = 3` and `N = 10, d = 3` in the
 monochromatic-edge model are **not** covered by this paper, which is why
-`proofs/diagonal-hafnian-recurrence-obstruction.md` is not subsumed by
+`proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md` is not subsumed by
 it.
 
 **[ChandranGajjala2024]** L. S. Chandran, R. Gajjala, *Graph-theoretic
@@ -335,13 +335,13 @@ means research open.
   field's named next case.
 * `N = 6, d = 3` over `C` in the general model is `eqSystem6_no_solution_d3`,
   also **research open**.  Our
-  `proofs/six-site-arbitrary-complex-obstruction.md` Theorem 1.1 is
+  `proofs/partial-results/six-site-arbitrary-complex-obstruction.md` Theorem 1.1 is
   stated in the general model, so if it holds it settles that case; it is
   under independent verification and is a **claim under review**, not a
   result.
 * In the **monochromatic-edge** model, `N = 8, d = 3` and `N = 10, d = 3`
   are settled by our own
-  `proofs/diagonal-hafnian-recurrence-obstruction.md`, which is why every
+  `proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md`, which is why every
   diagonal-family artifact must carry its model qualifier: without it, a
   reader takes it for an attack on a case we have already closed.
 
@@ -359,8 +359,8 @@ is given as "U." (correct: D., Daniel).
 
 * The **three-one-factors lemma** ([Bogdanov2017], published as
   [ChandranGajjala2026] Thm 1 and [ChandranGajjalaIllickan2024] Thm 1.7)
-  is invoked in `proofs/odd-near-perfect-gadget-obstruction.md`,
-  `proofs/selected-one-factor-cancellation-cycle.md`,
+  is invoked in `proofs/partial-results/odd-near-perfect-gadget-obstruction.md`,
+  `proofs/partial-results/selected-one-factor-cancellation-cycle.md`,
   `notes/finite-obstruction.md`, `notes/binary-entry-minimal-normal-form.md`,
   `notes/dual-rail-padding-obstruction.md`,
   `notes/first-slice-cubic-three-factor-obstruction.md`,
@@ -375,7 +375,7 @@ is given as "U." (correct: D., Daniel).
   `notes/termwise-rank3-cubic-uniqueness.md` (Theorem B), and
   `computations/verify_three_cut_cp_uniqueness_tight_boundary.py`.
   Self-contained proofs of it are given in
-  `proofs/odd-near-perfect-gadget-obstruction.md` and
+  `proofs/partial-results/odd-near-perfect-gadget-obstruction.md` and
   `notes/finite-obstruction.md` §7 (kept because the audit discipline
   requires every consumed statement to be proved or cited to a checked
   source — no priority is claimed for any of them).

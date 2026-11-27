@@ -45,8 +45,8 @@ published coverage of that model, which is `n = 6, d = 3` and
 the open case `N = 8, d = 3` (DeepMind's Lean `eqSystem8_no_solution_d3`)
 is the GENERAL / bicoloured one, in which this theorem is consumed only as
 a lever, through
-[`notes/exact-source-live-split-forcing.md`](../notes/exact-source-live-split-forcing.md).
-See [`references/REFERENCES.md`](../references/REFERENCES.md).
+[`notes/exact-source-live-split-forcing.md`](../../notes/exact-source-live-split-forcing.md).
+See [`references/REFERENCES.md`](../../references/REFERENCES.md).
 
 ## 1. The recurrence shadow
 
@@ -127,7 +127,7 @@ only support, not uniqueness or a nonzero uncancelled full monomial sum.
 
 The checker is
 
-[`computations/verify_diagonal_recurrence_obstruction.py`](../computations/verify_diagonal_recurrence_obstruction.py).
+[`computations/verify_diagonal_recurrence_obstruction.py`](../../computations/verify_diagonal_recurrence_obstruction.py).
 It constructs Tseitin equivalences for (6), encodes the two implications
 following (7), adds every clause (8), and solves every symmetry branch with
 CaDiCaL through PySAT.  Every branch is `UNSAT`.

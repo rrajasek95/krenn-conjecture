@@ -4,7 +4,7 @@ This note separates two logically different parts of the six-site
 low-rank computation.
 
 * The exhaustive result is the lexicographic CEGAR proof in
-  `proofs/low-rank-graph-laurent-obstruction.md`.  Its Boolean formula
+  `proofs/partial-results/low-rank-graph-laurent-obstruction.md`.  Its Boolean formula
   overapproximates every complex support chart, lex leaders retain at least
   one member of every finite relabeling orbit, every learned clause is an
   exact Laurent or cancellation implication, and terminal UNSAT excludes

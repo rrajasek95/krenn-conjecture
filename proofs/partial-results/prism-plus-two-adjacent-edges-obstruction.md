@@ -28,7 +28,7 @@ the complementary six-cycle.
 
 **Proof.**  Vertices `2,4,5` have exactly three allowed neighbors.  The
 cubic-vertex lemma proved in
-`proofs/prism-plus-one-edge-obstruction.md` therefore applies at these three
+`proofs/partial-results/prism-plus-one-edge-obstruction.md` therefore applies at these three
 vertices.  It says that every edge incident to one of them is a nonzero
 same-color rank-one basis edge, and that its three incident colors are
 distinct.  Thus the eight matrices on

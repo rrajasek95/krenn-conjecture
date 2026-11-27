@@ -39,7 +39,7 @@ We use the standard three-one-factors lemma:
 published as Thm 1 of Chandran-Gajjala, arXiv:2202.05562, and in
 multigraph form as Thm 1.7 of Chandran-Gajjala-Illickan,
 arXiv:2407.00303; see
-[`references/REFERENCES.md`](../references/REFERENCES.md).  **No priority
+[`references/REFERENCES.md`](../../references/REFERENCES.md).  **No priority
 is claimed**: the self-contained proof below is given only because the
 audit discipline of this repository requires every consumed statement to
 be either cited to a checked source or proved inside the artifact.
@@ -84,6 +84,6 @@ gives the three one-factors of `K_4`, and there need not be a fourth
 matching.
 
 The finite smoke audit
-[`computations/verify_odd_near_perfect_gadget_obstruction.py`](../computations/verify_odd_near_perfect_gadget_obstruction.py)
+[`computations/verify_odd_near_perfect_gadget_obstruction.py`](../../computations/verify_odd_near_perfect_gadget_obstruction.py)
 enumerates all pairwise edge-disjoint triples at orders five and seven and
 checks both the fourth-matching and singleton-fiber conclusions directly.

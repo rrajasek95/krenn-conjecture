@@ -26,7 +26,7 @@ companion sections of the final document and is not claimed in this part.
 
 <!-- Source: /Users/rishi/krenn_conjecture_agent_prompt.md (task statement);
      conventions fixed as used throughout the workspace, in particular in
-     proofs/six-site-arbitrary-complex-obstruction.md Section 2 and
+     proofs/partial-results/six-site-arbitrary-complex-obstruction.md Section 2 and
      notes/combinatorial-route.md Section 1. -->
 
 ### 1.1 Data
@@ -157,7 +157,7 @@ and every statement below about upper bounds is for even $n$.
 
 ## 2. The decorated-perfect-matching reformulation
 
-<!-- Source: proofs/six-site-arbitrary-complex-obstruction.md Section 2
+<!-- Source: proofs/partial-results/six-site-arbitrary-complex-obstruction.md Section 2
      (audited version, including the palette projection);
      notes/combinatorial-route.md Section 1 (aggregation with converse);
      notes/tensor-route.md Section 1 (hafnian tensor form);
@@ -705,7 +705,7 @@ attained. $\square$
 
 ## 5. Order six
 
-<!-- Source: proofs/six-site-arbitrary-complex-obstruction.md (theorem,
+<!-- Source: proofs/partial-results/six-site-arbitrary-complex-obstruction.md (theorem,
      assembly, and reproducibility boundary); notes/slice-cover.md (one-slice
      covering lemma and forced incident-edge theorem);
      notes/six-site-rank-graph-assembly-audit.md (adversarial assembly audit,
@@ -911,7 +911,7 @@ Theorem 5.1 is therefore reduced to excluding the nineteen types.
 
 ### 5.3 Hand-proved skeleton, part 2: support principles and stratum lemmas
 
-<!-- Source: proofs/six-site-arbitrary-complex-obstruction.md Sections 4-5;
+<!-- Source: proofs/partial-results/six-site-arbitrary-complex-obstruction.md Sections 4-5;
      per-stratum notes cited in the table of Section 5.4. -->
 
 All strata use only the following exact consequences of
@@ -961,7 +961,7 @@ a fixed support torus:
   lattice. In any further mixed fibre, terms are grouped modulo the lattice
   with exact signed multiplicities; a fibre whose class sums leave a single
   nonzero signed class cannot vanish in characteristic zero.
-  <!-- Source: proofs/low-rank-graph-laurent-obstruction.md Section 2. -->
+  <!-- Source: proofs/partial-results/low-rank-graph-laurent-obstruction.md Section 2. -->
 
 For the triangle stratum the hand input is an equality-case rigidity theorem:
 
@@ -972,16 +972,16 @@ For the triangle stratum the hand input is an equality-case rigidity theorem:
   $\kappa:\{01,02,12\}\to\{0,1,2\}$ and nonzero scalars, each $B_{ij}$ is the
   coordinate rank-one matrix on its colour $\kappa(ij)$ — contradicting
   membership of the triangle edges in $F$ (rank $\ne1$).
-  <!-- Source: proofs/exceptional-triangle-obstruction.md Section 1. -->
+  <!-- Source: proofs/partial-results/exceptional-triangle-obstruction.md Section 1. -->
 
 Finally, the strata with $|F|\ge4$ use elementary rank arguments wrapped
 around the exact support enumeration: forced activity of specified defect
 edges, closure of supports under (L1)-rectangles ("two-closed" supports), and
 the observation that a rank-$\ge2$ block all of whose supported $2\times2$
 minors vanish is contradictory.
-<!-- Source: proofs/four-edge-rank-graph-obstruction.md,
-     proofs/five-edge-rank-graph-obstruction.md,
-     proofs/saturated-rank-graph-obstruction.md. -->
+<!-- Source: proofs/partial-results/four-edge-rank-graph-obstruction.md,
+     proofs/partial-results/five-edge-rank-graph-obstruction.md,
+     proofs/partial-results/saturated-rank-graph-obstruction.md. -->
 
 **Soundness convention for the finite certificates.** Every Boolean formula
 below encodes only the necessary conditions (P1)-(P5) plus instances of
@@ -999,12 +999,12 @@ zero blocks, is the subject of the adversarial assembly audit
 
 | Stratum | Types | Closing note | Hand input | Exact certificate |
 |---|---|---|---|---|
-| $f=0$ | $6P_1$ | `proofs/low-rank-graph-laurent-obstruction.md` (as the $6P_1$ chart) and, independently, `notes/rankone-anchor-fibre-cegar.md` | (L2), (L3); for the CEGAR route, the anchor conditions of Theorem 5.4 and nine exact pattern-exclusion identities | $6P_1$ chart of the Laurent bundle (CNF SHA-256 `948e9183…e0126c`), UNSAT by two solvers; independently the orbit CNF/DRUP pair below |
-| $f=1,2,3$, nontriangle | $P_2\sqcup4P_1$; $2P_2\sqcup2P_1$, $P_3\sqcup3P_1$; $3P_2$, $P_3\sqcup P_2\sqcup P_1$, $P_4\sqcup2P_1$ | `proofs/low-rank-graph-laurent-obstruction.md` | (L1)-(L3); unimodular-minor selection of independent binomial relations; parity/sign character | persistent 6,095-record semantic bundle (JSON, SHA-256 `83c4b9…9cb70f0`) whose replay reconstructs every lattice, minor, parity, exact fibre and learned clause; seven canonical CNFs (hashes tabulated in that note), each UNSAT by `cadical195` and by `kissat404` |
-| $f=3$, triangle | $C_3\sqcup3P_1$ | `proofs/exceptional-triangle-obstruction.md` | (L4) rigidity; partition-rank three of $\Delta_{6,3}$ (Lemma 4.2) for the $\le2$-term branch | 32 semantic orbit blocks (3 partition-rank, 29 triangle-rigidity); CNF `computations/exceptional_triangle_support.cnf` with deletion-free DRUP `computations/exceptional_triangle_support.drup` |
-| $f=4$ | five types of Lemma 5.6 | `proofs/four-edge-rank-graph-obstruction.md` | translated-fibre closure; two-closed supports; every supported minor of a forced-active good edge vanishes, contradicting rank $\ge2$ (one type is already support-UNSAT) | `computations/verify_f4_support_obstruction.py` (exact replay; raises unless its closure flag holds) |
-| $f=5$ | $P_6$, $C_3\sqcup P_3$, $C_4\sqcup P_2$, $C_5\sqcup P_1$ | `proofs/five-edge-rank-graph-obstruction.md` | support propagation forcing all 45 entries in $P_6$; free-rectangle minor annihilation; exact cancellation transfers between fibres | `computations/search_f5_support_sat.py`; persistent 504-clause semantic certificate for $C_4\sqcup P_2$ replayed by `computations/certify_f5_c4_p2_transfers.py` (the two disconnected-cycle types are support-UNSAT) |
-| $f=6$ | $C_6$, $C_3\sqcup C_3$ | `proofs/saturated-rank-graph-obstruction.md` | all 54 exceptional entries forced nonzero in $C_6$, then rectangle minors; for $C_3\sqcup C_3$ the zero-or-rank-$\ge2$ relaxation is itself inconsistent, so no separate zero-chord elimination is used | `computations/verify_saturated_rank_graph_obstruction.py` (the $C_3\sqcup C_3$ zero-or-rank-$\ge2$ relaxation is UNSAT on all 134 asymmetric anchor-colour orbits under two SAT backends) |
+| $f=0$ | $6P_1$ | `proofs/partial-results/low-rank-graph-laurent-obstruction.md` (as the $6P_1$ chart) and, independently, `notes/rankone-anchor-fibre-cegar.md` | (L2), (L3); for the CEGAR route, the anchor conditions of Theorem 5.4 and nine exact pattern-exclusion identities | $6P_1$ chart of the Laurent bundle (CNF SHA-256 `948e9183…e0126c`), UNSAT by two solvers; independently the orbit CNF/DRUP pair below |
+| $f=1,2,3$, nontriangle | $P_2\sqcup4P_1$; $2P_2\sqcup2P_1$, $P_3\sqcup3P_1$; $3P_2$, $P_3\sqcup P_2\sqcup P_1$, $P_4\sqcup2P_1$ | `proofs/partial-results/low-rank-graph-laurent-obstruction.md` | (L1)-(L3); unimodular-minor selection of independent binomial relations; parity/sign character | persistent 6,095-record semantic bundle (JSON, SHA-256 `83c4b9…9cb70f0`) whose replay reconstructs every lattice, minor, parity, exact fibre and learned clause; seven canonical CNFs (hashes tabulated in that note), each UNSAT by `cadical195` and by `kissat404` |
+| $f=3$, triangle | $C_3\sqcup3P_1$ | `proofs/partial-results/exceptional-triangle-obstruction.md` | (L4) rigidity; partition-rank three of $\Delta_{6,3}$ (Lemma 4.2) for the $\le2$-term branch | 32 semantic orbit blocks (3 partition-rank, 29 triangle-rigidity); CNF `computations/exceptional_triangle_support.cnf` with deletion-free DRUP `computations/exceptional_triangle_support.drup` |
+| $f=4$ | five types of Lemma 5.6 | `proofs/partial-results/four-edge-rank-graph-obstruction.md` | translated-fibre closure; two-closed supports; every supported minor of a forced-active good edge vanishes, contradicting rank $\ge2$ (one type is already support-UNSAT) | `computations/verify_f4_support_obstruction.py` (exact replay; raises unless its closure flag holds) |
+| $f=5$ | $P_6$, $C_3\sqcup P_3$, $C_4\sqcup P_2$, $C_5\sqcup P_1$ | `proofs/partial-results/five-edge-rank-graph-obstruction.md` | support propagation forcing all 45 entries in $P_6$; free-rectangle minor annihilation; exact cancellation transfers between fibres | `computations/search_f5_support_sat.py`; persistent 504-clause semantic certificate for $C_4\sqcup P_2$ replayed by `computations/certify_f5_c4_p2_transfers.py` (the two disconnected-cycle types are support-UNSAT) |
+| $f=6$ | $C_6$, $C_3\sqcup C_3$ | `proofs/partial-results/saturated-rank-graph-obstruction.md` | all 54 exceptional entries forced nonzero in $C_6$, then rectangle minors; for $C_3\sqcup C_3$ the zero-or-rank-$\ge2$ relaxation is itself inconsistent, so no separate zero-chord elimination is used | `computations/verify_saturated_rank_graph_obstruction.py` (the $C_3\sqcup C_3$ zero-or-rank-$\ge2$ relaxation is UNSAT on all 134 asymmetric anchor-colour orbits under two SAT backends) |
 
 Together these exclude every row of Lemma 5.6, contradicting
 $H_6(A)=\Delta_{6,3}$ and proving Theorem 5.1. $\square$
@@ -1040,7 +1040,7 @@ hashes re-verified against the repository on 2026-07-28):
 `notes/current-proof-audit-and-next-steps.md` Section 3.1 and were recomputed
 from the repository files with `shasum -a 256` on 2026-07-28. The seven
 per-type CNF hashes of the $|F|\le3$ bundle are tabulated in
-`proofs/low-rank-graph-laurent-obstruction.md` Section 5; the $6P_1$ chart's
+`proofs/partial-results/low-rank-graph-laurent-obstruction.md` Section 5; the $6P_1$ chart's
 canonical CNF hash quoted in the table of Section 5.4 above is
 `948e918326dacb9883b69e14ff2abb38e025cf13026661569f29ba8d51e0126c`.)
 
@@ -1215,13 +1215,13 @@ Theorems 3.2, 3.4, 3.6.
 
 | Item here | Workspace source |
 |---|---|
-| Problem statement, conventions | `/Users/rishi/krenn_conjecture_agent_prompt.md`; conventions as fixed in `proofs/six-site-arbitrary-complex-obstruction.md` §2 |
-| Lemma 2.1, Prop. 2.2-2.4 (reformulation, aggregation, converse) | `notes/combinatorial-route.md` §1; `notes/tensor-route.md` §1; `notes/first-lemmas.md` (aggregation); `proofs/six-site-arbitrary-complex-obstruction.md` §2 (audited form) |
-| Lemma 2.5 (tensor identity), Lemma 2.7 (projection) | `notes/tensor-route.md` §1 eq. (3); `proofs/six-site-arbitrary-complex-obstruction.md` §2 (projection paragraph) |
+| Problem statement, conventions | `/Users/rishi/krenn_conjecture_agent_prompt.md`; conventions as fixed in `proofs/partial-results/six-site-arbitrary-complex-obstruction.md` §2 |
+| Lemma 2.1, Prop. 2.2-2.4 (reformulation, aggregation, converse) | `notes/combinatorial-route.md` §1; `notes/tensor-route.md` §1; `notes/first-lemmas.md` (aggregation); `proofs/partial-results/six-site-arbitrary-complex-obstruction.md` §2 (audited form) |
+| Lemma 2.5 (tensor identity), Lemma 2.7 (projection) | `notes/tensor-route.md` §1 eq. (3); `proofs/partial-results/six-site-arbitrary-complex-obstruction.md` §2 (projection paragraph) |
 | Lemma 2.6 (palette saturation) | consequence recorded here; bookkeeping requirement stated in `notes/first-lemmas.md` and audit row "Reduction validity" of `notes/current-proof-audit-and-next-steps.md` |
 | Lower bounds (§3) | constructions credited as proved in `notes/current-proof-audit-and-next-steps.md` §2 (rows $k_{\max}(2)$, $k_{\max}(4)$, $k_{\max}(6)$, "Lower bound two"); even-cycle matching fact also in `notes/binary-entry-minimal-normal-form.md`; full verification written out here |
 | Lemma 4.2 (diagonal partition rank) | `notes/tensor-route.md` §2 (proof), completion flagged by `notes/first-lemmas.md` |
 | Prop. 4.3-4.4, Theorem 4.5 ($n=4$) | `notes/tensor-route.md` §2 eqs. (5)-(7); `notes/first-lemmas.md` "Four-vertex upper bound"; scoping proviso $n\ge4$ added here |
-| Theorem 5.1 and skeleton | `proofs/six-site-arbitrary-complex-obstruction.md`; `notes/slice-cover.md` §§1-2; `notes/six-site-rank-graph-assembly-audit.md` |
-| Stratum notes | `proofs/low-rank-graph-laurent-obstruction.md`, `proofs/exceptional-triangle-obstruction.md`, `proofs/four-edge-rank-graph-obstruction.md`, `proofs/five-edge-rank-graph-obstruction.md`, `proofs/saturated-rank-graph-obstruction.md`, `notes/rankone-anchor-fibre-cegar.md` |
+| Theorem 5.1 and skeleton | `proofs/partial-results/six-site-arbitrary-complex-obstruction.md`; `notes/slice-cover.md` §§1-2; `notes/six-site-rank-graph-assembly-audit.md` |
+| Stratum notes | `proofs/partial-results/low-rank-graph-laurent-obstruction.md`, `proofs/partial-results/exceptional-triangle-obstruction.md`, `proofs/partial-results/four-edge-rank-graph-obstruction.md`, `proofs/partial-results/five-edge-rank-graph-obstruction.md`, `proofs/partial-results/saturated-rank-graph-obstruction.md`, `notes/rankone-anchor-fibre-cegar.md` |
 | Artifact hashes | `notes/current-proof-audit-and-next-steps.md` §3.1, re-verified against `computations/` files |

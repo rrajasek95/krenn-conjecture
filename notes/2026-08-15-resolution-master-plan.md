@@ -1564,7 +1564,7 @@ campaign must absorb:
 H1 (`computations/unaudited-hygiene-h1-2026-08-15/`, unaudited):
 
 1. **A defect in committed spine, found and disposed of**: the
-   Step-5 paragraph of `proofs/odd-near-perfect-gadget-obstruction.md`
+   Step-5 paragraph of `proofs/partial-results/odd-near-perfect-gadget-obstruction.md`
    is a non-sequitur (explicit counterexamples to its parity-class
    descent at N = 8, 16, 24). The THEOREM is true — two other
    committed proofs are sound (both re-verified), H1 added a
@@ -2255,7 +2255,7 @@ resumed on the side-condition theorem + the m=28 gap.
 
 SUPERSESSION-2026-08-20-01 accepted; certified commit 5c43902
 (follow-up 248fb7e records it). Now on the public spine:
-`proofs/eight-site-diagonal-obstruction.md` (dependency ID
+`proofs/partial-results/eight-site-diagonal-obstruction.md` (dependency ID
 N8-DIAGONAL) — no block-diagonal ternary weighting of K_8, over any
 field of any characteristic, has all three constant-word amplitudes
 nonzero and all mixed amplitudes zero; the classical edge-coloured
@@ -2634,7 +2634,7 @@ with P3/P1-doc drafts.
 ## v67 addendum: promotion bundle 1 committed as spine; W31's design lands the frame-disjointness lemma; ff5/ff7 flagged hollow (2026-08-20)
 
 **Committed spine (SUPERSESSION-2026-08-20-02/-03, certified
-commit 32bb834)**: proofs/slice-master-relations.md — the master
+commit 32bb834)**: proofs/partial-results/slice-master-relations.md — the master
 relations, the cofactor identity on the augmented slice matrix,
 and the Q-span bound (all A10-re-derived), with the house checker
 (mandatory core at random non-clean blocks + mutation controls;
@@ -2795,7 +2795,7 @@ Per the user: no separate standalone proof repo. L1's Lean project
 + canonical LRAT artifacts get committed INTO this repo (proposed
 formal/n8-diagonal/, matching the existing formal/ conventions),
 and the FC PR's formal_proof reference points here — one
-provenance chain: proofs/eight-site-diagonal-obstruction.md +
+provenance chain: proofs/partial-results/eight-site-diagonal-obstruction.md +
 computations/certificates/n8_diagonal/ + the Lean subtree, all
 under rrajasek95/krenn-conjecture.
 
@@ -2972,7 +2972,7 @@ W31's tier-A analysis, with two self-caught premise corrections
 — a hafnian needs a PERFECT MATCHING in the half, not an edge:
 6/35 nondegenerate splits per class, uniformly; and an endpoint
 bug in the Lemma-1.1 test fixed by its positive control). The
-committed document proofs/slice-master-relations.md SPLITS
+committed document proofs/partial-results/slice-master-relations.md SPLITS
 cleanly on tier A: **the cofactor identity (Thm 4.1) and Q-span
 bound (Thm 4.3) transfer VERBATIM** (600 random-block tests, 0
 mismatches, mutation fires — on a genuine tier-A (R) template

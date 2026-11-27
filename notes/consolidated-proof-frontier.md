@@ -365,7 +365,7 @@ matching equation as
 Lean `eqSystem8_no_solution_d3`, research open).  The
 MONOCHROMATIC-EDGE restriction — \(A_{uv}\) diagonal — is a strict
 special case in which \(N=8,d=3\) and \(N=10,d=3\) are already closed by
-[`proofs/diagonal-hafnian-recurrence-obstruction.md`](../proofs/diagonal-hafnian-recurrence-obstruction.md);
+[`proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md`](../proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md);
 diagonal results are consumed here only as necessary conditions on the
 diagonal shadow.  See
 [`references/REFERENCES.md`](../references/REFERENCES.md).
@@ -396,7 +396,7 @@ with the independently audited
 The fourth arrow is the
 [exact clean-pair descent](clean-pair-cap-exact-descent-target.md), and the
 last arrow uses the
-[arbitrary-complex six-site obstruction](../proofs/six-site-arbitrary-complex-obstruction.md).
+[arbitrary-complex six-site obstruction](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md).
 After each descent one makes the same lexicographic choice at the new order
 before applying curvature selection again; equivalently, the conditional
 resolution may be phrased as a minimal-order contradiction.

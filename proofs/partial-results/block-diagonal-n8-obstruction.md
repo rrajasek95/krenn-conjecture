@@ -212,7 +212,7 @@ Either conclusion contradicts (2), whose Schmidt rank across every
 nontrivial cut is two.
 
 The checker
-[`computations/verify_block_diagonal_type_obstruction.py`](../computations/verify_block_diagonal_type_obstruction.py)
+[`computations/verify_block_diagonal_type_obstruction.py`](../../computations/verify_block_diagonal_type_obstruction.py)
 performs the following exhaustive audit using only integer set operations,
 union-find, and rational Gaussian elimination.
 

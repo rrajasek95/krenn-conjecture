@@ -47,7 +47,7 @@ with an unused repo theorem as its engine.
    Prove: in an exact ternary source, a crossing pair of a live split
    is good (bad-pair graph is 4-degenerate — counting room exists).
    Engine: the UNUSED proved theorem
-   proofs/diagonal-hafnian-recurrence-obstruction.md + Lemma 0
+   proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md + Lemma 0
    (haf(W_c) = 1 unconditionally) + Theorems A/B (live splits force
    >= 2 off-diagonal cells on a common crossing matching at
    N in {6,8,10}).  K_4 has zero live splits — boundary exactly right.
@@ -190,7 +190,7 @@ spec (chart-odd partner needed for exactly -I_5).
 PROVED (hand proofs + exact verification): Lemma 0 (haf(W_c) = 1 for
 exact sources); Theorem A (split identity + >= 2 crossing edges by
 parity); live-split existence at N in {6,8,10} (via the previously
-unused proofs/diagonal-hafnian-recurrence-obstruction.md; its checker
+unused proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md; its checker
 re-run VERIFIED at n=6,8) => every exact ternary source at those orders
 has >= 2 forced off-diagonal cells on a common crossing matching;
 the ESSENTIALITY STRUCTURE LEMMA (E1: vanishing rows, E2: scaled unit
@@ -2098,7 +2098,7 @@ D=6 is solved), plus the R, Z and {-1,0,1} analogues at N=6,8,10.
    DETERMINED FROM THE COMMITTED ARTIFACT, not assumed.
 
    ANSWERED (coordinator, primary sources):
-   * proofs/six-site-arbitrary-complex-obstruction.md Theorem 1.1
+   * proofs/partial-results/six-site-arbitrary-complex-obstruction.md Theorem 1.1
      reads: "There is no collection of complex matrices A_uv" with
      A_uv in V_u (x) V_v an ARBITRARY endpoint-ordered 3x3 complex
      matrix, such that H_6(A) = Delta_{6,3}; and sec. 2 states "no
@@ -2206,7 +2206,7 @@ ACTION 1 DONE + THREE FURTHER FINDINGS (scratch attrib/):
   (multigraphs excluded).  No priority claimed.
 * INTERNAL REDUNDANCY (the bigger embarrassment): Theorem B was
   ALREADY PROVED IN THIS REPO in the stronger multigraph form
-  BEFORE 364ccab — proofs/odd-near-perfect-gadget-obstruction.md:33
+  BEFORE 364ccab — proofs/partial-results/odd-near-perfect-gadget-obstruction.md:33
   ("the standard three-one-factors lemma") and
   notes/finite-obstruction.md:446-464 (same parity/interlacing
   argument), and it is invoked as "standard" in ~16 committed
@@ -2227,7 +2227,7 @@ attrib/model-pinning-draft.md):
   (i,j) with the u>v transpose, and off-diagonal cells are actually
   populated in the guards.
 * MONOCHROMATIC-EDGE (diagonal) artifacts:
-  proofs/diagonal-hafnian-recurrence-obstruction.md (hypothesis is
+  proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md (hypothesis is
   literally "diagonal aggregate edge matrices"), termwise Theorems
   A/C + the stall, and the pencil guard.  The pencil form is a
   monochromatic-edge object.

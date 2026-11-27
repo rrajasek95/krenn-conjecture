@@ -104,7 +104,8 @@ exactly `r` edges across `X|Y`.
 If every cross block in (7) is multiplied by an indeterminate `t`, then
 
 \[
- H_D(t)=\sum_{\substack{r\ge1\\r\ {m odd}}}t^rH_D^{(r)},
+ H_D(t)=\sum_{\substack{r\ge1\\r\ {
+m odd}}}t^rH_D^{(r)},
  \qquad
  K\mathbin{\lrcorner}\bigl(H_P(A)\otimes H_Q(B)\bigr)
                          =[t]H_D(t).                      \tag{9}
@@ -114,7 +115,8 @@ In particular, the canonical effective source at `t=1` is an exact gluing
 if and only if
 
 \[
-                    \sum_{r\ge3,\ r\ {m odd}}H_D^{(r)}=0. \tag{10}
+                    \sum_{r\ge3,\ r\ {
+m odd}}H_D^{(r)}=0. \tag{10}
 \]
 
 **Proof.**  Expand both tensors at their distinguished vertices:
@@ -281,7 +283,7 @@ three pure coefficients nonzero removes the contaminant.
 This is a genuine failure of closure of the image class, rather than only a
 failure of the canonical blocks.  The established arbitrary-matrix
 six-site theorem in
-[`../proofs/low-rank-graph-laurent-obstruction.md`](../proofs/low-rank-graph-laurent-obstruction.md)
+[`../proofs/low-rank-graph-laurent-obstruction.md`](../proofs/partial-results/low-rank-graph-laurent-obstruction.md)
 says that the contracted tensor `Delta_(6,3)` in (24) has no aggregate
 six-site preimage at all.
 

@@ -93,7 +93,7 @@ Thus (R) contains precisely the nonzero rank-one matrices, while (F)
 contains both zero matrices and matrices of rank at least two.
 
 The forced incident-edge theorem of
-[`slice-cover.md`](../notes/slice-cover.md) applies at every ordered
+[`slice-cover.md`](../../notes/slice-cover.md) applies at every ordered
 vertex/color pair.  It says that for every (v) and (c\in\{0,1,2\})
 there is an active incident pair (vu) of rank one whose factor at (u)
 is a nonzero multiple of (e_c).  The three witnesses at a fixed (v)
@@ -213,7 +213,7 @@ only the two translated-fiber implications stated above.
 [`saturated-rank-graph-obstruction.md`](saturated-rank-graph-obstruction.md)
 excludes both (|F|=6) types.  Both arguments start from a strengthening of
 (5) that is proved by the defect budget of
-[`six-vertex-rank-graph.md`](../notes/six-vertex-rank-graph.md).  Orient an
+[`six-vertex-rank-graph.md`](../../notes/six-vertex-rank-graph.md).  Orient an
 incidence at (v) across (vu) and call it a *defect* when the factor at the
 opposite endpoint (u) is noncoordinate.  The forced incident-edge theorem
 supplies three coordinate outgoing incidences of distinct colors at every
@@ -298,7 +298,7 @@ CNF; `certify_exceptional_triangle_obstruction.py` replays the resulting
 32-block semantic certificate.
 
 The forced-anchor step is proved by hand in
-[`slice-cover.md`](../notes/slice-cover.md), and nothing in Theorem 1.1
+[`slice-cover.md`](../../notes/slice-cover.md), and nothing in Theorem 1.1
 depends on a machine check of it.  Because that proof is field-independent,
 its three-term step admits an exhaustive confirmation over small finite
 fields, which is a separate supplementary run:

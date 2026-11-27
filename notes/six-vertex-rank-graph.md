@@ -13,7 +13,7 @@ The combination gives a useful finite classification near the extremal
 rank pattern, but it does **not** by itself give a contradiction.  Section 5
 gives exact local models witnessing that limitation.  The subsequent use of
 the full coefficient-support equations in
-`proofs/saturated-rank-graph-obstruction.md` rules out both saturated
+`proofs/partial-results/saturated-rank-graph-obstruction.md` rules out both saturated
 `|F|=6` cases completely.
 
 ## 1. Rank-one graph, defects, and a global budget
@@ -318,6 +318,6 @@ all-rank-two residual locus in (11) is also nonempty.
 
 These examples satisfy only the two local necessary conditions, not the
 matching-tensor identity.  The full coefficient-support audit in
-`proofs/saturated-rank-graph-obstruction.md` supplies the missing global
+`proofs/partial-results/saturated-rank-graph-obstruction.md` supplies the missing global
 information and proves that neither saturated pattern can occur in an exact
 realization.  Thus every remaining putative solution has `|F|<=5`.

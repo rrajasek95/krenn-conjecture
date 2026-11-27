@@ -85,7 +85,7 @@ Equation (3) therefore gives
 \]
 
 Equations (4)--(5) are exactly the hypotheses of
-`proofs/diagonal-hafnian-recurrence-obstruction.md`.  Its N=8 checker has
+`proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md`.  Its N=8 checker has
 2,988 variables and 23,844 base clauses.  Exhaustive matching-symmetry
 reduction gives nine branches, all UNSAT.
 

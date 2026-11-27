@@ -192,7 +192,7 @@ The theorem reduces the characteristic-two question uniformly, but a
 field-independent six-vertex obstruction is still required.  It cannot be
 quoted without audit from the existing complex proof.  In particular, the
 residual one-exceptional-edge argument in
-`proofs/one-exceptional-edge-obstruction.md` ends in `2r=0` and therefore
+`proofs/partial-results/one-exceptional-edge-obstruction.md` ends in `2r=0` and therefore
 does not survive verbatim.
 
 There is nevertheless a separate mod-two obstruction on each of the two

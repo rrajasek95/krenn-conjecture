@@ -605,7 +605,7 @@ on all 64 cases and all 13 orbit representatives
 sizes `726` variables, `1734` clauses), and every one of the 64 proofs is
 drat-trim verified (`results_a9_06_drat.json`, `n6_k4_all`). This is a
 re-derivation of something already committed: the six-site theorem
-(`proofs/six-site-arbitrary-complex-obstruction.md`, Theorem 1.1) forbids an
+(`proofs/partial-results/six-site-arbitrary-complex-obstruction.md`, Theorem 1.1) forbids an
 exact ternary source on six sites with **arbitrary** complex endpoint-ordered
 matrices, of which the block-diagonal ones are a special case. It is reported
 here not as a new result but as the **calibration of the machine on a case
@@ -1065,7 +1065,7 @@ novelty is claimed against any of it (hazard-ledger item 10).
   (`formal-conjectures` PR #4610): a complete formal proof of the normalized
   `(6,3)` fibre over `C`, developed concurrently and independently. This
   repository's six-site theorem
-  (`proofs/six-site-arbitrary-complex-obstruction.md`) keeps the
+  (`proofs/partial-results/six-site-arbitrary-complex-obstruction.md`) keeps the
   palette-uniform general statement, and the two censuses are genuinely
   different decompositions — corroboration, not duplication. The solver-free
   `D <= N-2` anchor lemma of PR #4661 subsumes both projects' forced-column
@@ -1081,7 +1081,7 @@ is either in that list or is the concurrent work named in `README.md`;
 Theorem 1.2 refutes at `N = 8`.
 
 Within this repository, the six-site theorem
-(`proofs/six-site-arbitrary-complex-obstruction.md`) is the general-bicoloured
+(`proofs/partial-results/six-site-arbitrary-complex-obstruction.md`) is the general-bicoloured
 statement at `N = 6`; the present theorem is the block-diagonal statement at
 `N = 8`. They are the two ends of the same programme's current reach, and the
 gap between them — general bicoloured at `N = 8` — is the open case.

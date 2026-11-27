@@ -316,7 +316,7 @@ a Hamilton cycle `C` in that complement.  Split its alternating edges into
 These are five pairwise edge-disjoint perfect matchings satisfying Theorem
 7.1.  At `n=6`, take `C=C_6` and let `D` be its triangular-prism complement;
 the full-matrix chart is the exact saturated obstruction already proved in
-`proofs/saturated-rank-graph-obstruction.md`.
+`proofs/partial-results/saturated-rank-graph-obstruction.md`.
 
 Thus the balanced Boolean countermodel can be chosen, uniformly in every
 even order, so that its **entire arbitrary full-matrix chart** is excluded

@@ -1,6 +1,6 @@
 # An all-orders two-replica proof of the complex weighted Krenn–Gu conjecture
 
-**Read the [cited research PDF](krenn-gu-all-orders-paper.pdf) for reliable equation layout and full references.**
+**Read the [cited research PDF](../krenn-gu-all-orders-paper.pdf) for reliable equation layout and full references.**
 
 [Earlier PDF](krenn-gu-all-orders-two-replica.pdf) · [LaTeX source](krenn-gu-all-orders-two-replica.tex) · [Audited source](krenn-gu-all-orders-two-replica-proof.md)
 
@@ -9,7 +9,7 @@ This document gives the entire argument, including the earlier reflection and
 diagonal-reduction steps. Full Lean formalization and external peer review
 remain pending. It is a typeset presentation of the unchanged audited Markdown
 source, which retains its original review header. See the
-[current review record](../notes/all-orders-two-replica-review-2026-09-26.md)
+[current review record](../../notes/all-orders-two-replica-review-2026-09-26.md)
 for the internal audits and present status.
 
 ## 1. Statement and algebraic model

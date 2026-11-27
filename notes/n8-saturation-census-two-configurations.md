@@ -228,7 +228,7 @@ vacuously on an emptied census), and requires that at \(N=10\)
 **every** shape has a dangerous configuration — the reduction below is
 \(N=8\)-specific and the artifact refuses to overstate it.  \(N=6\) is
 vacuous for the conjecture
-([`proofs/six-site-arbitrary-complex-obstruction.md`](../proofs/six-site-arbitrary-complex-obstruction.md),
+([`proofs/partial-results/six-site-arbitrary-complex-obstruction.md`](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md),
 cited, not re-run) but not for consistency: the stall guard lives
 there (§6).
 

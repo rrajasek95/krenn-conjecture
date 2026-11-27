@@ -1,7 +1,7 @@
 # Correction: the Step-5 paragraph of the odd-near-perfect gadget proof (2026-08-15)
 
 **Affected file (byte-frozen canonical, not edited):**
-`proofs/odd-near-perfect-gadget-obstruction.md`, lines 56-58.
+`proofs/partial-results/odd-near-perfect-gadget-obstruction.md`, lines 56-58.
 
 **Defect (found by hygiene audit H1,
 `computations/unaudited-hygiene-h1-2026-08-15/`).** The paragraph

@@ -181,7 +181,7 @@ Expansion at the new site and (16) give
 \]
 
 This contradicts
-[`the arbitrary-complex six-site obstruction`](../proofs/six-site-arbitrary-complex-obstruction.md),
+[`the arbitrary-complex six-site obstruction`](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md),
 which permits completely arbitrary endpoint-ordered complex matrices,
 including the matrices (17).  This proves Theorem 1.1.  Combining (5)
 with (12) proves (7).  Notice that ternarity is essential: binary six-site

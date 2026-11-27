@@ -107,7 +107,7 @@ would imply a six-site **transverse Pfaffian** realization of
 
 The conclusion is signed.  In (8), the fifteen matching terms carry their
 Pfaffian permutation signs.  The arbitrary-complex six-site theorem proved
-in `proofs/low-rank-graph-laurent-obstruction.md` concerns the unsigned
+in `proofs/partial-results/low-rank-graph-laurent-obstruction.md` concerns the unsigned
 hafnian sum and therefore cannot be substituted at this point.
 
 ## 2. The six-site sign holonomy cannot be gauged away

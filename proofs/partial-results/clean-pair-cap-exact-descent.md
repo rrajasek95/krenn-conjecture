@@ -68,7 +68,7 @@ target coefficient is one.
 ## Verification
 
 The independent checker
-[`verify_clean_pair_cap_exact_descent_symbolic.py`](../computations/verify_clean_pair_cap_exact_descent_symbolic.py)
+[`verify_clean_pair_cap_exact_descent_symbolic.py`](../../computations/verify_clean_pair_cap_exact_descent_symbolic.py)
 does two things not covered by the older lightweight ledger:
 
 - it expands every one of the `3^6` boundary words at `N=8` and compares
@@ -85,10 +85,10 @@ python3 -I -S computations/verify_clean_pair_cap_exact_descent_symbolic.py
 ```
 
 The separate checker
-[`audit_clean_pair_cap_exact_descent_independent.py`](../computations/audit_clean_pair_cap_exact_descent_independent.py)
+[`audit_clean_pair_cap_exact_descent_independent.py`](../../computations/audit_clean_pair_cap_exact_descent_independent.py)
 rebuilds the cap partition, factorial cancellation, endpoint ordering,
 one-site normalization, and decorated lift from scratch. Its report is
-[`clean-pair-cap-exact-descent-independent-audit.md`](../notes/clean-pair-cap-exact-descent-independent-audit.md).
+[`clean-pair-cap-exact-descent-independent-audit.md`](../../notes/clean-pair-cap-exact-descent-independent-audit.md).
 The theorem is therefore status `[P]`.
 
 Frozen ledger SHA-256:

@@ -1,15 +1,14 @@
 # All-orders proof: reading and rebuilding
 
-**Read the [cited research manuscript (PDF)](krenn-gu-all-orders-paper.pdf).**
+**Read the [cited research manuscript (PDF)](../krenn-gu-all-orders-paper.pdf).**
 This is the preferred reading version; GitHub's math preview can distort
 numbered equations.
 
-- [Manuscript LaTeX source](krenn-gu-all-orders-paper.tex)
+- [Manuscript LaTeX source](../krenn-gu-all-orders-paper.tex)
 - [Frozen written proof](krenn-gu-all-orders-two-replica-proof.md)
 - [Presentation reviews, scores and revision responses](reviews/2026-09-26/README.md)
-- [Earlier mathematical review record](../notes/all-orders-two-replica-review-2026-09-26.md)
-- [Complete Lean formalization](../formal/all-orders/README.md)
-- [Exact upstream theorem and real-weight corollaries](../formal/upstream-adapter/README.md)
+- [Earlier mathematical review record](../../notes/all-orders-two-replica-review-2026-09-26.md)
+- [Complete Lean formalization](../../formal/all-orders/README.md)
 - [Earlier eight-page presentation](krenn-gu-all-orders-two-replica.pdf)
 
 The opening explains cancellation through a worked graph example, states the

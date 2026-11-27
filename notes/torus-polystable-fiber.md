@@ -257,7 +257,7 @@ cubic complement.  This is exactly the saturated `F=C_6` support chart.
 Every triangle also contains a basis edge, so the coordinate-torus-zero
 condition is vacuous on this model.  That chart is eliminated only after
 using numerical binomial relations among four coefficient fibers: the free
-rectangles in `proofs/saturated-rank-graph-obstruction.md` force every
+rectangles in `proofs/partial-results/saturated-rank-graph-obstruction.md` force every
 `2 by 2` minor of a cycle matrix to vanish.  Proposition 4.1 shows that
 closed-orbit balance, forced anchors, rank witnesses, and the
 constant-nonempty/mixed-no-singleton support rules cannot replace that
@@ -272,7 +272,7 @@ Robust clean coloring rectangles then force every `2 by 2` minor of each
 universal-cycle matrix to vanish, reducing arbitrary full matrices to the
 rank-one argument; activating one anchor chord finally leaves a single
 nonzero mixed monomial.  The uniform proof is
-`proofs/uniform-five-factor-toric-obstruction.md`.  It shows exactly why the
+`proofs/partial-results/uniform-five-factor-toric-obstruction.md`.  It shows exactly why the
 Boolean and moment-map conditions miss the contradiction, while isolating
 the remaining global gap: an arbitrary balanced support may have additional
 edges contributing to all of these clean fibers.

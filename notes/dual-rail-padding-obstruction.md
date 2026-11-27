@@ -69,7 +69,7 @@ coefficient is nonzero and cannot cancel.  This contradicts the target.
 `QED`
 
 This is the selected-factor cancellation-cycle theorem in
-`proofs/selected-one-factor-cancellation-cycle.md`, specialized to an
+`proofs/partial-results/selected-one-factor-cancellation-cycle.md`, specialized to an
 injective local code.  Adding dummy **vertices** merely enlarges `V`: all
 of them are output parties in Krenn's problem, so the same three selected
 one-factors and the same fourth-matching argument apply.

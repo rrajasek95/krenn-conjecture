@@ -1,7 +1,7 @@
 # Manuscript review and revision record — 2026-09-26
 
-Read the [revised paper](../../krenn-gu-all-orders-paper.pdf), or its
-[LaTeX source](../../krenn-gu-all-orders-paper.tex). The final presentation has
+Read the [revised paper](../../../krenn-gu-all-orders-paper.pdf), or its
+[LaTeX source](../../../krenn-gu-all-orders-paper.tex). The final presentation has
 22 pages, three figures, sixteen cited references, one named definition,
 three theorems, eight lemmas, and three corollaries.
 

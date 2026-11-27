@@ -22,7 +22,7 @@ the **MONOCHROMATIC-EDGE model**, i.e. \(A_{uv}\) diagonal with
 themselves constrain bicoloured sources.  In particular this is *not* an
 attack on the open case: in the monochromatic-edge model \(N=8,d=3\) and
 \(N=10,d=3\) are already closed by
-[`proofs/diagonal-hafnian-recurrence-obstruction.md`](../proofs/diagonal-hafnian-recurrence-obstruction.md).
+[`proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md`](../proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md).
 The open case is the GENERAL / bicoloured one (DeepMind's Lean
 `eqSystem8_no_solution_d3`, research open), in which the results below
 enter only as a lever, through
@@ -30,7 +30,7 @@ enter only as a lever, through
 See [`references/REFERENCES.md`](../references/REFERENCES.md).
 
 All conventions are those of
-[`proofs/diagonal-hafnian-recurrence-obstruction.md`](../proofs/diagonal-hafnian-recurrence-obstruction.md):
+[`proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md`](../proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md):
 \(V\) is a vertex set of even size \(n=2k\), \(W_0,W_1,W_2\) are
 symmetric zero-diagonal scalar edge matrices over a field,
 \(h_r(S)=\operatorname{haf}W_r[S]\) with \(h_r(\varnothing)=1\), and a
@@ -157,7 +157,7 @@ with
 \]
 
 This is exactly the system (2) of
-[`proofs/diagonal-hafnian-recurrence-obstruction.md`](../proofs/diagonal-hafnian-recurrence-obstruction.md),
+[`proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md`](../proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md),
 i.e. what a diagonal aggregate realization forces after its harmless
 normalizations.
 
@@ -225,7 +225,7 @@ which \(P\) can hold while \(T\) fails.
 * \(k=2\): \(T(2)\) **is** soluble — the three one-factors of \(K_4\);
   the census of §5 proves those are its only \(0/1\) solutions.
 * \(k=3,4,5\): insoluble, by the theorem of
-  [`proofs/diagonal-hafnian-recurrence-obstruction.md`](../proofs/diagonal-hafnian-recurrence-obstruction.md)
+  [`proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md`](../proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md)
   (cited; the \(n=6\) branch is re-run here as a cross-check of the
   encoder, the rest is not).
 * \(k\ge6\): **open**.
@@ -459,7 +459,7 @@ and `matching_of_cycle_type` are imported from
 and in the unrestricted mode the produced CNF is required to be
 **clause for clause identical** to that module's own, with the counts
 published in
-[`proofs/diagonal-hafnian-recurrence-obstruction.md`](../proofs/diagonal-hafnian-recurrence-obstruction.md)
+[`proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md`](../proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md)
 (\(n=6\): \(411\) variables, \(2\,904\) clauses, \(5\) branches;
 \(n=8\): \(2\,988\) variables, \(23\,844\) clauses, \(9\) branches).
 Symmetry breaking is the committed one, unchanged.

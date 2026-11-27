@@ -13,7 +13,7 @@ five graph types are
 The checker `computations/verify_f4_support_obstruction.py` excludes all
 five.  It uses the global arbitrary-factor support formula and the exact
 cancellation transfers proved in
-`proofs/five-edge-rank-graph-obstruction.md`; this note isolates the one new
+`proofs/partial-results/five-edge-rank-graph-obstruction.md`; this note isolates the one new
 algebraic step.
 
 ## 1. Support closure and coefficient rectangles

@@ -389,7 +389,7 @@ rank and minimality alone.
 ## 5. Combining cubic-vertex rigidity with cancellation mates
 
 The cubic-vertex lemma in
-`proofs/prism-plus-one-edge-obstruction.md` says that if a vertex of a
+`proofs/partial-results/prism-plus-one-edge-obstruction.md` says that if a vertex of a
 putative $q=3$ realization has exactly three support neighbors, its three
 incident matrices are nonzero same-color basis tensors in three distinct
 colors.
