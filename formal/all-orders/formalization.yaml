@@ -3,28 +3,44 @@ version: v0.4
 project:
   name: "Krenn–Gu conjecture on monochromatic quantum graphs: no complex solution for even N ≥ 6 and D ≥ 3"
   description: >-
-    A Lean 4 proof of the complex weighted form of the Krenn–Gu conjecture on
-    monochromatic quantum graphs, for every even number of vertices N ≥ 6 and
-    every number of colours D ≥ 3. A weighting assigns a complex number to every
-    edge of the complete graph K_N together with a colour at each endpoint. The
-    equation system asks that the weighted sum over perfect matchings inducing a
-    given vertex colouring equal 1 for each of the D constant colourings and 0
-    for every other colouring. The theorem
-    `MonochromaticQuantumGraph.eqSystem_no_solution_ge6_ge3` states that no such
-    weighting exists. The weights are arbitrary complex numbers: no positivity,
-    reality, symmetry in the endpoint colours, sparsity, or genericity is
-    assumed. In quantum optics the statement says that probabilistic photon-pair
-    sources and linear optics, without further resources, cannot produce a GHZ
-    state of local dimension three or more on six or more photons. The
-    definitions and the statement are those of the Formal Conjectures file
-    `FormalConjectures/Paper/MonochromaticQuantumGraph.lean`, copied into the
-    Challenge so that it imports only Mathlib. The proof reduces to three
-    colours, represents matching sums by formal Wick pairings on two copies of
-    the pairing table, uses the resulting orthogonal symmetry to show that every
-    contributing edge has equal endpoint colours and that each colour class is a
-    single perfect matching, and concludes with an alternating-cycle obstruction
-    for three perfect matchings. The proof uses only the axioms `propext`,
-    `Classical.choice` and `Quot.sound`.
+    Krenn, Gu and Zeilinger (Physical Review Letters 119, 240403, 2017) showed
+    that an experiment built from probabilistic photon-pair sources and linear
+    optics corresponds to an edge-weighted graph: vertices are output paths,
+    edges are pair sources, the colour at each end of an edge is the mode of
+    the photon sent to that path, and each perfect matching is one way for
+    every detector to click. A matching gives every vertex the colour of its
+    edge at that vertex, the "inherited vertex colouring" of Krenn's problem
+    statement, and the amplitude of a vertex colouring is the sum, over the
+    perfect matchings inheriting it, of the product of their complex edge
+    weights. Gu, Erhard, Zeilinger and Krenn (PNAS 116, 4147, 2019) develop
+    this weighted interference picture. The experiment produces a
+    D-dimensional GHZ state on N photons exactly when each of the D constant
+    colourings has amplitude 1 and every other colouring has amplitude 0.
+    Krenn, Gu and Soltész ask whether such a graph exists (arXiv:1902.06023,
+    Question 1); the conjecture, known as the Krenn–Gu conjecture, is that it
+    does not once N ≥ 6 and D ≥ 3. The four-vertex graph K_4 with three
+    colours is the one exception among larger dimensions and is why the bound
+    on N is needed. This formalisation proves the conjecture in full: for
+    every even N ≥ 6 and every D ≥ 3, no assignment of complex weights to the
+    endpoint-coloured edges of K_N satisfies these equations. This is the
+    normalised condition of Chandran, Gajjala and Illickan (MFCS 2024,
+    Sections 1.1 and 1.4), who proved the conjecture when the underlying graph
+    has vertex connectivity at most two or maximum degree at most three;
+    Cervera-Lierta, Krenn and Aspuru-Guzik (Quantum 6, 836, 2022) had excluded
+    the cases (N, D) = (6, 3) and (8, 4) for edges with equal endpoint colours.
+    Here the weights are arbitrary complex numbers and the two ends of an edge
+    may carry different colours; no sparsity, positivity or symmetry is
+    assumed, and a weight on K_N stands for the total weight of any parallel
+    edges with the same endpoint colours. Physically, photon-pair sources and
+    linear optics without further resources cannot produce a GHZ state of
+    local dimension three or more on six or more photons. The Lean statement
+    `MonochromaticQuantumGraph.eqSystem_no_solution_ge6_ge3` and its
+    definitions are those of the Formal Conjectures file
+    `FormalConjectures/Paper/MonochromaticQuantumGraph.lean`. The proof shows
+    that the equations force every edge with nonzero weight to have equal
+    endpoint colours and each colour class to be a single perfect matching,
+    and then applies Bogdanov's obstruction for three such matchings. It uses
+    only the axioms `propext`, `Classical.choice` and `Quot.sound`.
   authors:
     - Rishi Rajasekaran
   responsible_maintainers:
@@ -83,14 +99,34 @@ sources:
     relationship: background
     authors: [Mario Krenn, Xuemei Gu, Anton Zeilinger]
     doi: 10.1103/PhysRevLett.119.240403
-    note: Introduces the correspondence between photon-pair experiments and weighted edge-coloured graphs.
+    note: Introduces the correspondence between photon-pair experiments and edge-coloured graphs, and the GHZ question.
   - title: "Questions on the Structure of Perfect Matchings inspired by Quantum Physics"
     type: paper
     relationship: background
     authors: [Mario Krenn, Xuemei Gu, Dániel Soltész]
     arxiv: "1902.06023"
     doi: 10.5592/CO/CCD.2018.05
-    note: States the conjecture in graph-theoretic form.
+    note: Question 1 states the weighted, endpoint-coloured existence question in graph-theoretic form.
+  - title: "Quantum experiments and graphs II: Quantum interference, computation, and state generation"
+    type: paper
+    relationship: background
+    authors: [Xuemei Gu, Manuel Erhard, Anton Zeilinger, Mario Krenn]
+    doi: 10.1073/pnas.1815884116
+    note: Develops the weighted interference formulation, with complex edge weights.
+  - title: "Inherited vertex coloring of graphs"
+    type: web discussion
+    relationship: background
+    authors: [Mario Krenn]
+    url: https://mariokrenn.wordpress.com/graph-theory-question/
+    note: Krenn's own statement of the problem and record of progress on it.
+  - title: "Design of quantum optical experiments with logic artificial intelligence"
+    type: paper
+    relationship: background
+    authors: [Alba Cervera-Lierta, Mario Krenn, Alán Aspuru-Guzik]
+    doi: 10.22331/q-2022-10-13-836
+    note: >-
+      Section 2 restates the question; SAT exclusions at (N, D) = (6, 3) and
+      (8, 4) under the assumption that each edge has equal endpoint colours.
   - title: "Answer to 'Graphs with only disjoint perfect matchings'"
     type: web discussion
     relationship: other
