@@ -436,3 +436,12 @@ The existing blind full-tensor search failure is not resolved by the
 measurement-count theorem. All-orders nondefectivity of the difference
 cone, which would make the uniform `2d_X` threshold sharp at every order,
 also remains unproved here.
+
+A subsequent [controlled-amplitude protocol](controlled-amplitude-source-recovery-2026-09-27.md)
+gives a fixed probe list and a global rational inverse at every order
+from four onward, with exact blind reconstructions through eleven sites.
+It assumes an additional control that scales the means while preserving
+the covariance, and measures several amplitudes. Its quadratic probe list
+uses cubically many scalar data across the sweep and also recovers the
+shared observed mean space. It does not resolve the fixed-observation
+compressed inverse posed above.

@@ -61,6 +61,7 @@ separate from the Lean-verified exact theorem.
 | Validated numerical correction output | Certify stored binary64 parameter values by exact matching evaluation and preconditioned normal residuals. The selected shared-source output is within `4.29e-16` of the exact fixed point, with global source error `4.31e-12` and mean-space angle sine `1.39e-11`. | [Output theorem and limitations](../../notes/validated-source-correction-2026-09-27.md), [numerical proposal and exact acceptance](../../computations/matching-tensor-recovery-2026-09-26/validated_source_correction.py), [full-chain replay](../../computations/matching-tensor-recovery-2026-09-26/verify_validated_source_correction.py), [certificate](../../computations/matching-tensor-recovery-2026-09-26/validated-source-correction-certificate.json) |
 | Full-source local stability | Bound finite errors in all means and edge parameters, prove a local correction iteration converges, and control the observed mean span. Shared covariance information adds even with unknown means. | [Theorems and limits](../../notes/full-source-local-stability-2026-09-27.md), [certificate generator](../../computations/matching-tensor-recovery-2026-09-26/source_local_stability.py), [independent replay](../../computations/matching-tensor-recovery-2026-09-26/verify_source_local_stability.py), [exact witnesses](../../computations/matching-tensor-recovery-2026-09-26/source-local-stability-certificate.json) |
 | Products of local scalar measurements | Apply established structured-measurement theory to identify generic sources from `d+1` scalar data, where `d` is the source dimension; certify local source rank and finite noise bounds through eleven sites without constructing full tensors. | [Measurement counts, attribution, and limits](../../notes/product-measurement-source-recovery-2026-09-27.md), [direct scalar computation](../../computations/matching-tensor-recovery-2026-09-26/product_measurements.py), [independent replay](../../computations/matching-tensor-recovery-2026-09-26/verify_product_measurements.py), [certificate](../../computations/matching-tensor-recovery-2026-09-26/product-measurement-certificate.json) |
+| Controlled mean-amplitude recovery | A fixed quadratic probe list across linearly many amplitudes recovers generic means and edges at every order at least four, including even orders; relative edge ratios recover shared observed mean spaces. This assumes mean-only control with fixed covariance. | [Global theorem and scope](../../notes/controlled-amplitude-source-recovery-2026-09-27.md), [blind rational inverse](../../computations/matching-tensor-recovery-2026-09-26/controlled_amplitude_recovery.py), [independent audit](../../computations/matching-tensor-recovery-2026-09-26/verify_controlled_amplitude_recovery.py), [24 exact reconstructions](../../computations/matching-tensor-recovery-2026-09-26/controlled-amplitude-recovery-certificate.json) |
 
 The matching-tensor reconstruction programs are
 [verify.py](../../computations/matching-tensor-recovery-2026-09-26/verify.py),
@@ -127,7 +128,7 @@ matching tensors. Combined with covariance recovery, it removes the
 nonlinear initialization step for generic exact full-tensor data from
 order seven. The later certificate below addresses full-source initialization
 with measurement noise under explicit, conservative acceptance conditions.
-Inversion from compressed scalar data and nongeneric source classification remain
+Inversion from compressed scalar data of one fixed observation and nongeneric source classification remain
 open. These research results are not part of the Lean formalization of Krenn–Gu.
 
 The subsequent [noisy mean-direction certificate](../../notes/observable-noisy-mean-recovery-2026-09-27.md)
@@ -175,7 +176,7 @@ Most of the source-bound improvement comes from a smaller certified
 neighborhood; the numerical correction itself gives a further modest gain
 in the bound, and is not an empirical accuracy improvement over the planted
 starting source. Larger noise, general floating-point trajectory guarantees,
-and compressed-data recovery remain open.
+and compressed-data recovery from one fixed observation remain open.
 
 The [calibration-conditioning results](../../notes/shared-calibration-and-near-ambiguity-2026-09-27.md)
 give explicit obstructions to uniformly stable covariance recovery and
@@ -202,6 +203,18 @@ an efficient global reconstruction algorithm. A classical degree bound
 also forces exponentially many complex candidates when enumerating all
 solutions of a generic square subsystem; this favors using the extra
 measurements directly instead of enumerating and filtering every candidate.
+
+The [controlled-amplitude protocol](../../notes/controlled-amplitude-source-recovery-2026-09-27.md)
+provides a constructive alternative when a known amplitude scales all means
+and leaves covariance fixed. Its fixed probe list reads the first three
+response layers by interpolation; a square linear solve and an explicit
+complement-sum inverse recover every edge. An analytic determinant proves
+the required generic condition at every order at least four, including even
+orders. Four-setting exact reconstructions at orders 4, 5, 6, 7, 9, and 11
+recover rank-four shared mean spaces. The audit reproduces all 24,084 scalar
+values from the returned sources and retains 15 singular-chart failures.
+This is an extra-control protocol, with no noise or sample-complexity bound;
+the fixed-observation compressed inverse remains open.
 
 With generic unknown response coefficients instead of the calibrated
 Gaussian coefficients, [Corollary 10](../../notes/single-cross-moment-all-orders-2026-09-27.md#7-completing-the-theorem-and-shared-source-recovery)

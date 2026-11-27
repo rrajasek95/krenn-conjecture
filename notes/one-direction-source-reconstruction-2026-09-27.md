@@ -551,3 +551,14 @@ projections, and the use of the compulsory monomer to complete the
 single-output response space. These require comparison with further
 literature before any priority claim. Numerical stability, minimal local
 dimensions, and single-output completion at higher orders remain open.
+
+## 10. Later selected-response protocol
+
+The [controlled-amplitude reconstruction](controlled-amplitude-source-recovery-2026-09-27.md)
+uses the mechanisms of Lemmas 4 and 5 to select quadratically many
+coordinate probes from the first three labelled response layers. With
+known mean-only amplitude control, interpolation supplies those entries
+and gives a global rational source inverse at every order at least four,
+even or odd. It also recovers a shared observed mean space rationally.
+This assumes a different measurement protocol; it does not require or
+establish single-output response completion at those orders.
