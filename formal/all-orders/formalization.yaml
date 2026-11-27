@@ -56,17 +56,31 @@ automation:
   methods:
     - method: agent
       tool_setup: >-
-        AI coding agents (Anthropic Claude models in Claude Code and OpenAI
-        Codex), directed by the author, several running in parallel on separate
-        parts of the proof.
+        OpenAI GPT 6 Astra, run as coding agents directed by the author,
+        several in parallel on separate parts of the proof.
       notes: >-
-        The mathematical argument, the Lean proof, the written paper and this
-        metadata were developed with substantial AI assistance. AI agents wrote
-        most of the Lean code and carried out the internal statement and
-        proof audits. The author directed the work, chose the target statement,
-        and is responsible for the submission. Commit trailers in the
-        repository record the Claude models that co-authored individual
-        commits.
+        GPT 6 Astra completed the proof: the mathematical argument in its final
+        form, the Lean development, and the internal statement and proof
+        audits.
+    - method: agent
+      tool_setup: >-
+        Anthropic Claude Fable 5 and Claude Opus 5, and OpenAI GPT 5.6 Sol, run
+        as coding agents directed by the author.
+      notes: >-
+        Earlier attempts on the conjecture, which did not complete the proof.
+        They produced partial results and exploratory computations that
+        preceded the final argument.
+    - method: agent
+      tool_setup: Anthropic Claude Fable 5.2 in Claude Code, directed by the author.
+      notes: >-
+        Ported the completed proof from Lean 4.33.1 to Lean 4.35.0 and the
+        module system, wrote the Challenge and Solution files from the existing
+        final theorem, and drafted this metadata. No change to the mathematics.
+  notes: >-
+    The proof, the written paper and this metadata were produced with
+    substantial AI assistance; AI agents wrote the Lean code. The author
+    directed the work, chose the target statement, and is responsible for the
+    submission.
 
 review:
   status: agent-reviewed
