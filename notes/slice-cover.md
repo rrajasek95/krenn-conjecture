@@ -147,7 +147,7 @@ two-dimensional, so equality holds.  By annihilators this is precisely
 **Scope of the activity clause.**  The conclusion (P_j\ne0) — equivalently
 (C_{pj}\ne0) in section 2 — is retained because other results depend on it,
 notably `proofs/partial-results/prism-plus-one-edge-obstruction.md`.  It is **not** used
-inside `proofs/partial-results/six-site-arbitrary-complex-obstruction.md`: section 3 there
+inside `proofs/six-site-arbitrary-complex-obstruction.md`: section 3 there
 needs only (d_R(v)\ge3), which follows from rank-one-ness together with
 distinctness of the three witnesses.  So `SP-K6` would survive the weaker
 statement; the stronger one is kept because it is free and other consumers

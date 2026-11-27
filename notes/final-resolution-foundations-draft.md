@@ -26,7 +26,7 @@ companion sections of the final document and is not claimed in this part.
 
 <!-- Source: /Users/rishi/krenn_conjecture_agent_prompt.md (task statement);
      conventions fixed as used throughout the workspace, in particular in
-     proofs/partial-results/six-site-arbitrary-complex-obstruction.md Section 2 and
+     proofs/six-site-arbitrary-complex-obstruction.md Section 2 and
      notes/combinatorial-route.md Section 1. -->
 
 ### 1.1 Data
@@ -157,7 +157,7 @@ and every statement below about upper bounds is for even $n$.
 
 ## 2. The decorated-perfect-matching reformulation
 
-<!-- Source: proofs/partial-results/six-site-arbitrary-complex-obstruction.md Section 2
+<!-- Source: proofs/six-site-arbitrary-complex-obstruction.md Section 2
      (audited version, including the palette projection);
      notes/combinatorial-route.md Section 1 (aggregation with converse);
      notes/tensor-route.md Section 1 (hafnian tensor form);
@@ -705,7 +705,7 @@ attained. $\square$
 
 ## 5. Order six
 
-<!-- Source: proofs/partial-results/six-site-arbitrary-complex-obstruction.md (theorem,
+<!-- Source: proofs/six-site-arbitrary-complex-obstruction.md (theorem,
      assembly, and reproducibility boundary); notes/slice-cover.md (one-slice
      covering lemma and forced incident-edge theorem);
      notes/six-site-rank-graph-assembly-audit.md (adversarial assembly audit,
@@ -911,7 +911,7 @@ Theorem 5.1 is therefore reduced to excluding the nineteen types.
 
 ### 5.3 Hand-proved skeleton, part 2: support principles and stratum lemmas
 
-<!-- Source: proofs/partial-results/six-site-arbitrary-complex-obstruction.md Sections 4-5;
+<!-- Source: proofs/six-site-arbitrary-complex-obstruction.md Sections 4-5;
      per-stratum notes cited in the table of Section 5.4. -->
 
 All strata use only the following exact consequences of
@@ -1215,13 +1215,13 @@ Theorems 3.2, 3.4, 3.6.
 
 | Item here | Workspace source |
 |---|---|
-| Problem statement, conventions | `/Users/rishi/krenn_conjecture_agent_prompt.md`; conventions as fixed in `proofs/partial-results/six-site-arbitrary-complex-obstruction.md` §2 |
-| Lemma 2.1, Prop. 2.2-2.4 (reformulation, aggregation, converse) | `notes/combinatorial-route.md` §1; `notes/tensor-route.md` §1; `notes/first-lemmas.md` (aggregation); `proofs/partial-results/six-site-arbitrary-complex-obstruction.md` §2 (audited form) |
-| Lemma 2.5 (tensor identity), Lemma 2.7 (projection) | `notes/tensor-route.md` §1 eq. (3); `proofs/partial-results/six-site-arbitrary-complex-obstruction.md` §2 (projection paragraph) |
+| Problem statement, conventions | `/Users/rishi/krenn_conjecture_agent_prompt.md`; conventions as fixed in `proofs/six-site-arbitrary-complex-obstruction.md` §2 |
+| Lemma 2.1, Prop. 2.2-2.4 (reformulation, aggregation, converse) | `notes/combinatorial-route.md` §1; `notes/tensor-route.md` §1; `notes/first-lemmas.md` (aggregation); `proofs/six-site-arbitrary-complex-obstruction.md` §2 (audited form) |
+| Lemma 2.5 (tensor identity), Lemma 2.7 (projection) | `notes/tensor-route.md` §1 eq. (3); `proofs/six-site-arbitrary-complex-obstruction.md` §2 (projection paragraph) |
 | Lemma 2.6 (palette saturation) | consequence recorded here; bookkeeping requirement stated in `notes/first-lemmas.md` and audit row "Reduction validity" of `notes/current-proof-audit-and-next-steps.md` |
 | Lower bounds (§3) | constructions credited as proved in `notes/current-proof-audit-and-next-steps.md` §2 (rows $k_{\max}(2)$, $k_{\max}(4)$, $k_{\max}(6)$, "Lower bound two"); even-cycle matching fact also in `notes/binary-entry-minimal-normal-form.md`; full verification written out here |
 | Lemma 4.2 (diagonal partition rank) | `notes/tensor-route.md` §2 (proof), completion flagged by `notes/first-lemmas.md` |
 | Prop. 4.3-4.4, Theorem 4.5 ($n=4$) | `notes/tensor-route.md` §2 eqs. (5)-(7); `notes/first-lemmas.md` "Four-vertex upper bound"; scoping proviso $n\ge4$ added here |
-| Theorem 5.1 and skeleton | `proofs/partial-results/six-site-arbitrary-complex-obstruction.md`; `notes/slice-cover.md` §§1-2; `notes/six-site-rank-graph-assembly-audit.md` |
+| Theorem 5.1 and skeleton | `proofs/six-site-arbitrary-complex-obstruction.md`; `notes/slice-cover.md` §§1-2; `notes/six-site-rank-graph-assembly-audit.md` |
 | Stratum notes | `proofs/partial-results/low-rank-graph-laurent-obstruction.md`, `proofs/partial-results/exceptional-triangle-obstruction.md`, `proofs/partial-results/four-edge-rank-graph-obstruction.md`, `proofs/partial-results/five-edge-rank-graph-obstruction.md`, `proofs/partial-results/saturated-rank-graph-obstruction.md`, `notes/rankone-anchor-fibre-cegar.md` |
 | Artifact hashes | `notes/current-proof-audit-and-next-steps.md` §3.1, re-verified against `computations/` files |

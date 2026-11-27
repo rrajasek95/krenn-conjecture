@@ -2,7 +2,7 @@
 
 **An illustrated guide at undergraduate math level · September 26, 2026**
 
-[Browser edition](ALL-ORDERS-PROOF.html) · [All explainers](README.md) · [Full proof](../proofs/two-replica/krenn-gu-all-orders-two-replica-proof.md) · [Review record](../notes/all-orders-two-replica-review-2026-09-26.md)
+[Browser edition](ALL-ORDERS-PROOF.html) · [All explainers](README.md) · [Full proof](../proofs/krenn-gu-all-orders-two-replica-proof.md) · [Review record](../notes/all-orders-two-replica-review-2026-09-26.md)
 
 The proof turns a problem about complicated cancellations into a very rigid
 graph problem. It first shows that a hypothetical solution must have exactly
@@ -417,6 +417,6 @@ the written analytic proof.
 
 The older [main explainer](EXPLAINER.md) and [six-site guide](SIX-SITE-PROOF.md)
 preserve the preceding research snapshot. This guide describes the subsequent
-all-orders closure. The [full proof](../proofs/two-replica/krenn-gu-all-orders-two-replica-proof.md)
+all-orders closure. The [full proof](../proofs/krenn-gu-all-orders-two-replica-proof.md)
 contains every algebraic step, and its Section 6 gives the provenance of the
 graph lemma.

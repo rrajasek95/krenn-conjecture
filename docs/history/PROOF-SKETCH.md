@@ -4,7 +4,7 @@
 **Initial Lean formalization:** [checked lemmas and remaining work](formal/all-orders/README.md) · [DeepMind draft PR #6627](https://github.com/google-deepmind/formal-conjectures/pull/6627).
 
 **Complete all-orders research proof, 2026-09-26.**
-The [self-contained proof](proofs/two-replica/krenn-gu-all-orders-two-replica-proof.md)
+The [self-contained proof](proofs/krenn-gu-all-orders-two-replica-proof.md)
 has passed two independent complete analytic audits and root review.
 Finite two-replica orthogonal covariance forces
 `haf(B)=B_pq haf(B[V without p,q])` at every supported edge. Each color
@@ -2282,7 +2282,7 @@ is impossible by Lemma 3.1b. $\square$
 The full development is
 [proofs/partial-results/six-site-obstruction-exposition.md](proofs/partial-results/six-site-obstruction-exposition.md)
 (canonical artifact
-[proofs/partial-results/six-site-arbitrary-complex-obstruction.md](proofs/partial-results/six-site-arbitrary-complex-obstruction.md)).
+[proofs/six-site-arbitrary-complex-obstruction.md](proofs/six-site-arbitrary-complex-obstruction.md)).
 The theorem has been independently re-audited, and it is corroborated
 by a concurrent, independent Lean 4 certificate of its normalized
 fiber [11], obtained through a different decomposition (support orbits

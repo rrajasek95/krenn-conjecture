@@ -22,7 +22,7 @@ UNSAT theorem of
 [`proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md`](../proofs/partial-results/diagonal-hafnian-recurrence-obstruction.md),
 hence available only at \(N\in\{6,8,10\}\) — and *vacuous* at \(N=6\),
 where
-[`proofs/partial-results/six-site-arbitrary-complex-obstruction.md`](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md)
+[`proofs/six-site-arbitrary-complex-obstruction.md`](../proofs/six-site-arbitrary-complex-obstruction.md)
 Theorem 1.1 already excludes exact sources unconditionally.  The
 essentiality structure lemma and its corollaries are *proved* by hand
 here and *verified on instances* by the checker; C2 and C4 in particular
@@ -210,7 +210,7 @@ has a nonzero term.  Every factor of that term is nonzero, and by the
 parity fact \(M\) has at least two crossing edges.  \(\square\)
 
 **Theorem B is vacuous at \(N=6\).**
-[`proofs/partial-results/six-site-arbitrary-complex-obstruction.md`](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md),
+[`proofs/six-site-arbitrary-complex-obstruction.md`](../proofs/six-site-arbitrary-complex-obstruction.md),
 Theorem 1.1, already proves **unconditionally** that no collection of
 complex blocks satisfies \(H_6(A)=\Delta_{6,3}\).  So at \(N=6\)
 Theorem B's hypothesis is empty and it says nothing new; its content is
@@ -512,7 +512,7 @@ them where (E3) would otherwise bite.
 **Proved.**  Lemma 0; Theorem A; the parity fact; Theorem B (live-split
 forcing, at \(N\in\{6,8,10\}\), citing the SAT theorem — and *vacuous*
 at \(N=6\), where
-[`proofs/partial-results/six-site-arbitrary-complex-obstruction.md`](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md)
+[`proofs/six-site-arbitrary-complex-obstruction.md`](../proofs/six-site-arbitrary-complex-obstruction.md)
 Theorem 1.1 already excludes exact sources unconditionally, so the real
 content is at \(N=8,10\)); Lemma E \((*)\), (E1), (E2), (E3); C1 colour
 injectivity; C2 the \(a=\chi_u\) branch; C3 disjoint-bad-pair rigidity;
@@ -592,7 +592,7 @@ goodness, but it also does not supply it.
 
 1. Live-split existence holds only at \(N\in\{6,8,10\}\), and is
    **vacuous at \(N=6\)**
-   ([`proofs/partial-results/six-site-arbitrary-complex-obstruction.md`](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md)
+   ([`proofs/six-site-arbitrary-complex-obstruction.md`](../proofs/six-site-arbitrary-complex-obstruction.md)
    Theorem 1.1 already excludes exact six-site sources unconditionally).
    Uniformity in \(N\) is open, and this note does not attempt it.
 2. Lemma E and its corollaries are hand proofs.  The checker verifies

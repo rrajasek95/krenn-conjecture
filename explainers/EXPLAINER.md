@@ -56,7 +56,7 @@ H_A(c)=\sum_{M\in\mathrm{PM}(V)}\prod_{\{u,v\}\in M,\ u<v}
 A_{uv}\bigl(c(u),c(v)\bigr).
 \]
 
-Here PM(V) is the set of all pairings of V; missing edges have coefficient zero. The equations are Hₐ(c) = 1 when c is constant and Hₐ(c) = 0 otherwise. In tensor notation this is H(A) = ∑ᵢeᵢ⊗⋯⊗eᵢ, but you can read everything as a system of polynomial equations. For d = 3 it has 9·binom(n,2) edge coefficients and 3ⁿ output equations. Merely counting equations and unknowns does not establish inconsistency: many equations are dependent and exceptional cancellations are allowed. [Aggregate formulation](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md).
+Here PM(V) is the set of all pairings of V; missing edges have coefficient zero. The equations are Hₐ(c) = 1 when c is constant and Hₐ(c) = 0 otherwise. In tensor notation this is H(A) = ∑ᵢeᵢ⊗⋯⊗eᵢ, but you can read everything as a system of polynomial equations. For d = 3 it has 9·binom(n,2) edge coefficients and 3ⁿ output equations. Merely counting equations and unknowns does not establish inconsistency: many equations are dependent and exceptional cancellations are allowed. [Aggregate formulation](../proofs/six-site-arbitrary-complex-obstruction.md).
 
 **2. Why four sites work, and adding a third color is dangerous.**
 
@@ -147,7 +147,7 @@ The directory name `unaudited-*` is historical in several active lanes: a later 
 
 “Contribution” below means a result or mechanism developed and recorded here, compared with the external sources checked above. It is not a claim of worldwide priority. In particular, the six-site exclusion has an independent public proof and the elementary constructions and no-cancellation argument belong to prior work.
 
-**A. Concrete finite cases, with exact evidence.** The repository-certified core contains a general complex **six-site obstruction**, organized into nineteen rank-defect graph types. It also contains an **eight-site diagonal obstruction**: three arbitrary weighted color graphs cannot produce the target, even over an arbitrary field, and even if the three constant amplitudes are merely nonzero rather than equal. Its finite argument reduces to 4,096 cases and 87 symmetry classes with checked UNSAT certificates. [Six-site proof](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md); [eight-site proof](../proofs/partial-results/eight-site-diagonal-obstruction.md).
+**A. Concrete finite cases, with exact evidence.** The repository-certified core contains a general complex **six-site obstruction**, organized into nineteen rank-defect graph types. It also contains an **eight-site diagonal obstruction**: three arbitrary weighted color graphs cannot produce the target, even over an arbitrary field, and even if the three constant amplitudes are merely nonzero rather than equal. Its finite argument reduces to 4,096 cases and 87 symmetry classes with checked UNSAT certificates. [Six-site proof](../proofs/six-site-arbitrary-complex-obstruction.md); [eight-site proof](../proofs/partial-results/eight-site-diagonal-obstruction.md).
 
 The eight-site statement allows parallel same-color sources and arbitrary cancellation within each color. Its improvement over the earlier diagonal (8,4) exclusion is reaching **three colors**. The shipped [Lean status](../formal/n8-diagonal/STATUS.md) records an incomplete formalization; do not call the whole theorem kernel-checked merely because some components compile.
 

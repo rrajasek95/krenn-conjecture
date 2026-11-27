@@ -10,7 +10,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 PROOFS = ROOT / 'proofs'
 TEX = PROOFS / 'krenn-gu-all-orders-paper.tex'
-ORIGINAL = PROOFS / 'two-replica' / 'krenn-gu-all-orders-two-replica-proof.md'
+ORIGINAL = PROOFS / 'krenn-gu-all-orders-two-replica-proof.md'
 ORIGINAL_SHA256 = 'fb0fa1e9447d8044981692d6e9bbbeff8e6a2cfc90119b6a296cbf506b9a3c9d'
 
 

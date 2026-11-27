@@ -110,7 +110,7 @@ diagonal map
 
 It sends (4) to `Delta_(6,3)` and merely replaces the incident aggregate
 edge matrices by other arbitrary complex matrices.  This contradicts
-[`six-site-arbitrary-complex-obstruction.md`](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md).
+[`six-site-arbitrary-complex-obstruction.md`](../proofs/six-site-arbitrary-complex-obstruction.md).
 Using sixth roots at all six sites gives the equivalent symmetric
 normalization.
 

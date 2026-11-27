@@ -86,7 +86,7 @@ blocks on `C` would give
 \]
 
 This contradicts Theorem 1.1 of
-[`the arbitrary-complex six-site obstruction`](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md).
+[`the arbitrary-complex six-site obstruction`](../proofs/six-site-arbitrary-complex-obstruction.md).
 Therefore
 
 \[

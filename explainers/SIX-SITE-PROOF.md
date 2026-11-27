@@ -27,7 +27,7 @@ H_A(c)=\sum_{P\in\operatorname{PM}(6)}\prod_{\{u,v\}\in P,\ u<v}A_{uv}(c_u,c_v).
 
 Thus the task is a system of 729 equations in 135 complex coefficients: three output equations equal 1 and 726 equal 0. Counting equations alone proves nothing. The proof must use their structure.
 
-It suffices to exclude three colors. A construction with more would remain a three-color construction after discarding the other colors at every site. Nonzero unequal pure amplitudes can also be rescaled to 1 over the complex numbers. [Exact formulation and reduction](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md).
+It suffices to exclude three colors. A construction with more would remain a three-color construction after discarding the other colors at every site. Nonzero unequal pure amplitudes can also be rescaled to 1 over the complex numbers. [Exact formulation and reduction](../proofs/six-site-arbitrary-complex-obstruction.md).
 
 <!-- six-figure:01-roadmap:start -->
 
@@ -187,7 +187,7 @@ The same argument does not settle every larger order. The row-count step gives d
 
 The preceding explanation uses recent structural lemmas. The workspace had already proved the unrestricted six-site theorem by a different route, with exact finite certificates. Its organizing idea is to count how many pair matrices fail to have rank one.
 
-A nonzero rank-one block Aᵤᵥ = xyᵀ separates its two endpoint factors. A prior **forced incident-edge theorem** shows that every site must touch at least three distinct rank-one blocks, one witness for each target color. There are only five other sites available. Thus at most two incident blocks can fail to have rank one. [Forced-edge theorem](../notes/slice-cover.md); [six-site assembly, §3](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md).
+A nonzero rank-one block Aᵤᵥ = xyᵀ separates its two endpoint factors. A prior **forced incident-edge theorem** shows that every site must touch at least three distinct rank-one blocks, one witness for each target color. There are only five other sites available. Thus at most two incident blocks can fail to have rank one. [Forced-edge theorem](../notes/slice-cover.md); [six-site assembly, §3](../proofs/six-site-arbitrary-complex-obstruction.md).
 
 Make a graph F by drawing the pairs whose matrices have rank **different from one**. This includes rank-zero blocks as well as ranks two and three. Every vertex of F has degree at most two. Consequently its components are paths, cycles, and isolated vertices. On six vertices, this gives exactly **19 types**, up to relabeling.
 
@@ -208,7 +208,7 @@ This reduces infinitely many complex-weighted constructions to a finite list of 
 
 These are necessary conditions for a complex solution. Boolean unsatisfiability of such conditions excludes a case, but Boolean satisfiability does not construct valid weights. Some cases need additional exact algebra. For example, a mixed coefficient with exactly two supported terms gives x + y = 0; families of these equations can force a supposedly nonzero minor to vanish. Other arguments compare complete sums of matching terms after multiplying by a common nonzero factor. They preserve cancellations throughout.
 
-The certificates and algebraic arguments close all 19 cases. The [canonical six-site proof, §§4–6](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md) names the case-specific proof notes, checkers, and audits. This explainer describes that chain; creating it did not replay the full certificate suite.
+The certificates and algebraic arguments close all 19 cases. The [canonical six-site proof, §§4–6](../proofs/six-site-arbitrary-complex-obstruction.md) names the case-specific proof notes, checkers, and audits. This explainer describes that chain; creating it did not replay the full certificate suite.
 
 There is also an independent Lean development of the unrestricted six-site theorem in [algal's certificate repository](https://github.com/algal/krenn-gu-6x3-certificate). Its integration into DeepMind's formal-conjectures project was [merged on September 18, 2026](https://github.com/google-deepmind/formal-conjectures/pull/4610). That proof uses checked SAT certificates and Lean's `native_decide`, whose trust boundary includes Lean's compiler/runtime. It does not formally certify the newer Inputs A and B used in our short exposition. The workspace records its own inspection of the external artifact in [this inspection note](../notes/external-six-site-lean-certificate.md).
 

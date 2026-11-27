@@ -335,7 +335,7 @@ means research open.
   field's named next case.
 * `N = 6, d = 3` over `C` in the general model is `eqSystem6_no_solution_d3`,
   also **research open**.  Our
-  `proofs/partial-results/six-site-arbitrary-complex-obstruction.md` Theorem 1.1 is
+  `proofs/six-site-arbitrary-complex-obstruction.md` Theorem 1.1 is
   stated in the general model, so if it holds it settles that case; it is
   under independent verification and is a **claim under review**, not a
   result.

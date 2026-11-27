@@ -396,7 +396,7 @@ with the independently audited
 The fourth arrow is the
 [exact clean-pair descent](clean-pair-cap-exact-descent-target.md), and the
 last arrow uses the
-[arbitrary-complex six-site obstruction](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md).
+[arbitrary-complex six-site obstruction](../proofs/six-site-arbitrary-complex-obstruction.md).
 After each descent one makes the same lexicographic choice at the new order
 before applying curvature selection again; equivalently, the conditional
 resolution may be phrased as a minimal-order contradiction.

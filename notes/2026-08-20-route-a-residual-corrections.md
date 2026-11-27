@@ -443,7 +443,7 @@ one-line disjointness lemma (on `hafL = 0`, `Q4 = d0 . d3 . l12`, a product of
 three Gamma cells, nonzero by hypothesis, so the (b) and (c) escapes are
 **disjoint**) (same report, lines 206–214). Round 4 also recorded that "the
 six-site theorem is about exactness, not vanishing, so **no direct bridge**" to
-`proofs/partial-results/six-site-arbitrary-complex-obstruction.md`.
+`proofs/six-site-arbitrary-complex-obstruction.md`.
 
 ## 4. Two corrections that arrived after A10, and are already in the spine record
 

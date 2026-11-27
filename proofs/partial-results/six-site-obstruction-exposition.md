@@ -1,5 +1,5 @@
 > **Expository edition.** This page is an editorially polished rendering of
-> [`proofs/partial-results/six-site-arbitrary-complex-obstruction.md`](six-site-arbitrary-complex-obstruction.md),
+> [`proofs/six-site-arbitrary-complex-obstruction.md`](../six-site-arbitrary-complex-obstruction.md),
 > the canonical artifact, which remains byte-frozen as the pin target of the
 > verification chain. The mathematical content is identical; only structure,
 > prose, and rendering were changed. On any discrepancy the canonical file governs.

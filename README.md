@@ -46,7 +46,7 @@ which prints `[propext, Classical.choice, Quot.sound]`.
 
 - [Cited paper](proofs/krenn-gu-all-orders-paper.pdf) and
   [LaTeX source](proofs/krenn-gu-all-orders-paper.tex).
-- [Written all-orders argument](proofs/two-replica/krenn-gu-all-orders-two-replica-proof.md).
+- [Written all-orders argument](proofs/krenn-gu-all-orders-two-replica-proof.md).
 - [Lean proof chain](formal/all-orders/README.md), from matching coefficients
   through diagonalisation and endpoint identities to the graph contradiction.
 - [Statement](formal/all-orders/Challenge.lean), which copies the upstream Formal Conjectures definitions.

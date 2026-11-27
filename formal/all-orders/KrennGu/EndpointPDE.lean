@@ -28,7 +28,7 @@ the characteristic is needed. In particular, the coefficient domain may itself
 be a polynomial ring in the additional invariant parameters.
 
 This formalizes only the polynomial ODE step of
-`proofs/two-replica/krenn-gu-all-orders-two-replica-proof.md`, Section 4. It does not formalize
+`proofs/krenn-gu-all-orders-two-replica-proof.md`, Section 4. It does not formalize
 the source identities or their reduction to these equations.
 -/
 

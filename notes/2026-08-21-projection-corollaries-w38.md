@@ -62,7 +62,7 @@ Ledger row: `formal/FORMALIZATION.md:67`, item **A7** ("Palette projection"),
 status **F** (formalized). Prose statements of the same lemma:
 `PROOF-SKETCH.md:102-108` (**Proposition 1.1 (colour reduction) [P]**,
 status READY per `notes/proof-sketch-claim-index.md:41`);
-`proofs/partial-results/six-site-arbitrary-complex-obstruction.md` §2 lines 63-79;
+`proofs/six-site-arbitrary-complex-obstruction.md` §2 lines 63-79;
 `notes/final-resolution-foundations-draft.md` §2.4 **Lemma 2.7**;
 `notes/clean-pair-cap-exact-descent-target.md` §5. Checker:
 `computations/verify_colour_projection_monotonicity.py`.

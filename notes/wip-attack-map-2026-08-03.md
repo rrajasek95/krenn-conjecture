@@ -2098,7 +2098,7 @@ D=6 is solved), plus the R, Z and {-1,0,1} analogues at N=6,8,10.
    DETERMINED FROM THE COMMITTED ARTIFACT, not assumed.
 
    ANSWERED (coordinator, primary sources):
-   * proofs/partial-results/six-site-arbitrary-complex-obstruction.md Theorem 1.1
+   * proofs/six-site-arbitrary-complex-obstruction.md Theorem 1.1
      reads: "There is no collection of complex matrices A_uv" with
      A_uv in V_u (x) V_v an ARBITRARY endpoint-ordered 3x3 complex
      matrix, such that H_6(A) = Delta_{6,3}; and sec. 2 states "no

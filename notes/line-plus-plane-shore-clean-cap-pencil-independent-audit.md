@@ -360,7 +360,7 @@ retaining arbitrary complex coefficients and endpoint order.
 
 At the first boundary \(h=3\), this is a six-site aggregate source of the
 precise form excluded by
-[the arbitrary-complex six-site theorem](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md).
+[the arbitrary-complex six-site theorem](../proofs/six-site-arbitrary-complex-obstruction.md).
 That theorem permits arbitrary endpoint-ordered \(3\times3\) blocks,
 parallel-source aggregation, zero coefficients, and complex cancellation,
 so no model restriction is lost at this interface.  At higher order, the

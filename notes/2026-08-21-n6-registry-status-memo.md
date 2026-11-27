@@ -12,7 +12,7 @@
 > step** of the `(6,4)` claim and the **hypothesis match** between what
 > projection delivers and what the six-site theorem consumes. It does **not**
 > audit the six-site theorem's proof (Sections 3–5 of
-> `proofs/partial-results/six-site-arbitrary-complex-obstruction.md` and its companion
+> `proofs/six-site-arbitrary-complex-obstruction.md` and its companion
 > rank-stratum notes). The claim below inherits that proof's status in full,
 > and this memo is conditional on it.
 
@@ -82,7 +82,7 @@ identity at arbitrary `A`, which yields (T) with no hypothesis on `A`.
 
 ## 3. Does the six-site theorem consume exactly what projection delivers?
 
-**Yes.** `proofs/partial-results/six-site-arbitrary-complex-obstruction.md`, §1, verbatim:
+**Yes.** `proofs/six-site-arbitrary-complex-obstruction.md`, §1, verbatim:
 
 > Let `V_v = ℂ³`, with basis `e_0, e_1, e_2`, for six named vertices `v ∈ B`.
 > Give every unordered pair `uv` an arbitrary endpoint-ordered matrix
@@ -129,7 +129,7 @@ and any propagation into the status ledger.
 ## 4. THE CLAIM, stated conditionally
 
 > **Conditional on the soundness of
-> `proofs/partial-results/six-site-arbitrary-complex-obstruction.md` Theorem 1.1** (general
+> `proofs/six-site-arbitrary-complex-obstruction.md` Theorem 1.1** (general
 > bicoloured, arbitrary complex `3×3` blocks, `n = 6`), and given the gate
 > above:
 >

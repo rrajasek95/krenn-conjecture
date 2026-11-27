@@ -6,7 +6,7 @@ remaining mathematical obligation has been identified in this argument.
 This records internal mathematical review, not external peer review or Lean
 verification. It does not modify an earlier immutable certification package.
 
-The [self-contained proof](../proofs/two-replica/krenn-gu-all-orders-two-replica-proof.md)
+The [self-contained proof](../proofs/krenn-gu-all-orders-two-replica-proof.md)
 excludes every ordinary complex weighted source with an even number of
 vertices greater than four, three nonzero pure target amplitudes, and zero
 mixed target amplitudes. Projection gives the same exclusion for any larger

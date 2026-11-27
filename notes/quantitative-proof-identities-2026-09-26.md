@@ -12,7 +12,7 @@ endpoint colors and sharp global exponents remain outside this result.
 
 ## 1. Results and scope
 
-The [all-orders proof](../proofs/two-replica/krenn-gu-all-orders-two-replica-proof.md)
+The [all-orders proof](../proofs/krenn-gu-all-orders-two-replica-proof.md)
 uses two quite different finite-polynomial arguments. Their quantitative
 behavior is also different.
 

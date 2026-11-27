@@ -5,7 +5,7 @@ This is the preferred reading version; GitHub's math preview can distort
 numbered equations.
 
 - [Manuscript LaTeX source](../krenn-gu-all-orders-paper.tex)
-- [Frozen written proof](krenn-gu-all-orders-two-replica-proof.md)
+- [Frozen written proof](../krenn-gu-all-orders-two-replica-proof.md)
 - [Presentation reviews, scores and revision responses](reviews/2026-09-26/README.md)
 - [Earlier mathematical review record](../../notes/all-orders-two-replica-review-2026-09-26.md)
 - [Complete Lean formalization](../../formal/all-orders/README.md)

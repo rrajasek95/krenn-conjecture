@@ -158,7 +158,7 @@ No local counterguard in this audit is a counterexample to Krenn's conjecture.
 
 | Proof component | Status | Controlling result | Consequence for older work |
 |---|---|---|---|
-| Decorated-source aggregation and the orders \(2,4,6\) | Current, complete | [six-site arbitrary-complex obstruction](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md) and the elementary lower constructions | The six-site classifications are the terminal base case, not an open route. |
+| Decorated-source aggregation and the orders \(2,4,6\) | Current, complete | [six-site arbitrary-complex obstruction](../proofs/six-site-arbitrary-complex-obstruction.md) and the elementary lower constructions | The six-site classifications are the terminal base case, not an open route. |
 | Selection of a physical active line for every hypothetical source of even order at least eight | Current, complete | [unconditional curvature-line selection](unconditional-curvature-line-selection.md) | The global curved/flat split and further flat-fan or cubic-centre selection work are retired. |
 | Exact \(N\mapsto N-2\) operation once a clean active cap is found | Current, complete | [exact clean-pair descent](clean-pair-cap-exact-descent-target.md) | Earlier pairification, \(r^2=0\), and scalar/general-covector cleaning targets were stronger than necessary. |
 | Active-line-to-active-clean-point implication | **Open** | [uniform rootless-line resultant](curved-rootless-line-uniform-response-resultant.md), [two-root polarization](curved-two-root-polarization-and-four-cut-square.md), and [complementary-row coupling](curved-complementary-row-coupling-frontier.md) | This is the only missing conjecture-level arrow. |

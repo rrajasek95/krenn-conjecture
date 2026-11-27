@@ -37,7 +37,7 @@ one site on its colour axis by \(\mu_c=1/(s^2\kappa_c)\) — defined **precisely
 because** activity gives \(s\neq0\) and \(\kappa_c\neq0\) — is invertible and,
 by multilinearity of the diagonal site map, turns that into \(\Delta_{6,3}\).
 `SP-K6` (Theorem 1.1 of
-[the six-site obstruction](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md))
+[the six-site obstruction](../proofs/six-site-arbitrary-complex-obstruction.md))
 forbids exactly this, for an **arbitrary complex** six-site block array, with no
 genericity, positivity or source hypothesis.  \(A_{\mathrm{cap}}\) is such an
 array and the hypotheses are met verbatim.

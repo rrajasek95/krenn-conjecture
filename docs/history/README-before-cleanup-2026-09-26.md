@@ -10,7 +10,7 @@ The question is whether interference can cancel every mixed-color output while
 preserving three or more pure-color outputs. The conjecture says this is
 impossible for an even number of sites greater than four.
 
-**Research status (September 26, 2026):** a [complete all-orders proof](proofs/two-replica/krenn-gu-all-orders-two-replica-proof.md)
+**Research status (September 26, 2026):** a [complete all-orders proof](proofs/krenn-gu-all-orders-two-replica-proof.md)
 has passed two independent internal analytic audits. The [review record](notes/all-orders-two-replica-review-2026-09-26.md)
 gives its exact scope, proof hashes, and reproducible checks. External peer
 review and a complete Lean formalization have not been performed.
@@ -49,7 +49,7 @@ Previously admitted certification package, **September 26, 2026**:
 |---|---|---|
 | Global diagonal reduction | Every original edge block is diagonal for even `n >= 4`; actual hafnian cofactors give scaled matrix inverses. | [Statement and dependencies](certification/stronger-results-2026-09-26/THEOREMS.md#gd-global-diagonal-reduction) |
 | Color-degree restrictions | For `n = 2m >= 6`, each color degree is between `1` and `m - 2`; degree two is impossible and leaves form isolated edges. | [Degree theorem](certification/stronger-results-2026-09-26/THEOREMS.md#degree-restrictions) |
-| Six-site impossibility | General complex endpoint-color matrices. | [Previously certified proof](proofs/partial-results/six-site-arbitrary-complex-obstruction.md) |
+| Six-site impossibility | General complex endpoint-color matrices. | [Previously certified proof](proofs/six-site-arbitrary-complex-obstruction.md) |
 | Eight- and ten-site impossibility | General complex endpoint-color matrices. | [Certified proof package](certification/stronger-results-2026-09-26/THEOREMS.md) |
 
 These statements concern actual complex ternary sources with three nonzero

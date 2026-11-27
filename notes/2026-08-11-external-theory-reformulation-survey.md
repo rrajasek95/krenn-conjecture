@@ -332,7 +332,7 @@ Reproduction script in the appendix; seed fixed.
 * The `(6,3)` external proof covers the normalized fiber only; the
   palette-uniform statement (`q >= 3`, arbitrary nonzero amplitudes,
   decorated-source aggregation) remains exclusive to
-  [`../proofs/six-site-arbitrary-complex-obstruction.md`](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md).
+  [`../proofs/six-site-arbitrary-complex-obstruction.md`](../proofs/six-site-arbitrary-complex-obstruction.md).
   See `external-six-site-lean-certificate.md` for the audit and the
   scaling verdict: the certificate architecture is 4–6 orders of
   magnitude short of `N = 8` (per-branch CNF ≈ 400 MB; Laurent

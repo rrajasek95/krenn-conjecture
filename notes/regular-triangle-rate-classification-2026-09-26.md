@@ -44,7 +44,7 @@ the target basis. Each color occupies one perfect matching, and the three
 colors occupy the three distinct perfect matchings of \(K_4\).
 
 The whole-binary-response lemma in §2 of the
-[frozen exact proof](../proofs/two-replica/krenn-gu-all-orders-two-replica-proof.md) is stated
+[frozen exact proof](../proofs/krenn-gu-all-orders-two-replica-proof.md) is stated
 for odd cores of size at least three. Its even-omission argument in §3
 explicitly includes the two-site omitted core. These identities therefore
 apply to a four-site source; the later graph contradiction for more than

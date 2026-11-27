@@ -29,7 +29,7 @@ The admitted inputs are:
   in an actual balanced bipartite source with exactly two nonzero pure target
   terms, every opposite-shore deletion cofactor has nonzero whole binary
   projection. Individual pure coefficients need not be nonzero.
-* The [six-site exclusion](../proofs/partial-results/six-site-arbitrary-complex-obstruction.md)
+* The [six-site exclusion](../proofs/six-site-arbitrary-complex-obstruction.md)
   and admitted [eight- and ten-site exclusions](../certification/stronger-results-2026-09-26/THEOREMS.md)
   are used only for the compactness statement in §4.
 
