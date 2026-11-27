@@ -683,12 +683,11 @@ one incident connection and matches the remaining vertices with edges of
 \(R\). This use of ``response'' refers to a polynomial construction, not
 to a physical susceptibility.
 
-For odd \(p\), the higher response \(L^pR^{[(2m+1-p)/2]}\) inserts
-\(p\) row factors and matches the other vertices through \(R\).
-Here and in the next lemma \(p\) is an insertion count, not the name of
-a graph vertex. These higher expressions are auxiliary identities; they
+For odd \(\ell\), the higher response \(L^\ell R^{[(2m+1-\ell)/2]}\) inserts
+\(\ell\) row factors and matches the other vertices through \(R\).
+These higher expressions are auxiliary identities; they
 do not represent repeated physical use of a deleted root. The largest
-insertion count, \(p=2m+1\), is called \emph{terminal}: its power of
+insertion count, \(\ell=2m+1\), is called \emph{terminal}: its power of
 \(R\) is zero.
 
 The following lemma says that every higher response vanishes on every
@@ -707,12 +706,12 @@ be a complex vector space of rows \(L\) such that
 \end{equation}
 Here the linear function \(f_h:D\to\mathbb C\) extracts the pure colour coefficient of
 \(\Phi(L)\). Assume all three \(f_h\) are nonzero functions and at least
-two are linearly independent. For odd \(p\le2m+1\), define
+two are linearly independent. For odd \(\ell\le2m+1\), define
 \[
- H_p(L)=L^p R^{[(2m+1-p)/2]}.
+ H_\ell(L)=L^\ell R^{[(2m+1-\ell)/2]}.
 \]
-For every odd \(3\le p\le2m+1\), the tensor \(H_p(L)\) has zero coefficient on every word
-using at most two colours, including the terminal degree \(p=2m+1\).
+For every odd \(3\le \ell\le2m+1\), the tensor \(H_\ell(L)\) has zero coefficient on every word
+using at most two colours, including the terminal degree \(\ell=2m+1\).
 The same vanishing holds after polarization for products of arbitrary rows
 from the same \(D\).
 \end{lemma}
@@ -728,10 +727,10 @@ in the site algebra, which has zero divisors.
 \emph{Pairing representation and reflection.}
 Give formal variables \(X_{i,h}\) their \(R\) covariances, zero covariances
 within a vertex, and give an auxiliary symbol \(\zeta\) covariance \(L_i(h)\) with
-\(X_{i,h}\) and zero covariance with itself. A Wick moment with \(p\) occurrences
+\(X_{i,h}\) and zero covariance with itself. A Wick moment with \(\ell\) occurrences
 of \(\zeta\) and one specified coordinate at each vertex is the corresponding
-coefficient of \(H_p(L)\). The \(p!\) assignments of auxiliary occurrences
-are precisely those of the raw power \(L^p\); the divided power of \(R\)
+coefficient of \(H_\ell(L)\). The \(\ell!\) assignments of auxiliary occurrences
+are precisely those of the raw power \(L^\ell\); the divided power of \(R\)
 counts each remaining matching once.
 
 Duplicate this entire symbol family, including \(\zeta\), to obtain
@@ -751,12 +750,12 @@ Over \(\mathbb C(s,t)\), the orthogonal reflection
 fixes \(s\zeta_1+t\zeta_2\) and negates each \(\Delta_i\). It preserves the joint
 covariance, so the moment of
 \[
- (s\zeta_1+t\zeta_2)^{p+1}\prod_{i\in\Omega}\Delta_i
+ (s\zeta_1+t\zeta_2)^{\ell+1}\prod_{i\in\Omega}\Delta_i
 \]
-is zero: there are an odd number of determinants. Extracting \(s^pt\)
-and dividing by its nonzero binomial factor \(p+1\) gives
+is zero: there are an odd number of determinants. Extracting \(s^\ell t\)
+and dividing by its nonzero binomial factor \(\ell+1\) gives
 \begin{equation}
- \sum_{I\subseteq\Omega}(-1)^{|I|}H_p(L)(w_I)\Phi(L)(w'_I)=0,
+ \sum_{I\subseteq\Omega}(-1)^{|I|}H_\ell(L)(w_I)\Phi(L)(w'_I)=0,
  \tag{3}\label{eq:reflection}
 \end{equation}
 where \(w_I\) uses \(\beta\) on \(I\) and \(\alpha\) elsewhere, and \(w'_I\)
@@ -768,15 +767,15 @@ zero denominator. No operation on the original graph is being made.
 \emph{A common pure factor and vanishing mixed coefficients.}
 With constant local pair \(a,b\), \eqref{eq:reflection} says
 \[
- f_b[a^\Omega]H_p=f_a[b^\Omega]H_p.
+ f_b[a^\Omega]H_\ell=f_a[b^\Omega]H_\ell.
 \]
 Two independent linear functions \(f\) are coprime in \(\mathbb C[D]\):
 they have no nonconstant common polynomial factor. Hence for
-\(p=2r+1\) there is a common homogeneous polynomial \(q_r\) of degree
-\(2r\) such that \([h^\Omega]H_p=f_hq_r\) for every \(h\); \(q_0=1\).
+\(\ell=2r+1\) there is a common homogeneous polynomial \(q_r\) of degree
+\(2r\) such that \([h^\Omega]H_\ell=f_hq_r\) for every \(h\); \(q_0=1\).
 For a mixed word \(w\) avoiding an active colour \(h\), choose
 \(\alpha_i=w_i\), \(\beta_i=h\). The only constant complementary word in
-\eqref{eq:reflection} is \(h^\Omega\), giving \(f_h[w]H_p=0\). Polynomial
+\eqref{eq:reflection} is \(h^\Omega\), giving \(f_h[w]H_\ell=0\). Polynomial
 cancellation proves all binary mixed coefficients zero, even at individual
 rows where \(f_h(L)=0\).
 
@@ -813,9 +812,9 @@ Thus \(g=1\), and all \(q_r\) with \(r\ge1\) vanish. Together with
 terminal degree \(2m+1\).
 
 For completeness, \emph{polarization} here means substituting
-\(L=t_1L_1+\cdots+t_pL_p\) and extracting the coefficient of
-\(t_1\cdots t_p\). That coefficient in \(L^p\) is
-\(p!L_1\cdots L_p\). Dividing by \(p!\ne0\) proves the stated vanishing
+\(L=t_1L_1+\cdots+t_\ell L_\ell\) and extracting the coefficient of
+\(t_1\cdots t_\ell\). That coefficient in \(L^\ell\) is
+\(\ell!L_1\cdots L_\ell\). Dividing by \(\ell!\ne0\) proves the stated vanishing
 for products of arbitrary rows from the same \(D\); see also
 \cite[Sections~4.4--4.5]{kraft} for this standard operation.
 \end{proof}
@@ -825,6 +824,8 @@ in Section~\ref{sec:rootrows} have responses
 \(\tau_hh^{V\setminus\{p\}}\). Their span therefore satisfies
 \eqref{eq:root} with three linearly independent \(f_h\). Thus
 Lemma~\ref{lem:higher} applies at every original root, before diagonalization.
+The Lean development proves the lemma in this instance, with normalized
+amplitudes; the general statement above is not formalized~\cite{lean}.
 
 \section{Deleting a second vertex and eliminating bichromatic edges}\label{sec:diagonal}
 
@@ -972,7 +973,7 @@ both parts, giving the required subtotal.
 Let \(B,H\) be the symmetric zero-diagonal weight matrices for two active
 colours after diagonal reduction. Write \(b_i,h_i\) for the corresponding
 site variables at vertex \(i\); these are the two retained colours. Fix
-roots \(p\ne q\), put \(S=V\setminus\{p,q\}\) and \(N=|S|\), and define
+roots \(p\ne q\), put \(S=V\setminus\{p,q\}\), so that \(|S|=2m\) when \(n=2m+2\), and define
 \[
  Q=\sum_{\substack{i<j\\i,j\in S}}(B_{ij}b_ib_j+H_{ij}h_ih_j).
 \]
@@ -1000,7 +1001,7 @@ v&q&H&\displaystyle\sum_{i\in S}H_{qi}h_i
 For a shift row \(L\) on \(S\), set
 \[
  E(L)=\mathcal F_{S,Q}(L)
- =\sum_{j=0}^{N/2}\frac{L^{2j}}{(2j)!}Q^{[N/2-j]},\qquad F=E(0).
+ =\sum_{j=0}^{m}\frac{L^{2j}}{(2j)!}Q^{[m-j]},\qquad F=E(0).
 \]
 Each term pairs some retained vertices using \(Q\) and supplies a shift
 factor at every remaining vertex. All row derivatives use the convention
@@ -1040,7 +1041,7 @@ amplitude is \(s\beta\). This proves the first identity in \eqref{eq:boundary}.
 Exchanging the colour or the two roots proves the other three identities.
 
 The highest coefficient uses the terminal original odd response of degree
-\(N+1\). All identities therefore hold in the full polynomial ring of shift
+\(2m+1\). All identities therefore hold in the full polynomial ring of shift
 parameters, with the graph weights fixed.
 \end{proof}
 
@@ -1068,10 +1069,10 @@ to \(s\) at \(s=t=0\) gives the last relation.
 \subsection{A matrix of two-copy insertion coefficients}
 
 Use \(K=K_S\) with ordered colours \((b,h)\). It is symmetric because
-\(N\) is even, and \(K(b^S,h^S)=1\). The polynomial
+\(|S|=2m\) is even, and \(K(b^S,h^S)=1\). The polynomial
 \(K(E(L_1),E(L_2))\) is invariant under the full \(\mathrm O(2)\) action
 on the two shift rows. The Wick proof is as in Section~\ref{sec:higher}; a
-determinant \(-1\) transformation contributes \((-1)^N=1\).
+determinant \(-1\) transformation contributes \((-1)^{2m}=1\).
 
 Group eight independent scalar indeterminates into four two-component
 columns \(P,Q_c,R_c,S_c\). The subscript \(c\) labels a column; it is
@@ -1495,6 +1496,26 @@ Sections~\ref{sec:overview} and~\ref{sec:normalization} give the explicit
 mathematical translations from the multigraph formulation and arbitrary
 nonzero pure amplitudes used here. These explanatory translations should
 be distinguished from the exact interface of the linked Lean theorem.
+
+The formal proof follows the argument of this paper, with these differences
+in how individual steps are stated.
+\begin{itemize}
+\item Lemma~\ref{lem:higher} is proved for the rows incident on a deleted
+vertex of a graph satisfying the normalized equations, which is the case
+used here, and not for an arbitrary quadratic and row space.
+\item The two-copy symmetry is used through explicit parameters: one
+rotation whose parameter \(s\) satisfies \(2s^2=1\), the scale
+\(\sqrt2\) of \eqref{eq:covariance}, and the reflection.
+\item Identities in the site algebra are stated coefficient by
+coefficient on two-colour words.
+\item In Section~\ref{sec:endpoint}, the two components of each column are
+indexed by \(0,1\) instead of \(1,2\), and the Gram coordinate \(\rho\)
+is called \(c\).
+\item Lemma~\ref{lem:graph} is proved without assuming that the three
+matchings are edge-disjoint. A perfect matching is there called mixed when
+it realizes a nonconstant colouring, so two matchings sharing an edge give
+a mixed matching directly, as in Corollary~\ref{cor:unique}.
+\end{itemize}
 The repository pins the toolchain and the mathlib revision.
 
 To rebuild the proof, install Lean through \texttt{elan} and run from the
