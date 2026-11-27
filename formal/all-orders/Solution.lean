@@ -11,8 +11,7 @@ licensed under the Apache License, Version 2.0.
 
 module
 
-public import UpstreamDefinitions
-public import KrennConjecture
+public import KrennGu.KrennConjecture
 
 /-!
 # Proof of the all-orders Krenn–Gu statement

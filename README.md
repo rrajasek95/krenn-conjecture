@@ -50,7 +50,6 @@ which prints `[propext, Classical.choice, Quot.sound]`.
 - [Lean proof chain](formal/all-orders/README.md), from matching coefficients
   through diagonalisation and endpoint identities to the graph contradiction.
 - [Statement](formal/all-orders/Challenge.lean), which copies the upstream Formal Conjectures definitions.
-- [Statement-fidelity audit](formal/all-orders/EXACT-UPSTREAM-STATEMENT-AND-CLOSURE-AUDIT-2026-09-26.md).
 - [Illustrated undergraduate guides](explainers/README.md), including the complete proof walkthrough.
 
 ## Timeline

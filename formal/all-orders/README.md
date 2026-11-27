@@ -19,31 +19,29 @@ endpoint hypotheses.
 The definitions are copied from the Formal Conjectures file
 `FormalConjectures/Paper/MonochromaticQuantumGraph.lean` at commit
 `f606af160664c5a10952e9a957b100a1cd45bbeb`.
-[`UpstreamDefinitions.lean`](UpstreamDefinitions.lean) holds the same text for
-the proof modules to import.
+[`KrennGu/Definitions.lean`](KrennGu/Definitions.lean) holds the same text for
+the proof modules to import, and the whole proof is stated for these definitions.
 
-The local theorem
-[`KrennConjecture.not_eqSystemN_three`](KrennConjecture.lean)
-proves the ternary contradiction at every even order at least six. The
-[literal adapter](UpstreamAdapter.lean) identifies local and upstream weights,
-matching recursion, and equation systems. Restricting a solution to three
-colours then supplies every `D ≥ 3`.
+The theorem
+[`KrennConjecture.not_eqSystemN_three`](KrennGu/KrennConjecture.lean)
+proves the ternary contradiction at every even order at least six. Restricting
+a solution to three colours then supplies every `D ≥ 3`.
 
 ## Proof chain
 
 | Step | Checked modules |
 |---|---|
-| Original matching sum equals coefficients of the divided quadratic in the physical-site algebra | [MatchingModel](MatchingModel.lean), [SiteAlgebra](SiteAlgebra.lean), [RootResponse](RootResponse.lean) |
-| Actual finite Wick moments, shifted means, and replica covariance | [WickCovariance](WickCovariance.lean), [WickCoefficientBridge](WickCoefficientBridge.lean), [WickRootBridge](WickRootBridge.lean), [WickShiftedBridge](WickShiftedBridge.lean), [WickReplicaBridge](WickReplicaBridge.lean) |
-| Physical determinant reflection and receiving-word identities | [ReflectionResponses](ReflectionResponses.lean), [ReflectionTensorBridge](ReflectionTensorBridge.lean), [WickPhysicalBridge](WickPhysicalBridge.lean), [PhysicalReflection](PhysicalReflection.lean) |
-| Complete binary higher-response vanishing, including terminal degree | [OddResponseVanishing](OddResponseVanishing.lean), [ResponseFactor](ResponseFactor.lean), [FiniteResponseRigidity](FiniteResponseRigidity.lean), [OddRotation](OddRotation.lean), [WholeBinaryResponse](WholeBinaryResponse.lean) |
-| Actual shifted binary pairings and full orthogonal covariance | [BinaryPairing](BinaryPairing.lean), [WickPairing](WickPairing.lean), [WickFinitePairing](WickFinitePairing.lean), [WickFiniteOrthogonal](WickFiniteOrthogonal.lean), [WickEvenResponse](WickEvenResponse.lean) |
-| Literal retained tensor and finite omission source equation | [EvenResponse](EvenResponse.lean), [OmittedResponse](OmittedResponse.lean), [PhysicalMeanWick](PhysicalMeanWick.lean), [RetainedMeanWick](RetainedMeanWick.lean), [RetainedBinary](RetainedBinary.lean), [OmissionTensor](OmissionTensor.lean) |
-| Pure even-response constancy and original-source diagonalisation | [OmissionRotation](OmissionRotation.lean), [PairingDerivative](PairingDerivative.lean), [OmissionCancellation](OmissionCancellation.lean), [OmissionConstancy](OmissionConstancy.lean), [OmissionDegree](OmissionDegree.lean), [CofactorResponse](CofactorResponse.lean), [CofactorDiagonal](CofactorDiagonal.lean), [DiagonalSource](DiagonalSource.lean) |
-| Polynomial invariant ring and endpoint differential equations | [ReplicaCovariance](ReplicaCovariance.lean), [GramInvariants](GramInvariants.lean), [ReplicaKernel](ReplicaKernel.lean), [EndpointPDE](EndpointPDE.lean), [PolynomialODE](PolynomialODE.lean) |
-| All endpoint inputs derived from the original source | [PhysicalEndpoint](PhysicalEndpoint.lean), [EndpointSource](EndpointSource.lean), [EndpointCovariance](EndpointCovariance.lean), [BinarySourceInterface](BinarySourceInterface.lean) |
-| Unique colour support and the unconditional three-matching obstruction | [EndpointDegree](EndpointDegree.lean), [SupportMatching](SupportMatching.lean), [ForcedMatchingSum](ForcedMatchingSum.lean), [ThreeMatching](ThreeMatching.lean), [CycleCoordinates](CycleCoordinates.lean), [MatchingTransport](MatchingTransport.lean), [ChordObstruction](ChordObstruction.lean), [ThreeMatchingObstruction](ThreeMatchingObstruction.lean) |
-| Final contradiction and exact upstream theorem | [PhysicalClosure](PhysicalClosure.lean), [KrennConjecture](KrennConjecture.lean), [UpstreamAdapter](UpstreamAdapter.lean), [Solution](Solution.lean) |
+| Original matching sum equals coefficients of the divided quadratic in the physical-site algebra | [MatchingModel](KrennGu/MatchingModel.lean), [SiteAlgebra](KrennGu/SiteAlgebra.lean), [RootResponse](KrennGu/RootResponse.lean) |
+| Actual finite Wick moments, shifted means, and replica covariance | [WickCovariance](KrennGu/WickCovariance.lean), [WickCoefficientBridge](KrennGu/WickCoefficientBridge.lean), [WickRootBridge](KrennGu/WickRootBridge.lean), [WickShiftedBridge](KrennGu/WickShiftedBridge.lean), [WickPairing](KrennGu/WickPairing.lean) |
+| Physical determinant reflection and receiving-word identities | [ReflectionResponses](KrennGu/ReflectionResponses.lean), [ReflectionTensorBridge](KrennGu/ReflectionTensorBridge.lean), [WickPhysicalBridge](KrennGu/WickPhysicalBridge.lean), [PhysicalReflection](KrennGu/PhysicalReflection.lean) |
+| Complete binary higher-response vanishing, including terminal degree | [OddResponseVanishing](KrennGu/OddResponseVanishing.lean), [OddRotation](KrennGu/OddRotation.lean), [WholeBinaryResponse](KrennGu/WholeBinaryResponse.lean) |
+| Actual shifted binary pairings and full orthogonal covariance | [BinaryPairing](KrennGu/BinaryPairing.lean), [WickPairing](KrennGu/WickPairing.lean), [WickFinitePairing](KrennGu/WickFinitePairing.lean), [EndpointCovariance](KrennGu/EndpointCovariance.lean), [WickEvenResponse](KrennGu/WickEvenResponse.lean) |
+| Literal retained tensor and finite omission source equation | [EvenResponse](KrennGu/EvenResponse.lean), [PhysicalEndpoint](KrennGu/PhysicalEndpoint.lean), [RetainedMeanWick](KrennGu/RetainedMeanWick.lean), [RetainedBinary](KrennGu/RetainedBinary.lean), [OmissionTensor](KrennGu/OmissionTensor.lean) |
+| Pure even-response constancy and original-source diagonalisation | [OmissionConstancy](KrennGu/OmissionConstancy.lean), [OmissionTensor](KrennGu/OmissionTensor.lean), [OmissionCancellation](KrennGu/OmissionCancellation.lean), [CofactorResponse](KrennGu/CofactorResponse.lean), [KrennConjecture](KrennGu/KrennConjecture.lean) |
+| Polynomial invariant ring and endpoint differential equations | [ReplicaCovariance](KrennGu/ReplicaCovariance.lean), [GramInvariants](KrennGu/GramInvariants.lean), [ReplicaKernel](KrennGu/ReplicaKernel.lean), [EndpointPDE](KrennGu/EndpointPDE.lean) |
+| All endpoint inputs derived from the original source | [PhysicalEndpoint](KrennGu/PhysicalEndpoint.lean), [EndpointSource](KrennGu/EndpointSource.lean), [EndpointCovariance](KrennGu/EndpointCovariance.lean), [BinarySourceInterface](KrennGu/BinarySourceInterface.lean) |
+| Unique colour support and the unconditional three-matching obstruction | [SupportMatching](KrennGu/SupportMatching.lean), [ForcedMatchingSum](KrennGu/ForcedMatchingSum.lean), [ThreeMatching](KrennGu/ThreeMatching.lean), [ThreeMatchingObstruction](KrennGu/ThreeMatchingObstruction.lean), [ChordObstruction](KrennGu/ChordObstruction.lean) |
+| Final contradiction and the stated theorem | [KrennConjecture](KrennGu/KrennConjecture.lean), [Solution](Solution.lean) |
 
 The response theorem concerns receiving words using at most two colours;
 all departure-row parameters remain arbitrary. That scope suffices for every
@@ -56,7 +54,8 @@ genericity, or inherited source condition on deleted graphs.
 
 No proof hole, custom axiom, or native-evaluation axiom occurs in the final
 proof dependencies: `#print axioms` on the final theorem lists only `propext`,
-`Classical.choice`, and `Quot.sound`. Every Lean file uses the module system.
+`Classical.choice`, and `Quot.sound`. Every Lean file uses the module system,
+and the build has no warnings other than the intended `sorry` in `Challenge.lean`.
 
 ## Reproduce
 
@@ -77,7 +76,4 @@ records the result upstream. Formal Conjectures is a statement repository;
 the complete checked proof is in this project.
 
 The [cited research PDF](../../proofs/krenn-gu-all-orders-paper.pdf) explains
-the mathematical argument. The [formalization workplan](WORKPLAN.md) and the
-[statement audit](EXACT-UPSTREAM-STATEMENT-AND-CLOSURE-AUDIT-2026-09-26.md) are
-dated records from the original Lean 4.33.1 development and describe the
-layout and verification scripts of that time.
+the mathematical argument.
