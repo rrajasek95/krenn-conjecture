@@ -10,6 +10,21 @@ Lean-verified exact theorem.
 | [Optimal W-state design](w-state-design/README.md) | What is the best exact W-state rate at every even site count? | A universal factor-two guarantee, all-even local optimality, and exact optima for broad support and core classes. The exact unrestricted optimum is open. |
 | [Response identities and reconstruction](response-methods/README.md) | Which proof tools help with design, stability, and source recovery? | Exact optimization certificates, balancing and response identities, and separate source-reconstruction results. |
 
+## Exploratory notes
+
+These notes from October 2, 2026 open further directions. They are drafts:
+they have not been audited, are not part of the three projects above, and
+are not run by `research/verify.py`. Each has a finite check that passes;
+the general statements rest on the written arguments in the notes.
+
+| Note | Finite check |
+| --- | --- |
+| [Matching tensors: exact subrank, tensor powers, and degeneration](../notes/matching-subrank-beyond-krenn-2026-10-02.md) | [verify.py](../computations/matching-subrank-2026-10-02/verify.py) |
+| [A monomial degeneration barrier and a nonnegative GHZ fidelity gap](../notes/matching-border-frontier-2026-10-02.md) | [verify.py](../computations/matching-border-2026-10-02/verify.py) |
+| [From matching tensors to explicit matrix-multiplication barriers](../notes/matching-matrix-multiplication-barriers-2026-10-02.md) | [verify.py](../computations/matching-matrix-barriers-2026-10-02/verify.py) |
+| [Returning to matrix multiplication: a direct Wick tensor target](../notes/wick-matrix-multiplication-route-2026-10-02.md) | [verify.py](../computations/wick-matrix-multiplication-2026-10-02/verify.py) |
+| [Identifying mixtures from one Gaussian cross moment](../notes/cross-moment-mixture-identifiability-2026-10-02.md) | [verify_mixture_geometry.py](../computations/cross-moment-mixtures-2026-10-02/verify_mixture_geometry.py) |
+
 ## How to read the evidence
 
 The rate and design results are **written proofs with exact supporting
